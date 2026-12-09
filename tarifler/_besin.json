@@ -1,0 +1,10 @@
+{
+  "_aciklama": "100 gr başına değerler. Kaynak: USDA FoodData Central (SR Legacy). Ekşi maya hamuru = %50 ekmeklik un + %50 su olarak hesaplandı.",
+  "un_ekmeklik":      { "ad": "Ekmeklik buğday unu", "kcal": 361, "protein": 11.98, "yag": 1.66, "doymus": 0.24, "karbonhidrat": 72.53, "seker": 0.31, "lif": 2.4, "sodyum_mg": 2 },
+  "eksi_maya_hamuru": { "ad": "Ekşi maya hamuru (un+su 1:1)", "kcal": 180.5, "protein": 5.99, "yag": 0.83, "doymus": 0.12, "karbonhidrat": 36.27, "seker": 0.16, "lif": 1.2, "sodyum_mg": 1 },
+  "kuru_maya":        { "ad": "Kuru maya", "kcal": 325, "protein": 40.44, "yag": 7.61, "doymus": 1.0, "karbonhidrat": 41.22, "seker": 0, "lif": 26.9, "sodyum_mg": 51 },
+  "seker":            { "ad": "Toz şeker", "kcal": 387, "protein": 0, "yag": 0, "doymus": 0, "karbonhidrat": 99.98, "seker": 99.8, "lif": 0, "sodyum_mg": 1 },
+  "tuz":              { "ad": "Sofra tuzu", "kcal": 0, "protein": 0, "yag": 0, "doymus": 0, "karbonhidrat": 0, "seker": 0, "lif": 0, "sodyum_mg": 38758 },
+  "aycicek_yagi":     { "ad": "Ayçiçek yağı", "kcal": 884, "protein": 0, "yag": 100, "doymus": 10.3, "karbonhidrat": 0, "seker": 0, "lif": 0, "sodyum_mg": 0 },
+  "su":               { "ad": "Su", "kcal": 0, "protein": 0, "yag": 0, "doymus": 0, "karbonhidrat": 0, "seker": 0, "lif": 0, "sodyum_mg": 0 }
+}

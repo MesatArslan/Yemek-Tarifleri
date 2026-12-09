@@ -1,92 +1,224 @@
 {
   "id": "roll-ekmek",
   "ad": "Roll Ekmek",
-  "emoji": "🥖",
-  "kategori": "Hamur İşi",
-  "ozet": "Yumuşacık, sandviçlik roll ekmek. Bir tepsi 16 adet; istediğin sayıyı yaz, ölçüler ve yapılış ona göre hesaplansın.",
-  "taban": { "adet": 16, "birim": "adet", "tepsi_adet": 16, "etiket": "1 tepsi" },
-  "parti": { "adet": 32, "aciklama": "Elle ya da ev mikseriyle tek seferde en fazla ~1 kg un yoğrulur." },
-  "firin": { "tepsi": 1 },
+  "emoji": "🍞",
+  "kategori": "Ekmek",
+  "ozet": "Bir okul fırınının günlük 3000 adet ürettiği roll ekmeğin gerçek üretim tarifi. Hamur 65–70 gr kesilir, pişince 60 gr gelir. İster 10 adet yap, ister 1000.",
+  "kaynak": {
+    "baslik": "ROLL EKMEK Nasıl Üretilir? Üretimde Çıkabilecek Sorunlar?",
+    "kim": "Yusuf ALGAN — İzzet Baysal Abant Mesleki ve Teknik Anadolu Lisesi ekmek fırını, Bolu",
+    "url": "https://www.youtube.com/watch?v=OJiK53cuWIo"
+  },
+  "taban": {
+    "adet": 1000,
+    "birim": "adet",
+    "etiket": "videodaki miktar"
+  },
+  "hamur_parca_gr": 67.5,
+  "profiller": [
+    {
+      "id": "ev",
+      "ad": "🏠 Ev mutfağı",
+      "tepsi_adet": 16,
+      "parti_adet": 20,
+      "firin_tepsi": 1,
+      "aciklama": "Ev tepsisine 16 adet sığar; elle ya da ev mikseriyle tek seferde ~1 kg un yoğrulur."
+    },
+    {
+      "id": "firin",
+      "ad": "🏭 Fırın (videodaki gibi)",
+      "tepsi_adet": 63,
+      "parti_adet": 1000,
+      "firin_tepsi": 18,
+      "aciklama": "Delikli tepsiye 7 × 9 = 63 adet, bir arabaya 18 tepsi; spiral yoğurucu 50 kg unu tek seferde alır."
+    }
+  ],
   "malzemeler": [
-    { "id": "un", "grup": "Hamur", "ad": "Un (ekmeklik tercih edilir)", "miktar": 500, "birim": "gr" },
-    { "id": "sut", "grup": "Hamur", "ad": "Ilık süt", "miktar": 240, "birim": "ml", "olcu": { "ad": "su bardağı", "miktar": 200 } },
-    { "id": "su", "grup": "Hamur", "ad": "Ilık su", "miktar": 40, "birim": "ml" },
-    { "id": "yumurta", "grup": "Hamur", "ad": "Yumurta (bütün)", "miktar": 1, "birim": "adet" },
-    { "id": "tereyagi", "grup": "Hamur", "ad": "Tereyağı (oda sıcaklığında, yumuşak)", "miktar": 50, "birim": "gr", "olcu": { "ad": "yemek kaşığı", "miktar": 15 } },
-    { "id": "seker", "grup": "Hamur", "ad": "Toz şeker", "miktar": 20, "birim": "gr", "olcu": { "ad": "yemek kaşığı", "miktar": 12 } },
-    { "id": "tuz", "grup": "Hamur", "ad": "Tuz", "miktar": 9, "birim": "gr", "olcu": { "ad": "tatlı kaşığı", "miktar": 6 } },
-    { "id": "maya", "grup": "Hamur", "ad": "Instant kuru maya", "miktar": 10, "birim": "gr", "olcu": { "ad": "paket (10 gr)", "miktar": 10 } },
-    { "id": "aci_un", "grup": "Hamur", "ad": "Un (açmak ve gerekirse eklemek için)", "miktar": 40, "birim": "gr", "partiye_bol": false },
-    { "id": "sarisi", "grup": "Üzeri için", "ad": "Yumurta sarısı", "miktar": 1, "birim": "adet", "partiye_bol": false },
-    { "id": "sut_ust", "grup": "Üzeri için", "ad": "Süt", "miktar": 15, "birim": "ml", "partiye_bol": false, "olcu": { "ad": "yemek kaşığı", "miktar": 15 } },
-    { "id": "susam", "grup": "Üzeri için", "ad": "Susam veya çörekotu", "miktar": 10, "birim": "gr", "partiye_bol": false, "olcu": { "ad": "yemek kaşığı", "miktar": 9 } }
+    {
+      "id": "un",
+      "grup": "Hamur",
+      "ad": "Un (ekmeklik)",
+      "miktar": 50000,
+      "birim": "gr",
+      "besin": "un_ekmeklik"
+    },
+    {
+      "id": "eksi",
+      "grup": "Hamur",
+      "ad": "Ekşi maya hamuru",
+      "miktar": 5000,
+      "birim": "gr",
+      "besin": "eksi_maya_hamuru",
+      "not": "Önceki üretimden ayrılmış olgun mayalı hamur"
+    },
+    {
+      "id": "su",
+      "grup": "Hamur",
+      "ad": "Su (16 °C, soğuk)",
+      "miktar": 24000,
+      "birim": "ml",
+      "besin": "su",
+      "olcu": {
+        "ad": "su bardağı",
+        "miktar": 200
+      }
+    },
+    {
+      "id": "yag",
+      "grup": "Hamur",
+      "ad": "Sıvıyağ",
+      "miktar": 1250,
+      "birim": "ml",
+      "besin": "aycicek_yagi",
+      "yogunluk": 0.92,
+      "olcu": {
+        "ad": "yemek kaşığı",
+        "miktar": 15
+      }
+    },
+    {
+      "id": "seker",
+      "grup": "Hamur",
+      "ad": "Toz şeker",
+      "miktar": 1250,
+      "birim": "gr",
+      "besin": "seker",
+      "olcu": {
+        "ad": "yemek kaşığı",
+        "miktar": 12
+      }
+    },
+    {
+      "id": "tuz",
+      "grup": "Hamur",
+      "ad": "Tuz",
+      "miktar": 1000,
+      "birim": "gr",
+      "besin": "tuz",
+      "olcu": {
+        "ad": "tatlı kaşığı",
+        "miktar": 6
+      }
+    },
+    {
+      "id": "maya",
+      "grup": "Hamur",
+      "ad": "Kuru maya",
+      "miktar": 1500,
+      "birim": "gr",
+      "besin": "kuru_maya",
+      "olcu": {
+        "ad": "paket (10 gr)",
+        "miktar": 10
+      }
+    }
   ],
   "adimlar": [
     {
-      "baslik": "Hazırlık",
-      "metin": "Tereyağını ve yumurtayı en az 30 dk önceden buzdolabından çıkar. Süt ve suyu ılıt: parmağını batırdığında hafif sıcak gelmeli (35–38 °C). Daha sıcak sıvı mayayı öldürür.\nTepsi(ler)e yağlı kâğıt ser. Toplam {tepsi} tepsi gerekiyor.",
-      "sure_dk": 10
+      "baslik": "Malzemeleri tart",
+      "metin": "Bütün malzemeleri terazide tartarak hazırla; ekmekte göz kararı ölçü sonucu bozar.\nVideodaki fırında su, soğutuculu depodan 16 °C alınıyor. Spiral yoğurucu dönerken hamuru ısıttığı için su soğuk verilir; böylece hamur yoğurma sonunda fazla ısınıp erken mayalanmaz.",
+      "puf": "Ev için uyarlama: Elle ya da ev mikseriyle yoğuruyorsan hamur o kadar ısınmaz. Suyu oda sıcaklığında (20–24 °C) kullan; buz gibi su mayalanmayı yavaşlatır.",
+      "sure_dk": {
+        "ev": 10,
+        "firin": 15
+      }
     },
     {
-      "baslik": "Mayayı çözdür",
-      "metin": "Her parti için ayrı bir kaba {sut/parti} ılık süt ve {su/parti} ılık su koy. İçine {maya/parti} maya ve {seker/parti} şekeri ekle, karıştır.\n5–10 dk beklet; yüzeyde köpük oluşmalı.",
-      "puf": "Köpük oluşmazsa maya ölü ya da sıvı fazla sıcaktır. Hamura geçmeden yeni maya ile tekrar dene; yoksa ekmek kabarmaz.",
-      "sure_dk": 10
-    },
-    {
-      "baslik": "Hamuru yoğur",
-      "metin": "Geniş bir kaba {un/parti} unu ele, {tuz/parti} tuzu ekleyip karıştır. Tuz mayaya doğrudan değmesin.\nUnun ortasını aç, mayalı sıvıyı ve {yumurta/parti} yumurtayı dök. Önce kaşıkla, sonra elle toparla ve 5 dk yoğur.\n{tereyagi/parti} yumuşak tereyağını ekle, 10 dk daha yoğur. Hamur başta yapışır, yoğurdukça pürüzsüz ve ele yapışmayan hale gelir.",
-      "puf": "Pencere testi yap: küçük bir parçayı parmaklarınla incecik ger. Yırtılmadan ışık geçiriyorsa hamur hazır. Çok yapışıyorsa birer kaşık un ekle ama fazla ekleme; un arttıkça ekmek sertleşir.",
-      "sure_dk": 15,
+      "baslik": "Kazanı doldur",
+      "metin": "{un/parti} unu ve {eksi/parti} ekşi maya hamurunu yoğurma kazanına koy.\nÜzerine {su/parti} suyu ekle.\nArdından {yag/parti} sıvıyağı ve {seker/parti} şekeri ekle.",
+      "puf": "Ekşi maya hamurun yoksa: bir gün önce eşit ağırlıkta un ve su ile bir tutam maya karıştırıp üzeri kapalı beklet. Hiç kullanmazsan da ekmek olur, ama aroması ve yumuşaklığı biraz azalır.",
+      "sure_dk": 5,
       "tekrar": "parti"
     },
     {
-      "baslik": "İlk mayalanma",
-      "metin": "Hamuru hafif yağlanmış bir kaba al, üzerini streç film ya da nemli bezle ört. Ilık ve cereyansız bir yerde iki katına çıkana kadar beklet.",
-      "puf": "Ortam serinse fırını 30 °C'ye ısıtıp kapat, ışığını açık bırak ve hamuru içine koy.",
-      "sure_dk": 50
+      "baslik": "10 dakika yoğur",
+      "metin": "Yoğurucuyu çalıştır ve hamuru 10 dk yoğur.",
+      "puf": "Ev için uyarlama: Elle yoğuruyorsan bu aşama 12–15 dk sürer. Hamur başta yapışır; un ekleme, yoğurdukça toparlanır.",
+      "sure_dk": 10,
+      "tekrar": "parti"
     },
     {
-      "baslik": "Bezeleri kes ve şekil ver",
-      "metin": "Kabaran hamurun havasını avucunla bastırarak al. Tezgâha hafif un serp, hamuru eşit parçalara böl; her parça yaklaşık 55–60 gr olmalı. Toplam {adet} bezeye ihtiyacın var.\nHer bezeyi elinle oval aç, uzun kenarından sıkıca rulo gibi sar, uçlarını içe kıvır, ek yerini alta getir.\nTepsiye 4 × 4 dizerek aralarında 2–3 cm boşluk bırak; her tepsiye {tepsi_adet} adet.",
-      "puf": "Tartı kullanırsan hepsi aynı boyda olur ve aynı sürede pişer.",
-      "sure_dk": 12,
+      "baslik": "Tuzu ekle, 5 dakika yoğur",
+      "metin": "{tuz/parti} tuzu ekle ve hamuru tuzla birlikte 5 dk daha yoğur.",
+      "sure_dk": 5,
+      "tekrar": "parti"
+    },
+    {
+      "baslik": "Mayayı ekle, 5 dakika yoğur",
+      "metin": "{maya/parti} kuru mayayı ekle ve yaklaşık 5 dk daha yoğur. Hamur pürüzsüz, toparlanmış ve kazanın kenarından temizce ayrılır hale gelmeli.",
+      "puf": "Maya en sona ekleniyor; böylece tuzla uzun süre doğrudan temas etmez ve hamur kesim bitene kadar erkenden kabarmaz.",
+      "sure_dk": 5,
+      "tekrar": "parti"
+    },
+    {
+      "baslik": "Yağla ve 65–70 gramlık parçalara kes",
+      "metin": "Hamuru kesme makinesinin hunisine al. Yapışmadan rahat kesilmesi için huniyi ve hamurun her yerini fırçayla sıvıyağ sürerek güzelce yağla; püf noktası bu.\nMakineyi parça başına 65–70 gr kesecek şekilde ayarla. Toplam {adet} parça çıkacak.",
+      "puf": "Videodaki kesme makinesi 30 dakikada 1000 ekmek kesiyor; parça ağırlığı hamurun kıvamına göre ayarlanıyor (makine en fazla 300 gr keser). Evde: tartı ile 65–70 gr'lık parçalara böl.",
+      "sure_dk": {
+        "ev": 6,
+        "firin": 2
+      },
       "tekrar": "tepsi"
     },
     {
-      "baslik": "İkinci mayalanma",
-      "metin": "Tepsileri üzeri bezle örtülü olarak 30–40 dk beklet; ekmekler belirgin şekilde kabarmalı. Bu sırada fırını 180 °C'ye (fanlı) ısıt.",
-      "puf": "Fırına aynı anda sığmayan tepsileri serin bir yerde bekletirsen fazla kabarıp sönmezler.",
-      "sure_dk": 35
-    },
-    {
-      "baslik": "Üzerini sür",
-      "metin": "{sarisi} yumurta sarısını {sut_ust} sütle çırp. Fırçayla ekmeklerin üzerine nazikçe sür; bastırma, sönerler.\nÜzerine {susam} susam ya da çörekotu serp. İstersen keskin bıçakla üzerine hafif çapraz çizikler at.",
-      "sure_dk": 3,
+      "baslik": "Yuvarla ve tepsiye diz",
+      "metin": "Parçaları yuvarlama makinesinden geçirip top haline getir.\nDelikli tepsilere aralarında boşluk bırakarak diz: her tepsiye {tepsi_adet} adet, toplam {tepsi} tepsi. Videoda bir tepsiye 7 × 9 = 63 adet diziliyor ve bir arabaya 18 tepsi giriyor.",
+      "puf": "Ev için uyarlama: Parçayı tezgâha avuç içinle hafifçe bastır, dairesel hareketle döndürerek pürüzsüz, gergin bir top yap. Yağlı kâğıt serili tepsiye 4 × 4 diz.",
+      "sure_dk": {
+        "ev": 5,
+        "firin": 2
+      },
       "tekrar": "tepsi"
     },
     {
-      "baslik": "Pişir",
-      "metin": "Önceden ısınmış 180 °C fırının orta rafında 18–22 dk, üzeri altın rengi olana kadar pişir. Toplam {tur} fırın turu.",
-      "puf": "Altını kontrol et: tabanı da hafif kızarmışsa ve ekmeğin altına vurduğunda boş ses geliyorsa pişmiştir.",
-      "sure_dk": 20,
+      "baslik": "60 dakika mayalandır",
+      "metin": "Arabayı buhar vererek mayalandıran mayalanma dolabına al ve 60 dk mayalandır. Ekmekler belirgin şekilde kabarmalı.",
+      "puf": "Ev için uyarlama: Fırını 30–35 °C'ye getirip kapat, alt rafa sıcak su dolu bir kap koy ve tepsiyi içinde 60 dk beklet. Nemli ortam ekmeğin yüzeyinin kurumasını önler.",
+      "sure_dk": 60
+    },
+    {
+      "baslik": "280 °C'de 15 dakika pişir",
+      "metin": "Fırını 280 °C'ye ısıt. Ekmekleri fırına ver; fırın ilk etapta 12 saniye buhar verir. 15 dk pişir. Toplam {tur} fırın turu.\nPişen bir ekmek yaklaşık 60 gr gelir.",
+      "puf": "Ev için uyarlama: Ev fırınları çoğunlukla 250 °C'ye çıkar; en yüksek ayarda 15–18 dk pişir. Buhar için fırının tabanına boş bir tepsi koyup fırınla birlikte ısıt, ekmekleri verince içine 1 su bardağı sıcak su dök ve kapağı hemen kapat.",
+      "sure_dk": 15,
       "tekrar": "tur"
     },
     {
-      "baslik": "Dinlendir",
-      "metin": "Ekmekleri tel ızgaraya al ve üzerlerini temiz bir bezle ört; böylece kabukları yumuşak kalır. Ilıyınca servis et.",
-      "sure_dk": 15
+      "baslik": "Soğut",
+      "metin": "Ekmekleri tepsilerde, arabada tamamen soğumaya bırak.",
+      "puf": "Ilık ekmeği paketleme ya da poşete koyma: poşet terler ve ekmek çabuk küflenir.",
+      "sure_dk": 40
+    },
+    {
+      "baslik": "Paketle",
+      "metin": "Videodaki fırında ekmekler paketleme makinesiyle tek tek paketleniyor. 30–35 mikron ambalaj yeterli; makine 150–155 °C ısıda sağlıklı çalışıyor ve kaç ekmek paketlediğini kendisi sayıyor.",
+      "puf": "Evde: Soğuyan ekmeği ağzı kapalı poşette oda sıcaklığında sakla; uzun süre saklayacaksan dondurucuya koy."
     }
   ],
   "buyuk_miktar": [
-    { "esik": 100, "metin": "{tepsi} tepsi ve {tur} fırın turu çıkıyor. Hamurları sırayla yoğurup mayala ki tepsiler aynı anda bekleyip fazla kabarmasın." },
-    { "esik": 300, "metin": "Bu miktar için hamur yoğurma makinesi (spiral mikser) ve çok tepsili/endüstriyel fırın önerilir. Ev mutfağında {adet} adet bir günde zor biter." },
-    { "esik": 500, "metin": "Mutfak sıcaksa hamur hızlı mayalanır; maya miktarını %10–20 azaltmak bekleme sırasında aşırı kabarmayı önler." }
+    {
+      "esik": 300,
+      "metin": "Bu miktarı rahat çıkarmak için videodaki fırın ekipmanı gerekir: spiral yoğurucu, kesme ve yuvarlama makinesi, buharlı mayalanma dolabı ve arabalı döner fırın. Yukarıdan \"Fırın\" seçeneğini seç."
+    }
+  ],
+  "sorunlar": [
+    {
+      "sorun": "Fırın dengesiz pişiriyor; ekmeklerin bir kısmı fazla, bir kısmı az kızarıyor",
+      "cozum": "Fırının hava kanalları çift çift vidalı. Vidaları gevşetip fazla ısı veren taraftaki kanalı daralt, az veren taraftakini aç; pişirmeye bakarak ayarla."
+    },
+    {
+      "sorun": "Hamur kesme makinesine yapışıyor",
+      "cozum": "Huniyi ve hamurun her yerini fırçayla sıvıyağla yağla. Parça ağırlığını hamurun kıvamına göre ayarla."
+    },
+    {
+      "sorun": "Paketleme makinesi poşeti kesip kapatamıyor",
+      "cozum": "Isıyı artırmak çözmüyor. Sorun çene kısmındaki bıçağın biraz aşağıda kalması: bıçağın arkasına kama gibi bir parça yerleştirip biraz yükseltince kesme ve paketleme sorunsuz çalışıyor. Isıyı 150–155 °C aralığında tut."
+    }
   ],
   "notlar": [
-    "Ekmeklik (yüksek proteinli) un daha kabarık ve yumuşak sonuç verir; çok amaçlı un da olur ama hamur biraz daha az su ister.",
-    "Yaş maya kullanacaksan kuru mayanın yaklaşık 3 katını kullan (10 gr kuru = 25–30 gr yaş).",
-    "Saklama: Buzdolabına koyma, çabuk bayatlar. Ağzı kapalı poşette oda sıcaklığında 2 gün, dondurucuda 1 ay durur.",
-    "Dondurulmuş ekmekleri oda sıcaklığında çözdürüp 160 °C fırında 3–4 dk ısıtınca ilk günkü gibi olur."
-  ]
+    "Verim: Videodaki tarif \"1000 roll ekmek için\" verilmiş. Bu hamur toplam yaklaşık 84 kg eder; 65–70 gr kesildiğinde hesapça 1200 civarı parça çıkar. Aradaki fark fire ve pay olarak düşünülebilir; tam sayı istiyorsan miktarı biraz az gir.",
+    "Pişen ekmek ~60 gr gelir; 65–70 gr'lık hamur fırında suyunun bir kısmını kaybeder.",
+    "Saklama: Buzdolabına koyma, çabuk bayatlar. Ağzı kapalı poşette oda sıcaklığında 2 gün, dondurucuda 1 ay durur."
+  ],
+  "pismis_gr": 60
 }

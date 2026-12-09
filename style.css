@@ -103,3 +103,24 @@ h1 { margin: .2rem 0; font-size: 1.9rem; line-height: 1.2; }
   body { background: #fff; }
   .panel { border: 0; padding: 0; }
 }
+
+/* Kaynak, profil, sorunlar, besin */
+.kaynak-ust { font-size: .9rem; color: var(--soluk); margin: -.4rem 0 1rem; }
+.profiller { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: .9rem; }
+.profiller button { border: 2px solid var(--cizgi); background: var(--kart); padding: .45rem .9rem; border-radius: 10px; cursor: pointer; font-size: .95rem; }
+.profiller button.secili { border-color: var(--vurgu); background: var(--vurgu-acik); color: var(--vurgu); font-weight: 700; }
+.profiller .oto { font-size: .8rem; color: var(--soluk); }
+.profil-aciklama { font-size: .88rem; color: var(--soluk); margin: .4rem 0 0; }
+.sorunlar dt { font-weight: 700; margin-top: .7rem; }
+.sorunlar dd { margin: .25rem 0 0 0; padding-left: 1.4rem; }
+.kcal-buyuk { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .8rem; }
+.kcal-buyuk b { font-size: 2rem; color: var(--vurgu); }
+.kcal-buyuk span { color: var(--soluk); }
+.tablo-kap { overflow-x: auto; }
+table.besin { width: 100%; border-collapse: collapse; font-size: .95rem; }
+table.besin th, table.besin td { text-align: right; padding: .45rem .6rem; border-bottom: 1px solid var(--cizgi); white-space: nowrap; }
+table.besin th:first-child, table.besin td:first-child { text-align: left; }
+table.besin th { color: var(--soluk); font-weight: 600; font-size: .85rem; }
+table.besin tr.alt-satir td { color: var(--soluk); font-size: .88rem; }
+table.besin tr:not(.alt-satir) td:first-child { font-weight: 600; }
+.dipnot { font-size: .8rem; color: var(--soluk); margin: .6rem 0 0; }
