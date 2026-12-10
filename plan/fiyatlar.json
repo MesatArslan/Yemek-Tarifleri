@@ -49,7 +49,8 @@
      "urun": "Et ve Süt Kurumu Kıyma 1 Kg",
      "raf": 600.0
     }
-   }
+   },
+   "saklama": "buzluk"
   },
   "tavuk_gogus": {
    "ad": "Tavuk göğüs",
@@ -78,7 +79,8 @@
      "urun": "Keskinoğlu Piliç Göğüs Fileto MAP 1 Kg",
      "raf": 339.0
     }
-   }
+   },
+   "saklama": "buzluk"
   },
   "tavuk_but": {
    "ad": "Tavuk but / baget (kemikli)",
@@ -112,7 +114,8 @@
      "urun": "Erpiliç Taze Ekonomik Tabak But 1 Kg",
      "raf": 149.0
     }
-   }
+   },
+   "saklama": "buzluk"
   },
   "tavuk_kanat": {
    "ad": "Tavuk kanat",
@@ -161,7 +164,8 @@
      "urun": "Erpiliç Taze Tabak Kanat Izgara 1 Kg",
      "raf": 299.0
     }
-   }
+   },
+   "saklama": "buzluk"
   },
   "balik": {
    "ad": "Mevsim balığı (hamsi / istavrit / palamut)",
@@ -185,7 +189,9 @@
      "urun": "Balık Dünyası Hamsi Temizlenmiş 650 Gr",
      "raf": 159.0
     }
-   }
+   },
+   "saklama": "taze",
+   "saklama_not": "Taze olmalı: pişirileceği gün balıkçıdan ya da marketten al."
   },
   "yumurta": {
    "ad": "Yumurta",
@@ -549,7 +555,9 @@
      "urun": "Bagetürk Simit 1 Adet",
      "raf": 25.0
     }
-   }
+   },
+   "saklama": "taze",
+   "saklama_not": "Sabah fırından taze al."
   },
   "yufka": {
    "ad": "Yufka",
