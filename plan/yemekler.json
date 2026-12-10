@@ -81,10 +81,23 @@
   }
  },
  "ekmek": {
-  "ad": "Tam buğday ekmeği (2 dilim)",
+  "ad": "Tam buğday ekmeği",
   "malzemeler": {
-   "ekmek": 80
+   "ekmek": 100
   }
+ },
+ "kasar_dilim": {
+  "ad": "Kaşar peyniri",
+  "malzemeler": {
+   "kasar": 30
+  }
+ },
+ "cay_gece": {
+  "ad": "Demli çay",
+  "malzemeler": {
+   "cay": 4
+  },
+  "yapilis": "Demliğe kişi başı 1 tatlı kaşığı çay koy, kaynar suyla 15 dk demle."
  },
  "simit": {
   "ad": "Simit (1 tane)",
@@ -725,7 +738,7 @@
  "kuruyemis_ceviz": {
   "ad": "Ceviz + kuru üzüm (1 avuç)",
   "malzemeler": {
-   "ceviz": 15,
+   "ceviz": 20,
    "kuru_uzum": 20
   }
  },

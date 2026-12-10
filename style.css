@@ -242,3 +242,12 @@ table.besin th, table.besin td { padding: .45rem .45rem; }
   table.alisveris td, table.alisveris th { padding: .4rem .3rem; font-size: .9rem; }
   .ac-kapa { float: none; display: block; }
 }
+
+.gr { color: var(--soluk); font-size: .8rem; }
+table.alisveris td.al { white-space: normal; font-weight: 600; min-width: 6.5rem; }
+.evde-var { margin-top: .8rem; background: #eef7ee; border: 1px solid #b9dcb9; border-radius: var(--radius); padding: .6rem 1rem; }
+.evde-var summary { cursor: pointer; font-weight: 600; }
+.evde-var ul { margin: .4rem 0 0; padding-left: 1.2rem; font-size: .9rem; }
+
+table.alisveris .tik .ek { display: block; font-weight: 400; color: var(--soluk); font-size: .82rem; margin-top: .1rem; }
+table.alisveris .tik > span { font-weight: 600; }

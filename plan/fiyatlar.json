@@ -1,5 +1,5 @@
 {
- "_aciklama": "Fiyatlar: Aralık 2026 zincir market ortalaması tahmini (TL / birim). Sayfadaki fiyat tablosundan değiştirip \"Fiyat dosyasını indir\" ile bu dosyanın yerine koyabilirsin. Besin: 100 gr / 100 ml başına, USDA FoodData Central yaklaşık değerleri.",
+ "_aciklama": "Fiyatlar: Aralık 2026 zincir market ortalaması tahmini (TL / birim). Sayfadaki fiyat tablosundan değiştirip \"Fiyat dosyasını indir\" ile bu dosyanın yerine koyabilirsin. Besin: 100 gr / 100 ml başına (USDA yaklaşık). olcu: mutfak ölçüsü (tane, dilim, su bardağı…), tam: bölünemez — tam sayıya yuvarlanır. paket: markette satılan en küçük ambalaj; alışverişte tam paket alınır, artan sonraki alışverişe kalır. saklama: taze (pişeceği gün alınır) / buzluk.",
  "guncelleme": "2026-12-10",
  "malzemeler": {
   "kiyma": {
@@ -115,7 +115,14 @@
      "raf": 149.0
     }
    },
-   "saklama": "buzluk"
+   "saklama": "buzluk",
+   "olcu": [
+    {
+     "ad": "adet",
+     "miktar": 250
+    }
+   ],
+   "tam": true
   },
   "tavuk_kanat": {
    "ad": "Tavuk kanat",
@@ -165,7 +172,14 @@
      "raf": 299.0
     }
    },
-   "saklama": "buzluk"
+   "saklama": "buzluk",
+   "olcu": [
+    {
+     "ad": "adet",
+     "miktar": 90
+    }
+   ],
+   "tam": true
   },
   "balik": {
    "ad": "Mevsim balığı (hamsi / istavrit / palamut)",
@@ -231,7 +245,8 @@
      "urun": "Keskinoğlu Yumurta M Boy 30 Adet",
      "raf": 179.0
     }
-   }
+   },
+   "tam": true
   },
   "sut": {
    "ad": "Süt (tam yağlı)",
@@ -270,7 +285,13 @@
      "urun": "İçim Süt 1 Lt",
      "raf": 74.5
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "su bardağı",
+     "miktar": 200
+    }
+   ]
   },
   "yogurt": {
    "ad": "Yoğurt",
@@ -319,7 +340,17 @@
      "urun": "Tarım Kredi Çömlek Yoğurt 1 Kg",
      "raf": 183.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "kase",
+     "miktar": 150
+    },
+    {
+     "ad": "yemek kaşığı",
+     "miktar": 20
+    }
+   ]
   },
   "beyaz_peynir": {
    "ad": "Beyaz peynir",
@@ -363,7 +394,14 @@
      "urun": "Mis Tam Yağlı Beyaz Peynir 750 Gr",
      "raf": 239.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "dilim",
+     "miktar": 30
+    }
+   ],
+   "tam": true
   },
   "kasar": {
    "ad": "Kaşar peyniri",
@@ -412,7 +450,14 @@
      "urun": "Onur Kaşar Peyniri 600 Gr",
      "raf": 309.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "dilim",
+     "miktar": 20
+    }
+   ],
+   "tam": true
   },
   "tereyagi": {
    "ad": "Tereyağı",
@@ -456,7 +501,13 @@
      "urun": "Tarsüt Tereyağı 500 Gr",
      "raf": 279.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "yemek kaşığı",
+     "miktar": 15
+    }
+   ]
   },
   "krema": {
    "ad": "Sıvı krema",
@@ -500,7 +551,17 @@
      "urun": "Sütaş Yemeklik Krema 200 Ml",
      "raf": 56.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "paket (200 ml)",
+     "miktar": 200
+    },
+    {
+     "ad": "yemek kaşığı",
+     "miktar": 15
+    }
+   ]
   },
   "ekmek": {
    "ad": "Tam buğday ekmeği",
@@ -539,7 +600,13 @@
      "urun": "Untad Otantik Tam Buğdaylı Ekmek 480 Gr",
      "raf": 84.5
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "dilim",
+     "miktar": 35
+    }
+   ]
   },
   "simit": {
    "ad": "Simit",
@@ -557,7 +624,8 @@
     }
    },
    "saklama": "taze",
-   "saklama_not": "Sabah fırından taze al."
+   "saklama_not": "Sabah fırından taze al.",
+   "tam": true
   },
   "yufka": {
    "ad": "Yufka",
@@ -567,8 +635,8 @@
    "kcal": 290,
    "protein": 8.0,
    "paket": {
-    "miktar": 0.5,
-    "ad": "3'lü yufka (~500 gr)"
+    "miktar": 0.51,
+    "ad": "3 yapraklık paket"
    },
    "marketler": {
     "a101": {
@@ -601,7 +669,14 @@
      "urun": "Bagetta Yufka 1 Kg",
      "raf": 119.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "yaprak",
+     "miktar": 170
+    }
+   ],
+   "tam": true
   },
   "bulgur": {
    "ad": "Bulgur (pilavlık + köftelik)",
@@ -650,7 +725,13 @@
      "urun": "Tarım Kredi Pilavlık Bulgur 1 Kg",
      "raf": 42.5
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "su bardağı",
+     "miktar": 180
+    }
+   ]
   },
   "pirinc": {
    "ad": "Pirinç (baldo/osmancık)",
@@ -699,7 +780,13 @@
      "urun": "Tarım Kredi Anadolu Osmancık Pirinç 5 Kg",
      "raf": 350.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "su bardağı",
+     "miktar": 180
+    }
+   ]
   },
   "makarna": {
    "ad": "Makarna / şehriye",
@@ -748,7 +835,13 @@
      "urun": "Tarım Kredi Burgu Makarna 500 Gr",
      "raf": 22.5
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "su bardağı",
+     "miktar": 100
+    }
+   ]
   },
   "yulaf": {
    "ad": "Yulaf ezmesi",
@@ -792,7 +885,13 @@
      "urun": "Eti Lifalif Yulaf Ezmesi 500 Gr",
      "raf": 99.5
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "su bardağı",
+     "miktar": 90
+    }
+   ]
   },
   "un": {
    "ad": "Un",
@@ -831,7 +930,17 @@
      "urun": "Tarım Kredi Un 5 Kg",
      "raf": 199.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "su bardağı",
+     "miktar": 120
+    },
+    {
+     "ad": "yemek kaşığı",
+     "miktar": 10
+    }
+   ]
   },
   "irmik": {
    "ad": "İrmik",
@@ -880,7 +989,13 @@
      "urun": "Tarım Kredi İrmik 500 Gr",
      "raf": 21.5
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "su bardağı",
+     "miktar": 160
+    }
+   ]
   },
   "nisasta": {
    "ad": "Buğday nişastası",
@@ -924,7 +1039,13 @@
      "urun": "Pakmaya Buğday Nişastası 200 Gr",
      "raf": 50.5
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "yemek kaşığı",
+     "miktar": 10
+    }
+   ]
   },
   "tarhana": {
    "ad": "Tarhana",
@@ -953,7 +1074,13 @@
      "urun": "Tarım Kredi Tatlı Tarhana 500 Gr",
      "raf": 139.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "yemek kaşığı",
+     "miktar": 12
+    }
+   ]
   },
   "maya": {
    "ad": "Kuru maya",
@@ -992,7 +1119,13 @@
      "urun": "Migros Instant Kuru Hamur Mayası 5x11 Gr",
      "raf": 23.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "paket",
+     "miktar": 10
+    }
+   ]
   },
   "kuru_fasulye": {
    "ad": "Kuru fasulye",
@@ -1036,7 +1169,13 @@
      "urun": "Anadolu Mutfağı Kuru Fasulye 1 Kg",
      "raf": 89.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "su bardağı",
+     "miktar": 180
+    }
+   ]
   },
   "nohut": {
    "ad": "Nohut",
@@ -1080,7 +1219,13 @@
      "urun": "Anadolu Mutfağı Nohut 1 Kg",
      "raf": 52.9
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "su bardağı",
+     "miktar": 180
+    }
+   ]
   },
   "k_mercimek": {
    "ad": "Kırmızı mercimek",
@@ -1129,7 +1274,13 @@
      "urun": "Tarım Kredi Kırmızı Mercimek Futbol 2.5 Kg",
      "raf": 245.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "su bardağı",
+     "miktar": 190
+    }
+   ]
   },
   "y_mercimek": {
    "ad": "Yeşil (kara) mercimek",
@@ -1178,7 +1329,13 @@
      "urun": "Tarım Kredi Anadolu Yeşil Mercimek 1 Kg",
      "raf": 67.5
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "su bardağı",
+     "miktar": 190
+    }
+   ]
   },
   "bezelye": {
    "ad": "Bezelye (dondurulmuş)",
@@ -1217,7 +1374,13 @@
      "urun": "Migros Hızlı Dondurulmuş Bezelye 450 Gr",
      "raf": 49.95
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "su bardağı",
+     "miktar": 140
+    }
+   ]
   },
   "domates": {
    "ad": "Domates",
@@ -1262,7 +1425,13 @@
      "urun": "Domates 1 Kg",
      "raf": 69.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "tane",
+     "miktar": 150
+    }
+   ]
   },
   "salatalik": {
    "ad": "Salatalık",
@@ -1287,7 +1456,13 @@
      "urun": "Çengelköy Salatalık 1 Kg",
      "raf": 130.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "tane",
+     "miktar": 120
+    }
+   ]
   },
   "biber": {
    "ad": "Biber (sivri / çarliston / kapya)",
@@ -1317,7 +1492,13 @@
      "urun": "Çarliston Biber 1 Kg",
      "raf": 99.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "tane",
+     "miktar": 30
+    }
+   ]
   },
   "sogan": {
    "ad": "Kuru soğan",
@@ -1347,7 +1528,13 @@
      "urun": "Kuru Soğan Dökme 1 Kg",
      "raf": 32.9
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "tane",
+     "miktar": 100
+    }
+   ]
   },
   "sarimsak": {
    "ad": "Sarımsak",
@@ -1387,7 +1574,14 @@
      "urun": "Sarımsak File 250 Gr",
      "raf": 49.9
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "diş",
+     "miktar": 5
+    }
+   ],
+   "tam": true
   },
   "patates": {
    "ad": "Patates",
@@ -1427,7 +1621,13 @@
      "urun": "Patates 1 Kg",
      "raf": 34.9
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "tane",
+     "miktar": 150
+    }
+   ]
   },
   "havuc": {
    "ad": "Havuç",
@@ -1467,7 +1667,13 @@
      "urun": "Havuç 1 Kg",
      "raf": 59.9
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "tane",
+     "miktar": 80
+    }
+   ]
   },
   "ispanak": {
    "ad": "Ispanak",
@@ -1497,7 +1703,13 @@
      "urun": "Ispanak 1 Kg",
      "raf": 89.9
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "demet",
+     "miktar": 500
+    }
+   ]
   },
   "pirasa": {
    "ad": "Pırasa",
@@ -1517,7 +1729,13 @@
      "urun": "Pırasa 1 Kg",
      "raf": 59.95
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "sap",
+     "miktar": 250
+    }
+   ]
   },
   "brokoli": {
    "ad": "Brokoli",
@@ -1542,7 +1760,13 @@
      "urun": "Brokoli 1 Kg",
      "raf": 129.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "adet",
+     "miktar": 500
+    }
+   ]
   },
   "lahana": {
    "ad": "Beyaz / mor lahana",
@@ -1577,7 +1801,13 @@
      "urun": "Beyaz Lahana 1 Kg",
      "raf": 29.9
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "adet",
+     "miktar": 2000
+    }
+   ]
   },
   "pancar": {
    "ad": "Kırmızı pancar",
@@ -1592,7 +1822,13 @@
      "urun": "Pancar 1 Kg",
      "raf": 69.9
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "tane",
+     "miktar": 150
+    }
+   ]
   },
   "kabak": {
    "ad": "Kabak",
@@ -1617,7 +1853,13 @@
      "urun": "Sakız Kabak 1 Kg",
      "raf": 79.9
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "tane",
+     "miktar": 200
+    }
+   ]
   },
   "bal_kabagi": {
    "ad": "Bal kabağı",
@@ -1632,7 +1874,13 @@
      "urun": "Bal Kabağı 1 Kg",
      "raf": 59.9
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "dilim",
+     "miktar": 150
+    }
+   ]
   },
   "marul": {
    "ad": "Marul / roka / kıvırcık",
@@ -1657,7 +1905,13 @@
      "urun": "Kıvırcık Salata 1 Adet",
      "raf": 89.9
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "adet",
+     "miktar": 600
+    }
+   ]
   },
   "maydanoz": {
    "ad": "Maydanoz / dereotu / nane (taze)",
@@ -1687,7 +1941,13 @@
      "urun": "Maydanoz Demet 1 Adet",
      "raf": 29.9
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "demet",
+     "miktar": 100
+    }
+   ]
   },
   "limon": {
    "ad": "Limon",
@@ -1727,7 +1987,13 @@
      "urun": "Limon 1 Kg",
      "raf": 34.9
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "tane",
+     "miktar": 100
+    }
+   ]
   },
   "armut": {
    "ad": "Armut",
@@ -1909,7 +2175,14 @@
      "urun": "Tarım Kredi Ceviz İçi 150 Gr",
      "raf": 109.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "tane",
+     "miktar": 5
+    }
+   ],
+   "tam": true
   },
   "findik": {
    "ad": "Kavrulmuş fındık içi",
@@ -1953,7 +2226,14 @@
      "urun": "Amigo Fındık İçi 150 Gr",
      "raf": 149.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "tane",
+     "miktar": 1.3
+    }
+   ],
+   "tam": true
   },
   "badem": {
    "ad": "Çiğ badem",
@@ -1992,7 +2272,14 @@
      "urun": "Amigo Dalından Çiğ Badem 150 Gr",
      "raf": 134.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "tane",
+     "miktar": 1.2
+    }
+   ],
+   "tam": true
   },
   "leblebi": {
    "ad": "Sarı leblebi",
@@ -2031,7 +2318,13 @@
      "urun": "Amigo Sarı Leblebi 200 Gr",
      "raf": 52.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "avuç",
+     "miktar": 25
+    }
+   ]
   },
   "kuru_uzum": {
    "ad": "Kuru üzüm",
@@ -2080,7 +2373,13 @@
      "urun": "TMO Çekirdeksiz Kuru Üzüm 500 Gr",
      "raf": 95.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "yemek kaşığı",
+     "miktar": 12
+    }
+   ]
   },
   "kuru_kayisi": {
    "ad": "Kuru kayısı",
@@ -2129,7 +2428,14 @@
      "urun": "Tarım Kredi Kuru Kayısı 200 Gr",
      "raf": 149.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "tane",
+     "miktar": 8
+    }
+   ],
+   "tam": true
   },
   "zeytin": {
    "ad": "Siyah zeytin",
@@ -2178,7 +2484,14 @@
      "urun": "Marmarabirlik Siyah Zeytin 4XS 1.4 Kg",
      "raf": 279.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "tane",
+     "miktar": 4
+    }
+   ],
+   "tam": true
   },
   "pekmez": {
    "ad": "Üzüm pekmezi",
@@ -2227,7 +2540,13 @@
      "urun": "Tarım Kredi Üzüm Pekmezi 800 Gr",
      "raf": 209.9
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "yemek kaşığı",
+     "miktar": 20
+    }
+   ]
   },
   "tahin": {
    "ad": "Tahin",
@@ -2276,7 +2595,13 @@
      "urun": "Tarım Kredi Tahin 600 Gr",
      "raf": 125.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "yemek kaşığı",
+     "miktar": 15
+    }
+   ]
   },
   "nar_eksisi": {
    "ad": "Nar ekşisi",
@@ -2320,7 +2645,13 @@
      "urun": "Bizim Vatan Nar Ekşisi 250 Ml",
      "raf": 99.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "yemek kaşığı",
+     "miktar": 15
+    }
+   ]
   },
   "zeytinyagi": {
    "ad": "Zeytinyağı",
@@ -2369,7 +2700,17 @@
      "urun": "Tarım Kredi Anadolu Sızma Zeytinyağı 1 Lt",
      "raf": 310.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "su bardağı",
+     "miktar": 200
+    },
+    {
+     "ad": "yemek kaşığı",
+     "miktar": 15
+    }
+   ]
   },
   "aycicek": {
    "ad": "Ayçiçek yağı",
@@ -2413,7 +2754,17 @@
      "urun": "Evin Ayçiçek Yağı 1 Lt",
      "raf": 125.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "su bardağı",
+     "miktar": 200
+    },
+    {
+     "ad": "yemek kaşığı",
+     "miktar": 15
+    }
+   ]
   },
   "salca": {
    "ad": "Domates / biber salçası",
@@ -2457,7 +2808,13 @@
      "urun": "Bizim Vatan Domates Salçası 4.3 Kg",
      "raf": 329.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "yemek kaşığı",
+     "miktar": 20
+    }
+   ]
   },
   "seker": {
    "ad": "Toz şeker",
@@ -2501,7 +2858,17 @@
      "urun": "Destan Toz Şeker 5 Kg",
      "raf": 249.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "su bardağı",
+     "miktar": 200
+    },
+    {
+     "ad": "yemek kaşığı",
+     "miktar": 15
+    }
+   ]
   },
   "cay": {
    "ad": "Çay",
@@ -2545,7 +2912,13 @@
      "urun": "Deren Tiryaki Siyah Çay 1 Kg",
      "raf": 295.0
     }
-   }
+   },
+   "olcu": [
+    {
+     "ad": "tatlı kaşığı",
+     "miktar": 4
+    }
+   ]
   }
  },
  "sabit": [

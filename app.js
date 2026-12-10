@@ -348,17 +348,52 @@ async function planSayfasi(sekme, params) {
   const fiyat = id => ayar.elle[id] ?? kaynakFiyat(id);
   const malzemeTL = (id, q) => (M[id].birim === 'adet' ? q : q / 1000) * (fiyat(id) || 0);
   const malzemeGr = (id, q) => M[id].birim === 'adet' ? q * (M[id].adet_gr || 0) : q;
-  const miktarGoster = (id, q) => {
+  const kesir = c => {   // 2.25 → "2¼"
+    const ceyrek = Math.round(c * 4) / 4, tam = Math.floor(ceyrek), k = ['', '¼', '½', '¾'][Math.round((ceyrek - tam) * 4)];
+    return `${tam || (k ? '' : '0')}${k}`;
+  };
+  // Mutfak ölçüsü: "3 tane", "2½ su bardağı", "4 dilim" (yoksa '')
+  const olcuYaz = (id, q) => {
+    const olc = M[id].olcu; if (!olc?.length) return '';
+    for (const [j, o] of olc.entries()) {
+      const c = q / o.miktar, son = j === olc.length - 1;
+      if (c < 0.7 && !son) continue;
+      if (c < 0.2) return '';                                   // çok az: gram yeter
+      if (M[id].tam || o.ad === 'diş' || o.ad === 'dilim' || c >= 3 && ['tane', 'adet', 'sap', 'demet'].includes(o.ad)) return `${sayi(Math.max(1, Math.round(c)))} ${o.ad}`;
+      if (c > 12 && !son) continue;
+      return `${c >= 10 ? sayi(Math.round(c)) : kesir(c)} ${o.ad}`;
+    }
+    return '';
+  };
+  const agirlikYaz = (id, q) => {
     const m = M[id];
-    if (m.birim === 'adet') return `${sayi(q < 1 ? Math.round(q * 10) / 10 : Math.ceil(q - 0.05), 1)} adet`;
-    const ana = miktarYaz({ miktar: q, birim: m.birim === 'kg' ? 'gr' : 'ml' }, 1).ana;
-    return m.tane_gr ? `${ana} (≈ ${sayi(Math.round(q / m.tane_gr))} tane)` : ana;
+    if (m.birim === 'adet') return `${sayi(Math.max(q > 0 ? 1 : 0, Math.round(q)))} adet`;
+    return miktarYaz({ miktar: q, birim: m.birim === 'kg' ? 'gr' : 'ml' }, 1).ana;
+  };
+  // Alışveriş için: "2,9 kg (≈ 19 tane)" · Mutfak için: "2 su bardağı (360 gr)"
+  const miktarGoster = (id, q, mutfak = false) => {
+    const m = M[id], a = agirlikYaz(id, q);
+    if (m.birim === 'adet') return a;
+    if (mutfak) {
+      const o = olcuYaz(id, q) || (m.tane_gr ? `${sayi(Math.max(1, Math.round(q / m.tane_gr)))} tane` : '');
+      return o ? `${o} <span class="gr">(${a})</span>` : a;
+    }
+    if (m.tane_gr) return `${a} (≈ ${sayi(Math.max(1, Math.round(q / m.tane_gr)))} tane)`;
+    const t = m.olcu?.find(o => ['tane', 'adet', 'demet', 'sap'].includes(o.ad));
+    return t && q / t.miktar >= 0.7 ? `${a} (≈ ${sayi(Math.round(q / t.miktar))} ${t.ad})` : a;
+  };
+  // Bölünemeyen şeyler (yumurta, yufka yaprağı, zeytin tanesi, peynir dilimi…) tam sayıya
+  const yuvarla = (id, q) => {
+    const m = M[id]; if (!m.tam) return q;
+    const birim = m.birim === 'adet' ? 1 : (m.olcu?.[0]?.miktar || m.tane_gr || 1);
+    return Math.max(1, Math.round(q / birim)) * birim;
   };
   const adKucuk = id => kacir(M[id].ad.toLocaleLowerCase('tr-TR'));
   const besinTopla = mal => Object.entries(mal).reduce((s, [id, q]) => {
     s.tl += malzemeTL(id, q); s.kcal += M[id].kcal * malzemeGr(id, q) / 100; s.protein += M[id].protein * malzemeGr(id, q) / 100; return s;
   }, { tl: 0, kcal: 0, protein: 0 });
   const meyve = plan.hane_meyve ? Object.fromEntries(Object.entries(plan.hane_meyve.tane).map(([id, n]) => [id, n * (M[id].tane_gr || 0)])) : {};
+  const paketBirim = m => m.paket ? m.paket.miktar * (m.birim === 'adet' ? 1 : 1000) : null;   // gr / ml / adet
 
   // ---- Bütün hesap (her değişiklikte yeniden)
   const hesapla = () => {
@@ -373,38 +408,62 @@ async function planSayfasi(sekme, params) {
       let tutar = meyveO.tl * fireK, kcal = 0, protein = 0;
       const mal = {};   // bu günün bütün malzemesi (fire dahil), alışveriş için
       const ekle = (id, q) => { mal[id] = (mal[id] || 0) + q; };
-      const ogunler = plan.ogunler.map(([oid, oad]) => ({ oid, oad, yemekler: g[oid].map(did => {
-        const o = besinTopla(yemek[did].malzemeler);
-        for (const [id, q] of Object.entries(yemek[did].malzemeler)) ekle(id, q * porsiyon * fireK);
-        tutar += o.tl * porsiyon * fireK; kcal += o.kcal; protein += o.protein;
-        return { did, tl: o.tl * porsiyon * fireK };
+      const ogunler = plan.ogunler.map(([oid, oad]) => ({ oid, oad, yemekler: (g[oid] || []).map(did => {
+        const kisi = besinTopla(yemek[did].malzemeler);   // 1 porsiyon besin
+        const mik = Object.fromEntries(Object.entries(yemek[did].malzemeler).map(([id, q]) => [id, yuvarla(id, q * porsiyon)]));
+        const t = besinTopla(mik).tl * fireK;
+        for (const [id, q] of Object.entries(mik)) ekle(id, q * fireK);
+        tutar += t; kcal += kisi.kcal; protein += kisi.protein;
+        return { did, tl: t, mik };
       }) }));
       for (const [id, q] of Object.entries(meyve)) ekle(id, q * fireK);
+      const ana = g.aksam.find(d => !/corba|ezogelin|kara_mercimek/.test(d)) || g.aksam[0];
       return { i, tarih, ogunler, mal, tl: tutar, kcal: kcal + meyveKisi, protein,
-        aksam: g.aksam.slice(0, 2).map(d => yemek[d].ad).join(' · '),
-        taze: Object.keys(mal).filter(id => M[id].saklama === 'taze') };
+        aksam: yemek[ana].ad, taze: Object.keys(mal).filter(id => M[id].saklama === 'taze') };
     });
     const sabitTL = ayar.sabit.reduce((s, x) => s + (+x || 0), 0);
-    // Dönem (alışveriş günü → sonraki alışverişe kadar)
-    const donemler = [];
-    for (let g = 0; g < G; g += N) donemler.push({ k: donemler.length, g1: g, g2: Math.min(G, g + N) - 1 });
-    const donemHesap = (g1, g2) => {
-      const top = {}, kullanim = {}, taze = [];
-      for (let i = g1; i <= g2; i++) {
-        const gun = gunler[i];
-        for (const [id, q] of Object.entries(gun.mal)) {
-          if (M[id].saklama === 'taze') { taze.push({ i, id, q }); continue; }
-          top[id] = (top[id] || 0) + q;
-          if (M[id].saklama === 'buzluk') (kullanim[id] ||= []).push({ i, q });
-        }
+    const tuketim = gunler.reduce((s, g) => s + g.tl, 0) + sabitTL;
+
+    // Alışveriş dönemleri + evdeki stok: paketli ürün tam paket alınır, artan sonraki döneme kalır
+    const donemler = [], stok = {};
+    for (let g1 = 0; g1 < G; g1 += N) {
+      const g2 = Math.min(G, g1 + N) - 1;
+      const lazim = {}, kullanim = {}, taze = [];
+      for (let i = g1; i <= g2; i++) for (const [id, q] of Object.entries(gunler[i].mal)) {
+        if (M[id].saklama === 'taze') { taze.push({ i, id, q }); continue; }
+        lazim[id] = (lazim[id] || 0) + q;
+        if (M[id].saklama === 'buzluk') (kullanim[id] ||= []).push({ i, q });
       }
-      const sabitPay = sabitTL * (g2 - g1 + 1) / G;
-      const tutarAna = Object.entries(top).reduce((s, [id, q]) => s + malzemeTL(id, q), 0);
-      const tutarTaze = taze.reduce((s, t) => s + malzemeTL(t.id, t.q), 0);
-      return { g1, g2, top, kullanim, taze, sabitPay, tutarAna, tutarTaze, tutar: tutarAna + tutarTaze + sabitPay };
-    };
-    const ay = donemHesap(0, G - 1);
-    return { porsiyon, kisiSayisi, fireK, meyveO, meyveKisi, gunler, sabitTL, donemler, donemHesap, aylik: ay.tutar };
+      const satir = Object.entries(lazim).map(([id, q]) => {
+        const pk = paketBirim(M[id]), once = stok[id] || 0;
+        let n = null, alinan = q;
+        if (pk) {
+          const eksik = q - once;
+          n = eksik <= pk * 0.03 ? 0 : Math.ceil(eksik / pk - 1e-9);
+          alinan = n * pk;
+          stok[id] = Math.max(0, once + alinan - q);
+        }
+        return { id, lazim: q, once, n, alinan, sonra: pk ? stok[id] : 0, tl: malzemeTL(id, alinan) };
+      });
+      const k = donemler.length;
+      const tazeTL = taze.reduce((s, t) => s + malzemeTL(t.id, t.q), 0);
+      const sabit = k === 0 ? sabitTL : 0;
+      const kasaAna = satir.reduce((s, x) => s + x.tl, 0) + sabit;
+      donemler.push({ k, g1, g2, satir, kullanim, taze, tazeTL, sabit, kasaAna, kasa: kasaAna + tazeTL });
+    }
+    // Tüm ay: dönemlerin toplamı
+    const birlesik = {};
+    for (const d of donemler) for (const x of d.satir) {
+      const b = birlesik[x.id] ||= { id: x.id, lazim: 0, once: 0, n: paketBirim(M[x.id]) ? 0 : null, alinan: 0, sonra: 0, tl: 0 };
+      b.lazim += x.lazim; b.alinan += x.alinan; b.tl += x.tl; if (b.n != null) b.n += x.n; b.sonra = x.sonra;
+    }
+    const ayTaze = donemler.flatMap(d => d.taze), ayTazeTL = donemler.reduce((s, d) => s + d.tazeTL, 0);
+    const aySatir = Object.values(birlesik);
+    const ay = { k: 'ay', g1: 0, g2: G - 1, satir: aySatir, kullanim: {}, taze: ayTaze, tazeTL: ayTazeTL, sabit: sabitTL,
+      kasaAna: aySatir.reduce((s, x) => s + x.tl, 0) + sabitTL };
+    ay.kasa = ay.kasaAna + ayTazeTL;
+    const kalanDeger = aySatir.reduce((s, x) => s + malzemeTL(x.id, x.sonra), 0);
+    return { porsiyon, kisiSayisi, fireK, meyveO, meyveKisi, gunler, sabitTL, donemler, ay, tuketim, kalanDeger };
   };
 
   // Bugünün plan günü (başlangıçtan önce → 1. gün)
@@ -430,56 +489,65 @@ async function planSayfasi(sekme, params) {
   const seritCiz = h => {
     document.getElementById('serit').innerHTML = `
       <span><b>${sayi(h.kisiSayisi)}</b> kişi</span>
-      <span>Aylık <b>${tl(h.aylik)}</b></span>
-      <span>Günlük ort. <b>${tl(h.aylik / G)}</b></span>
-      <span>${N} günde bir alışveriş ≈ <b>${tl(h.aylik / G * N)}</b></span>
+      <span>Bu ay alışveriş <b>${tl(h.ay.kasa)}</b></span>
+      <span>Günlük ort. <b>${tl(h.tuketim / G)}</b></span>
       <span class="serit-ayar">⚙️ değiştir</span>`;
   };
 
   // ---- Ortak parçalar
-  const malzemeSatiri = (mal, kat) => Object.entries(mal).map(([id, q]) => `${miktarGoster(id, q * kat)} ${adKucuk(id)}`).join(' · ');
-  const gunEtiket = (h, i) => `${i + 1}. gün · ${GUN_ADI[h.gunler[i].tarih.getDay()]} ${tarihYaz(h.gunler[i].tarih)}`;
+  const malzemeSatiri = mik => Object.entries(mik).map(([id, q]) => `${miktarGoster(id, q, true)} ${adKucuk(id)}`).join(' · ');
   const aralik = (h, d) => `${tarihYaz(h.gunler[d.g1].tarih)} – ${tarihYaz(h.gunler[d.g2].tarih)}`;
+  const gunKisa = (h, i) => `${GUN_ADI[h.gunler[i].tarih.getDay()]} ${tarihYaz(h.gunler[i].tarih)}`;
 
-  // Alışveriş listesi (bir dönem ya da bütün ay)
-  const listeHTML = (h, dh, kisa = false) => {
+  // Alışveriş listesi: d = bir dönem ya da h.ay
+  const listeHTML = (h, d, kisa = false) => {
+    const tumAy = d.k === 'ay';
+    const alinacak = d.satir.filter(x => x.alinan > 0), evde = d.satir.filter(x => x.alinan === 0);
     const gruplar = {};
-    for (const [id, q] of Object.entries(dh.top)) (gruplar[M[id].kategori] ||= []).push([id, q]);
+    for (const x of alinacak) (gruplar[M[x.id].kategori] ||= []).push(x);
     let govde = '';
     for (const kat of [...new Set(Object.values(M).map(m => m.kategori))]) {
       if (!gruplar[kat]) continue;
-      let katTL = 0;
-      const satirlar = gruplar[kat].sort((a, b) => malzemeTL(b[0], b[1]) - malzemeTL(a[0], a[1])).map(([id, q]) => {
-        const m = M[id], t = malzemeTL(id, q); katTL += t;
-        const birimMik = m.birim === 'adet' ? q : q / 1000;
-        const paket = m.paket ? `${sayi(Math.max(1, Math.ceil(birimMik / m.paket.miktar - 0.05)))} × ${kacir(m.paket.ad)}` : '';
+      const katTL = gruplar[kat].reduce((s, x) => s + x.tl, 0);
+      const satirlar = gruplar[kat].sort((a, b) => b.tl - a.tl).map(x => {
+        const m = M[x.id];
+        const al = x.n != null ? `${sayi(x.n)} × ${kacir(m.paket.ad)}` : miktarGoster(x.id, x.alinan);
+        const notlar = [];
+        if (x.n != null) {
+          const pk = paketBirim(m);
+          if (x.once > pk * 0.05) notlar.push(`evde ${agirlikYaz(x.id, x.once)} vardı`);
+          notlar.push(`${tumAy ? 'ayda' : 'bu dönem'} lazım ${agirlikYaz(x.id, x.lazim)}`);
+          if (x.sonra > pk * 0.05) notlar.push(`artan ${agirlikYaz(x.id, x.sonra)} ${tumAy ? 'ay sonunda evde kalır' : 'sonraki alışverişe kalır'}`);
+        }
         let buz = '';
-        if (m.saklama === 'buzluk' && dh.kullanim[id]) {
-          const yaz = k => `<b>${GUN_ADI[h.gunler[k.i].tarih.getDay()]} ${tarihYaz(h.gunler[k.i].tarih)}</b> ${miktarGoster(id, k.q)}`;
-          const ku = dh.kullanim[id];
-          const bugun = ku.find(k => k.i === dh.g1), yarin = ku.find(k => k.i === dh.g1 + 1), sonra = ku.filter(k => k.i > dh.g1 + 1);
+        if (m.saklama === 'buzluk' && d.kullanim[x.id]) {
+          const yaz = k => `<b>${gunKisa(h, k.i)}</b> ${miktarGoster(x.id, k.q)}`;
+          const ku = d.kullanim[x.id];
+          const bugun = ku.find(k => k.i === d.g1), yarin = ku.find(k => k.i === d.g1 + 1), sonra = ku.filter(k => k.i > d.g1 + 1);
           buz = `<span class="buz">${[
-            bugun && `🍳 ${miktarGoster(id, bugun.q)} alışveriş günü pişecek`,
+            bugun && `🍳 ${miktarGoster(x.id, bugun.q)} alışveriş günü pişecek`,
             yarin && `🧊 ${yaz(yarin)} — ertesi gün pişecek, buzdolabında kalsın`,
             sonra.length && `❄️ poşetlere bölüp buzluğa koy: ${sonra.map(yaz).join(' · ')}`,
           ].filter(Boolean).join('<br>')}</span>`;
         }
-        return `<tr><td><label class="tik"><input type="checkbox"> <span>${kacir(m.ad)}${buz}</span></label></td><td>${miktarGoster(id, q)}${paket ? `<span class="paket-mobil">${paket}</span>` : ''}</td><td class="soluk paket-sutun">${paket}</td><td>${tl(t)}</td></tr>`;
+        return `<tr><td><label class="tik"><input type="checkbox"> <span>${kacir(m.ad)}${notlar.length ? `<span class="ek">${notlar.join(' · ')}</span>` : ''}${buz}</span></label></td>
+          <td class="al">${al}</td><td>${tl(x.tl)}</td></tr>`;
       }).join('');
-      govde += `<tr class="kat-satir"><td colspan="2">${kacir(kat)}</td><td class="paket-sutun"></td><td>${tl(katTL)}</td></tr>${satirlar}`;
+      govde += `<tr class="kat-satir"><td colspan="2">${kacir(kat)}</td><td>${tl(katTL)}</td></tr>${satirlar}`;
     }
-    const gunSay = dh.g2 - dh.g1 + 1;
-    govde += fiyatVeri.sabit.map((s, i) => `<tr><td>${kacir(s.ad)}</td><td class="soluk">${gunSay < G ? 'aylık payı' : 'aylık'}</td><td class="paket-sutun"></td><td>${tl(dh.sabitPay * (+ayar.sabit[i] || 0) / (h.sabitTL || 1))}</td></tr>`).join('');
-    const taze = dh.taze.length ? `
-      <div class="taze-kutu"><h3>🐟 Taze alınacaklar — alışveriş gününde değil, pişirileceği gün</h3><ul>${dh.taze.map(t =>
+    if (d.sabit) govde += fiyatVeri.sabit.map((s, i) => `<tr><td>${kacir(s.ad)}<span class="ek">ayda bir alınır</span></td><td class="al">—</td><td>${tl(+ayar.sabit[i] || 0)}</td></tr>`).join('');
+    const evdeHTML = evde.length ? `<details class="evde-var"><summary>✅ Evde var, bu sefer alma (${evde.length} kalem)</summary><ul>${evde.map(x =>
+      `<li>${kacir(M[x.id].ad)} — lazım ${agirlikYaz(x.id, x.lazim)}, evde ${agirlikYaz(x.id, x.once)}</li>`).join('')}</ul></details>` : '';
+    const taze = d.taze.length ? `
+      <div class="taze-kutu"><h3>🐟 Taze alınacaklar — alışveriş gününde değil, pişirileceği gün</h3><ul>${d.taze.map(t =>
         `<li><b>${GUN_TAM[h.gunler[t.i].tarih.getDay()]} ${tarihYaz(h.gunler[t.i].tarih)}</b> (${t.i + 1}. gün): ${miktarGoster(t.id, t.q)} ${adKucuk(t.id)} <span class="soluk">≈ ${tl(malzemeTL(t.id, t.q))}</span></li>`).join('')}</ul>
-        <p class="dipnot">${[...new Set(dh.taze.map(t => M[t.id].saklama_not).filter(Boolean))].map(kacir).join(' ')}</p></div>` : '';
+        <p class="dipnot">${[...new Set(d.taze.map(t => M[t.id].saklama_not).filter(Boolean))].map(kacir).join(' ')}</p></div>` : '';
     return `
-      <div class="tablo-kap"><table class="besin alisveris"><thead><tr><th>Alışveriş gününde al</th><th>Gereken</th><th class="paket-sutun">Alınacak</th><th>Tutar</th></tr></thead>
-      <tbody>${govde}</tbody><tfoot><tr><td colspan="2">Alışveriş günü toplamı</td><td class="paket-sutun"></td><td>${tl(dh.tutarAna + dh.sabitPay)}</td></tr></tfoot></table></div>
-      ${taze}
-      <p class="toplam-satir">Bu ${gunSay < G ? `${gunSay} günün` : 'ayın'} toplam gıda harcaması${dh.taze.length ? ' (taze alınacaklar dahil)' : ''}: <b>${tl(dh.tutar)}</b> <span class="soluk">· %${sayi(ayar.fire)} fire dahil</span></p>
-      ${kisa ? '' : '<p class="dipnot">Paketli ürünlerde "alınacak" sütunu o dönem için gereken paket sayısıdır; artan sonraki döneme kalır. Bakliyat, tahıl, yağ ve salçayı ayda bir toplu almak daha ucuzdur.</p>'}`;
+      <div class="tablo-kap"><table class="besin alisveris"><thead><tr><th>${tumAy ? 'Ay boyunca alınacaklar' : 'Alışveriş gününde al'}</th><th>Al</th><th>Tutar</th></tr></thead>
+      <tbody>${govde}</tbody><tfoot><tr><td colspan="2">${tumAy ? 'Market toplamı (ay)' : 'Kasaya ödenecek'}</td><td>${tl(d.kasaAna)}</td></tr></tfoot></table></div>
+      ${evdeHTML}${taze}
+      ${d.taze.length ? `<p class="toplam-satir">Taze alınacaklar dahil ${tumAy ? 'ayın' : 'bu dönemin'} toplamı: <b>${tl(d.kasa)}</b></p>` : ''}
+      ${kisa ? '' : `<p class="dipnot">Paketli ürünler tam paket alınır (ör. ayçiçek yağı 5 lt, yumurta 30'lu); artan kısım evde kalır ve sonraki alışverişte hesaba katılır. Açık satılan sebze-meyve gerektiği kadar alınır. %${sayi(ayar.fire)} fire payı dahildir.${tumAy ? ` Ay sonunda evde ≈ ${tl(h.kalanDeger)} değerinde ürün kalır.` : ''}</p>`}`;
   };
 
   // Bir günün tam görünümü
@@ -488,8 +556,8 @@ async function planSayfasi(sekme, params) {
     const yarin = h.gunler[i + 1];
     const kartlar = [];
     if (i % N === 0) {
-      const d = h.donemler[Math.floor(i / N)], dh = h.donemHesap(d.g1, d.g2);
-      kartlar.push(`<details class="kart-uyari alisveris-kart"><summary>🛒 <b>Bugün alışveriş günü</b> — ${d.g1 + 1}–${d.g2 + 1}. gün (${aralik(h, d)}) için ≈ <b>${tl(dh.tutarAna + dh.sabitPay)}</b>${dh.taze.length ? ` + taze ${tl(dh.tutarTaze)}` : ''} <span class="ac-kapa">listeyi göster</span></summary>${listeHTML(h, dh, true)}</details>`);
+      const d = h.donemler[Math.floor(i / N)];
+      kartlar.push(`<details class="kart-uyari alisveris-kart"><summary>🛒 <b>Bugün alışveriş günü</b> — ${d.g1 + 1}–${d.g2 + 1}. gün (${aralik(h, d)}) için kasaya ≈ <b>${tl(d.kasaAna)}</b>${d.taze.length ? ` + taze ${tl(d.tazeTL)}` : ''} <span class="ac-kapa">listeyi göster</span></summary>${listeHTML(h, d, true)}</details>`);
     }
     if (g.taze.length) kartlar.push(`<div class="kart-uyari taze">🐟 <b>Bugün taze al:</b> ${g.taze.map(id => `${miktarGoster(id, g.mal[id])} ${adKucuk(id)}`).join(', ')}<span class="soluk"> — ${kacir(g.aksam)}</span></div>`);
     if (yarin) {
@@ -505,18 +573,18 @@ async function planSayfasi(sekme, params) {
       </div>
       ${kartlar.join('')}
       <div class="ozet-kutular">
-        <div class="kutu"><b>${tl(g.tl)}</b><span>bugünün maliyeti</span></div>
-        <div class="kutu"><b>${sayi(h.porsiyon, 2)}</b><span>porsiyon / yemek</span></div>
+        <div class="kutu"><b>${tl(g.tl)}</b><span>bugün tüketilen</span></div>
+        <div class="kutu"><b>${sayi(h.kisiSayisi)} kişi</b><span>${sayi(h.porsiyon, 2)} porsiyon yapılır</span></div>
         <div class="kutu"><b>${sayi(Math.round(g.kcal))} kcal</b><span>yetişkin erkek (kadın ≈ ${sayi(Math.round(g.kcal * 0.82))})</span></div>
       </div>
       <div class="ogun-izgara">
-      ${g.ogunler.map(o => `<section class="panel ogun"><h3>${o.oad}<span>${tl(o.yemekler.reduce((s, y) => s + y.tl, 0))}</span></h3>
+      ${g.ogunler.map(o => `<section class="panel ogun"><h3>${o.oad}<span>${tl(o.yemekler.reduce((s, y) => s + y.tl, 0) + (o.oid === 'gece' && plan.hane_meyve ? h.meyveO.tl * h.fireK : 0))}</span></h3>
         <ul>${o.yemekler.map(y => { const ym = yemek[y.did]; return `<li><b>${kacir(ym.ad)}</b>
-          <span class="ek">${malzemeSatiri(ym.malzemeler, h.porsiyon)}</span>
-          ${ym.yapilis ? `<span class="yapilis">👩‍🍳 ${kacir(ym.yapilis)}</span>` : ''}</li>`; }).join('')}</ul></section>`).join('')}
-      ${plan.hane_meyve ? `<section class="panel ogun"><h3>${kacir(plan.hane_meyve.ad)}<span>${tl(h.meyveO.tl * h.fireK)}</span></h3><ul><li><span class="ek">${malzemeSatiri(meyve, 1)}</span></li></ul></section>` : ''}
+          <span class="ek">${malzemeSatiri(y.mik)}</span>
+          ${ym.yapilis ? `<span class="yapilis">👩‍🍳 ${kacir(ym.yapilis)}</span>` : ''}</li>`; }).join('')}
+          ${o.oid === 'gece' && plan.hane_meyve ? `<li><b>Meyve</b><span class="ek">${malzemeSatiri(meyve)}</span></li>` : ''}</ul></section>`).join('')}
       </div>
-      <p class="dipnot">Miktarlar ${sayi(h.kisiSayisi)} kişi (${sayi(h.porsiyon, 2)} porsiyon) içindir. Kişi sayısını ⚙️ Ayarlar'dan değiştir.</p>`;
+      <p class="dipnot">Miktarlar ${sayi(h.kisiSayisi)} kişi (${sayi(h.porsiyon, 2)} porsiyon) içindir; su bardağı 200 ml, yemek kaşığı 15 ml. Kişi sayısını ⚙️ Ayarlar'dan değiştir.</p>`;
   };
 
   // ---- Sekmeler
@@ -540,8 +608,8 @@ async function planSayfasi(sekme, params) {
       let html = '';
       h.gunler.forEach((g, i) => {
         if (i % N === 0) {
-          const d = h.donemler[i / N], dh = h.donemHesap(d.g1, d.g2);
-          html += `<a class="menu-alisveris" href="#/plan/alisveris?d=${d.k}">🛒 Alışveriş günü · ${aralik(h, d)} · ≈ ${tl(dh.tutarAna + dh.sabitPay)}<span>listeyi aç ›</span></a>`;
+          const d = h.donemler[i / N];
+          html += `<a class="menu-alisveris" href="#/plan/alisveris?d=${d.k}">🛒 Alışveriş günü · ${aralik(h, d)} · ≈ ${tl(d.kasa)}<span>listeyi aç ›</span></a>`;
         }
         html += `<a class="menu-gun ${i === bi ? 'bugun' : ''}" href="#/plan/bugun?gun=${i + 1}">
           <span class="gun-no">${i + 1}</span><span class="gun-tarih">${GUN_ADI[g.tarih.getDay()]} ${tarihYaz(g.tarih)}</span>
@@ -554,13 +622,13 @@ async function planSayfasi(sekme, params) {
       const ciz = () => {
         const h = hesapla(); seritCiz(h);
         secDonem = Math.min(secDonem, h.donemler.length);
-        const dh = secDonem === h.donemler.length ? h.donemHesap(0, G - 1) : h.donemHesap(h.donemler[secDonem].g1, h.donemler[secDonem].g2);
+        const dh = secDonem === h.donemler.length ? h.ay : h.donemler[secDonem];
         ic.innerHTML = `
           <section class="panel">
             <h2>Alışveriş günleri</h2>
             <div class="donem-sec">${h.donemler.map(d => `<button data-d="${d.k}" class="${d.k === secDonem ? 'secili' : ''}">
-              <b>${GUN_ADI[h.gunler[d.g1].tarih.getDay()]} ${tarihYaz(h.gunler[d.g1].tarih)}</b><small>${d.g1 + 1}–${d.g2 + 1}. gün için</small></button>`).join('')}
-              <button data-d="${h.donemler.length}" class="${secDonem === h.donemler.length ? 'secili' : ''}"><b>Tüm ay</b><small>${G} gün</small></button></div>
+              <b>${GUN_ADI[h.gunler[d.g1].tarih.getDay()]} ${tarihYaz(h.gunler[d.g1].tarih)}</b><small>${d.g1 + 1}–${d.g2 + 1}. gün · ${tl(d.kasa)}</small></button>`).join('')}
+              <button data-d="${h.donemler.length}" class="${secDonem === h.donemler.length ? 'secili' : ''}"><b>Tüm ay</b><small>${G} gün · ${tl(h.ay.kasa)}</small></button></div>
           </section>
           <section class="panel">${secDonem < h.donemler.length ? `<h2>🛒 ${GUN_TAM[h.gunler[dh.g1].tarih.getDay()]} ${tarihYaz(h.gunler[dh.g1].tarih)} alışverişi <span class="soluk">(${aralik(h, h.donemler[secDonem])})</span></h2>` : '<h2>Bütün ayın ihtiyacı</h2>'}
             ${listeHTML(h, dh)}</section>`;
@@ -575,7 +643,7 @@ async function planSayfasi(sekme, params) {
         const h = hesapla(); seritCiz(h);
         let topPlan = 0, topOdenen = 0;
         const satir = h.donemler.map(d => {
-          const p = h.donemHesap(d.g1, d.g2).tutar, o = ayar.odenen[d.k]; topPlan += p; if (o) topOdenen += o;
+          const p = d.kasa, o = ayar.odenen[d.k]; topPlan += p; if (o) topOdenen += o;
           const fark = o ? o - p : null;
           return `<tr><td><a href="#/plan/alisveris?d=${d.k}">${GUN_ADI[h.gunler[d.g1].tarih.getDay()]} ${tarihYaz(h.gunler[d.g1].tarih)}</a><span class="ek-satir">${d.g1 + 1}–${d.g2 + 1}. gün</span></td><td>${tl(p)}</td>
             <td><input type="number" inputmode="decimal" min="0" step="1" data-o="${d.k}" value="${o ?? ''}" placeholder="—"></td>
@@ -692,8 +760,9 @@ async function planSayfasi(sekme, params) {
         <section class="panel notlar"><h2>Bu menü neye göre hazırlandı?</h2><ul>
           <li>Yemekler senin listenden seçildi. Aralıkta olduğumuz için patlıcan, biber dolması, taze fasulye, semizotu gibi yaz yemekleri yok; mevsimi gelince eklenebilir.</li>
           <li>Haftada 2 balık (hamsi ve istavritin mevsimi), 2 tavuk, 2–3 kuru baklagil var. Kırmızı et haftada 1–2 öğün, sebzelerin içinde az kıyma olarak.</li>
-          <li>Alışveriş ${N} günde bir yapılır. Kıyma ve tavuk alışveriş günü alınır, pişeceği güne göre bölünüp buzluğa konur. Balık taze olsun diye pişirileceği gün alınır.</li>
-          <li>Meyve bütün aile için hesaplandı: her gün ${plan.hane_meyve ? Object.entries(plan.hane_meyve.tane).map(([id, n]) => `${n} ${adKucuk(id)}`).join(', ') : ''}. Ara öğünde kuruyemiş ve süt ürünü, pazar günleri ev tatlısı var.</li>
+          <li>Günde iki öğün var: doyurucu bir kahvaltı ve çorbalı akşam yemeği. Gece çayının yanında meyve ve kuruyemiş, cumartesi kısır, pazar ev tatlısı var. Lise öğrencisi okulda öğle yiyorsa ona ayrıca beslenme konabilir.</li>
+          <li>Alışveriş ${N} günde bir yapılır. Paketli ürünler (yağ, bakliyat, yumurta, yufka…) tam paket alınır, artanı evde kalır ve sonraki alışverişte hesaba katılır. Kıyma ve tavuk alışveriş günü alınır, pişeceği güne göre bölünüp buzluğa konur. Balık taze olsun diye pişirileceği gün alınır.</li>
+          <li>Meyve bütün aile için hesaplandı: her gün ${plan.hane_meyve ? Object.entries(plan.hane_meyve.tane).map(([id, n]) => `${n} ${adKucuk(id)}`).join(', ') : ''}. </li>
           <li>Lise öğrencisi büyüme çağında olduğu için tam yetişkin porsiyonu yer. Kadın porsiyonu erkeğinkinin %82'si (TÜRK-İŞ oranı).</li>
           <li>Fiyatlar zincir marketlerin raf fiyatlarıdır. Paketli tam buğday ekmeği pahalıdır (~200 TL/kg); fırından alıyorsan 💲 Fiyatlar'dan kendi fiyatını yaz.</li>
           <li>Kalori ve protein yaklaşık değerlerdir. Diyabet, tansiyon, alerji gibi özel bir durum varsa diyetisyene danış.</li>
@@ -702,7 +771,7 @@ async function planSayfasi(sekme, params) {
         const turkis = { erkek: 11780.71, kadin: 9692.92, lise: 11649.46, cocuk: 9700, kucuk: 6384.86 };
         const ti = plan.kisiler.reduce((s, k) => s + (ayar.kisi[k.id] || 0) * (turkis[k.id] || 0), 0);
         document.getElementById('karsilastir').innerHTML = ti
-          ? `TÜRK-İŞ'in Kasım 2026 hesabına göre bu evin sağlıklı beslenmesi için gereken aylık gıda harcaması ≈ <b>${tl(ti)}</b> (Ankara, daha geniş sepet). Bu menü ≈ <b>${tl(h.aylik)}</b>.` : '';
+          ? `TÜRK-İŞ'in Kasım 2026 hesabına göre bu evin sağlıklı beslenmesi için gereken aylık gıda harcaması ≈ <b>${tl(ti)}</b> (Ankara, daha geniş sepet). Bu menünün aylık alışverişi ≈ <b>${tl(h.ay.kasa)}</b>.` : '';
       };
       const yenile = () => { const h = hesapla(); seritCiz(h); karsilastir(h); };
       ic.addEventListener('input', e => {
