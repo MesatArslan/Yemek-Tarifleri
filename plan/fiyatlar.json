@@ -1,0 +1,2558 @@
+{
+ "_aciklama": "Fiyatlar: Aralık 2026 zincir market ortalaması tahmini (TL / birim). Sayfadaki fiyat tablosundan değiştirip \"Fiyat dosyasını indir\" ile bu dosyanın yerine koyabilirsin. Besin: 100 gr / 100 ml başına, USDA FoodData Central yaklaşık değerleri.",
+ "guncelleme": "2026-12-10",
+ "malzemeler": {
+  "kiyma": {
+   "ad": "Dana kıyma (orta yağlı)",
+   "kategori": "Et · Tavuk · Balık",
+   "birim": "kg",
+   "fiyat": 697.5,
+   "kcal": 250,
+   "protein": 17.0,
+   "paket": {
+    "miktar": 0.5,
+    "ad": "500 gr"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 697.5,
+     "urun": "Kombinet Dana Kıyma 400 Gr",
+     "raf": 279.0
+    },
+    "bim": {
+     "fiyat": 645.0,
+     "urun": "Dondurulmuş Dana Kıyma 1 Kg",
+     "raf": 645.0
+    },
+    "carrefour": {
+     "fiyat": 859.8,
+     "urun": "Dana Kıyma 500 Gr",
+     "raf": 429.9
+    },
+    "hakmar": {
+     "fiyat": 860.0,
+     "urun": "Haket %20 Yağlı Dana Kıyma 500 Gr",
+     "raf": 430.0
+    },
+    "migros": {
+     "fiyat": 825.0,
+     "urun": "Uzman Kasap Dana Kıyma 400 Gr",
+     "raf": 330.0
+    },
+    "sok": {
+     "fiyat": 825.0,
+     "urun": "Lezzetlim Dana Kıyma 400 Gr",
+     "raf": 330.0
+    },
+    "tarim_kredi": {
+     "fiyat": 600.0,
+     "urun": "Et ve Süt Kurumu Kıyma 1 Kg",
+     "raf": 600.0
+    }
+   }
+  },
+  "tavuk_gogus": {
+   "ad": "Tavuk göğüs",
+   "kategori": "Et · Tavuk · Balık",
+   "birim": "kg",
+   "fiyat": 279.0,
+   "kcal": 120,
+   "protein": 22.5,
+   "paket": {
+    "miktar": 1,
+    "ad": "1 kg"
+   },
+   "marketler": {
+    "bim": {
+     "fiyat": 219.0,
+     "urun": "Tazem Piliç Bütün Göğüs 1 Kg",
+     "raf": 219.0
+    },
+    "carrefour": {
+     "fiyat": 249.95,
+     "urun": "Banvit Bonfile Göğüs 1 Kg",
+     "raf": 249.95
+    },
+    "sok": {
+     "fiyat": 339.0,
+     "urun": "Keskinoğlu Piliç Göğüs Fileto MAP 1 Kg",
+     "raf": 339.0
+    }
+   }
+  },
+  "tavuk_but": {
+   "ad": "Tavuk but / baget (kemikli)",
+   "kategori": "Et · Tavuk · Balık",
+   "birim": "kg",
+   "fiyat": 162.14,
+   "kcal": 150,
+   "protein": 13.0,
+   "paket": {
+    "miktar": 1,
+    "ad": "1 kg"
+   },
+   "marketler": {
+    "bim": {
+     "fiyat": 175.29,
+     "urun": "Tazem Piliç Kalçalı But 850 Gr",
+     "raf": 149.0
+    },
+    "carrefour": {
+     "fiyat": 119.95,
+     "urun": "Banvit Kalçalı But 1 Kg",
+     "raf": 119.95
+    },
+    "sok": {
+     "fiyat": 149.0,
+     "urun": "Keskinoğlu Piliç Kalçalı But MAP 1 Kg",
+     "raf": 149.0
+    },
+    "tarim_kredi": {
+     "fiyat": 149.0,
+     "urun": "Erpiliç Taze Ekonomik Tabak But 1 Kg",
+     "raf": 149.0
+    }
+   }
+  },
+  "tavuk_kanat": {
+   "ad": "Tavuk kanat",
+   "kategori": "Et · Tavuk · Balık",
+   "birim": "kg",
+   "fiyat": 229.0,
+   "kcal": 190,
+   "protein": 17.5,
+   "paket": {
+    "miktar": 1,
+    "ad": "1 kg"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 229.0,
+     "urun": "Lezita Dondurulmuş Tabak Piliç Kanat 1 Kg",
+     "raf": 229.0
+    },
+    "bim": {
+     "fiyat": 229.0,
+     "urun": "Tazem Piliç Üst Kanat 1 Kg",
+     "raf": 229.0
+    },
+    "carrefour": {
+     "fiyat": 115.95,
+     "urun": "Banvit Piliç Izgara Kanat 1 Kg",
+     "raf": 115.95
+    },
+    "hakmar": {
+     "fiyat": 369.0,
+     "urun": "Şenpiliç Lezita Tavuk Kanat 1 Kg",
+     "raf": 369.0
+    },
+    "migros": {
+     "fiyat": 249.95,
+     "urun": "Banvit Piliç Kanat 1 Kg",
+     "raf": 249.95
+    },
+    "sok": {
+     "fiyat": 299.0,
+     "urun": "Keskinoğlu Kanat MAP 1 Kg",
+     "raf": 299.0
+    },
+    "tarim_kredi": {
+     "fiyat": 299.0,
+     "urun": "Erpiliç Taze Tabak Kanat Izgara 1 Kg",
+     "raf": 299.0
+    }
+   }
+  },
+  "balik": {
+   "ad": "Mevsim balığı (hamsi / istavrit / palamut)",
+   "kategori": "Et · Tavuk · Balık",
+   "birim": "kg",
+   "fiyat": 244.62,
+   "kcal": 75,
+   "protein": 11.0,
+   "paket": {
+    "miktar": 0.5,
+    "ad": "½ kg"
+   },
+   "marketler": {
+    "carrefour": {
+     "fiyat": 398.0,
+     "urun": "Balık Dünyası Dondurulmuş Hamsi 500 Gr",
+     "raf": 199.0
+    },
+    "sok": {
+     "fiyat": 244.62,
+     "urun": "Balık Dünyası Hamsi Temizlenmiş 650 Gr",
+     "raf": 159.0
+    }
+   }
+  },
+  "yumurta": {
+   "ad": "Yumurta",
+   "kategori": "Süt ürünleri · Yumurta",
+   "birim": "adet",
+   "fiyat": 5.98,
+   "kcal": 143,
+   "protein": 12.6,
+   "paket": {
+    "miktar": 30,
+    "ad": "30'lu koli"
+   },
+   "adet_gr": 50,
+   "marketler": {
+    "a101": {
+     "fiyat": 4.97,
+     "urun": "Yumurta M Boy 53-62 Gr 30 Adet",
+     "raf": 149.0
+    },
+    "bim": {
+     "fiyat": 7.0,
+     "urun": "Bili Bili Yumurta 15 Adet",
+     "raf": 105.0
+    },
+    "carrefour": {
+     "fiyat": 5.17,
+     "urun": "Carrefour Yumurta 30 Adet",
+     "raf": 154.95
+    },
+    "migros": {
+     "fiyat": 6.0,
+     "urun": "Keskinoğlu Yumurta 53-62 Gr 30 Adet",
+     "raf": 179.95
+    },
+    "tarim_kredi": {
+     "fiyat": 5.97,
+     "urun": "Keskinoğlu Yumurta M Boy 30 Adet",
+     "raf": 179.0
+    }
+   }
+  },
+  "sut": {
+   "ad": "Süt (tam yağlı)",
+   "kategori": "Süt ürünleri · Yumurta",
+   "birim": "lt",
+   "fiyat": 45.25,
+   "kcal": 61,
+   "protein": 3.2,
+   "paket": {
+    "miktar": 1,
+    "ad": "1 lt"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 52.5,
+     "urun": "Birşah Yağlı Süt 1 Lt",
+     "raf": 52.5
+    },
+    "bim": {
+     "fiyat": 38.0,
+     "urun": "Pınar %0,5 Yağlı Süt 1 Lt",
+     "raf": 38.0
+    },
+    "carrefour": {
+     "fiyat": 52.75,
+     "urun": "Carrefour Yağlı Süt 1 Lt",
+     "raf": 52.75
+    },
+    "hakmar": {
+     "fiyat": 85.0,
+     "urun": "Pınar Süt 1 Lt",
+     "raf": 85.0
+    },
+    "migros": {
+     "fiyat": 74.5,
+     "urun": "İçim Süt 1 Lt",
+     "raf": 74.5
+    }
+   }
+  },
+  "yogurt": {
+   "ad": "Yoğurt",
+   "kategori": "Süt ürünleri · Yumurta",
+   "birim": "kg",
+   "fiyat": 79.67,
+   "kcal": 61,
+   "protein": 3.5,
+   "paket": {
+    "miktar": 3,
+    "ad": "3 kg kova"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 79.67,
+     "urun": "Kebir Yoğurt Bidon 1.5 Kg",
+     "raf": 119.5
+    },
+    "bim": {
+     "fiyat": 53.0,
+     "urun": "Yörsan %0.6 Yağlı Yoğurt 3 Kg",
+     "raf": 159.0
+    },
+    "carrefour": {
+     "fiyat": 71.67,
+     "urun": "Carrefour Tam Yağlı Yoğurt 1.5 Kg",
+     "raf": 107.5
+    },
+    "hakmar": {
+     "fiyat": 66.33,
+     "urun": "Göynük Tam Yağlı Yoğurt 3 Kg",
+     "raf": 199.0
+    },
+    "migros": {
+     "fiyat": 84.5,
+     "urun": "Torku Tam Yağlı Yoğurt 2 Kg",
+     "raf": 169.0
+    },
+    "sok": {
+     "fiyat": 89.2,
+     "urun": "Mis Tam Yağlı Homojenize Yoğurt 750 Gr",
+     "raf": 66.9
+    },
+    "tarim_kredi": {
+     "fiyat": 183.0,
+     "urun": "Tarım Kredi Çömlek Yoğurt 1 Kg",
+     "raf": 183.0
+    }
+   }
+  },
+  "beyaz_peynir": {
+   "ad": "Beyaz peynir",
+   "kategori": "Süt ürünleri · Yumurta",
+   "birim": "kg",
+   "fiyat": 318.67,
+   "kcal": 264,
+   "protein": 14.0,
+   "paket": {
+    "miktar": 0.5,
+    "ad": "500 gr"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 269.0,
+     "urun": "Peynes Beyaz Peynir 1 Kg",
+     "raf": 269.0
+    },
+    "bim": {
+     "fiyat": 318.67,
+     "urun": "Aknaz Beyaz Peynir Kutu 750 Gr",
+     "raf": 239.0
+    },
+    "carrefour": {
+     "fiyat": 411.8,
+     "urun": "Sütaş Beyaz Peynir 250 Gr",
+     "raf": 102.95
+    },
+    "hakmar": {
+     "fiyat": 430.0,
+     "urun": "Ekici Beyaz Peynir 500 Gr",
+     "raf": 215.0
+    },
+    "migros": {
+     "fiyat": 427.9,
+     "urun": "Akpınar Beyaz Peynir 1 Kg",
+     "raf": 427.9
+    },
+    "sok": {
+     "fiyat": 318.67,
+     "urun": "Mis Tam Yağlı Beyaz Peynir 750 Gr",
+     "raf": 239.0
+    }
+   }
+  },
+  "kasar": {
+   "ad": "Kaşar peyniri",
+   "kategori": "Süt ürünleri · Yumurta",
+   "birim": "kg",
+   "fiyat": 478.0,
+   "kcal": 350,
+   "protein": 25.0,
+   "paket": {
+    "miktar": 0.5,
+    "ad": "500 gr"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 478.0,
+     "urun": "Tarabya Kaşar Peyniri 500 Gr",
+     "raf": 239.0
+    },
+    "bim": {
+     "fiyat": 427.14,
+     "urun": "Pınar Tam Yağlı Taze Kaşar Peyniri 700 Gr",
+     "raf": 299.0
+    },
+    "carrefour": {
+     "fiyat": 591.8,
+     "urun": "Carrefour Kaşar Peyniri 500 Gr",
+     "raf": 295.9
+    },
+    "hakmar": {
+     "fiyat": 472.5,
+     "urun": "Haktat Kaşar Peyniri 400 Gr",
+     "raf": 189.0
+    },
+    "migros": {
+     "fiyat": 799.75,
+     "urun": "Yörsan Tam Yağlı Kaşar Peyniri 400 Gr",
+     "raf": 319.9
+    },
+    "sok": {
+     "fiyat": 650.0,
+     "urun": "Sütaş Kaşar Peyniri 500 Gr",
+     "raf": 325.0
+    },
+    "tarim_kredi": {
+     "fiyat": 515.0,
+     "urun": "Onur Kaşar Peyniri 600 Gr",
+     "raf": 309.0
+    }
+   }
+  },
+  "tereyagi": {
+   "ad": "Tereyağı",
+   "kategori": "Süt ürünleri · Yumurta",
+   "birim": "kg",
+   "fiyat": 478.0,
+   "kcal": 717,
+   "protein": 0.9,
+   "paket": {
+    "miktar": 0.25,
+    "ad": "250 gr"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 469.0,
+     "urun": "Milkten Tereyağı 1 Kg",
+     "raf": 469.0
+    },
+    "bim": {
+     "fiyat": 598.57,
+     "urun": "Yörsan Tereyağı 700 Gr",
+     "raf": 419.0
+    },
+    "carrefour": {
+     "fiyat": 619.8,
+     "urun": "Carrefour Tereyağı 500 Gr",
+     "raf": 309.9
+    },
+    "migros": {
+     "fiyat": 850.0,
+     "urun": "Güneşoğlu Tereyağı 500 Gr",
+     "raf": 425.0
+    },
+    "sok": {
+     "fiyat": 478.0,
+     "urun": "Mis Tereyağı 500 Gr",
+     "raf": 239.0
+    },
+    "tarim_kredi": {
+     "fiyat": 558.0,
+     "urun": "Tarsüt Tereyağı 500 Gr",
+     "raf": 279.0
+    }
+   }
+  },
+  "krema": {
+   "ad": "Sıvı krema",
+   "kategori": "Süt ürünleri · Yumurta",
+   "birim": "lt",
+   "fiyat": 228.5,
+   "kcal": 300,
+   "protein": 2.0,
+   "paket": {
+    "miktar": 0.2,
+    "ad": "200 ml"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 259.0,
+     "urun": "Tikveşli Az Yağlı Krema 500 Ml",
+     "raf": 129.5
+    },
+    "bim": {
+     "fiyat": 198.0,
+     "urun": "Tikveşli %18 Yağlı Krema 500 Ml",
+     "raf": 99.0
+    },
+    "carrefour": {
+     "fiyat": 334.75,
+     "urun": "İçim Şef %18 Yağlı Krema 200 Ml",
+     "raf": 66.95
+    },
+    "hakmar": {
+     "fiyat": 298.75,
+     "urun": "İçim Şef %18 Yağlı Krema 200 Ml",
+     "raf": 59.75
+    },
+    "migros": {
+     "fiyat": 332.5,
+     "urun": "Sek %18 Yağlı Krema 200 Ml",
+     "raf": 66.5
+    },
+    "tarim_kredi": {
+     "fiyat": 280.0,
+     "urun": "Sütaş Yemeklik Krema 200 Ml",
+     "raf": 56.0
+    }
+   }
+  },
+  "ekmek": {
+   "ad": "Tam buğday ekmeği",
+   "kategori": "Ekmek · Tahıl · Bakliyat",
+   "birim": "kg",
+   "fiyat": 196.41,
+   "kcal": 247,
+   "protein": 13.0,
+   "paket": {
+    "miktar": 0.5,
+    "ad": "somun (~500 gr)"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 244.44,
+     "urun": "Uno Tam Buğday Unlu Tava Ekmek 450 Gr",
+     "raf": 110.0
+    },
+    "carrefour": {
+     "fiyat": 227.08,
+     "urun": "Untad Otantik Tam Buğdaylı Ekmek 480 Gr",
+     "raf": 109.0
+    },
+    "migros": {
+     "fiyat": 263.03,
+     "urun": "Ekşi Mayalı Çok Tahıllı Ekmek 380 Gr",
+     "raf": 99.95
+    },
+    "sok": {
+     "fiyat": 148.38,
+     "urun": "Tam Buğday Ekmek 370 Gr",
+     "raf": 54.9
+    },
+    "tarim_kredi": {
+     "fiyat": 176.04,
+     "urun": "Untad Otantik Tam Buğdaylı Ekmek 480 Gr",
+     "raf": 84.5
+    }
+   }
+  },
+  "simit": {
+   "ad": "Simit",
+   "kategori": "Ekmek · Tahıl · Bakliyat",
+   "birim": "adet",
+   "fiyat": 25.0,
+   "kcal": 290,
+   "protein": 9.5,
+   "adet_gr": 100,
+   "marketler": {
+    "tarim_kredi": {
+     "fiyat": 25.0,
+     "urun": "Bagetürk Simit 1 Adet",
+     "raf": 25.0
+    }
+   }
+  },
+  "yufka": {
+   "ad": "Yufka",
+   "kategori": "Ekmek · Tahıl · Bakliyat",
+   "birim": "kg",
+   "fiyat": 104.25,
+   "kcal": 290,
+   "protein": 8.0,
+   "paket": {
+    "miktar": 0.5,
+    "ad": "3'lü yufka (~500 gr)"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 109.0,
+     "urun": "Nimet Yufka 1 Kg",
+     "raf": 109.0
+    },
+    "carrefour": {
+     "fiyat": 132.5,
+     "urun": "Günışığı Yufka 1 Kg",
+     "raf": 132.5
+    },
+    "hakmar": {
+     "fiyat": 124.38,
+     "urun": "Can El Açma Yufka 800 Gr",
+     "raf": 99.5
+    },
+    "migros": {
+     "fiyat": 132.5,
+     "urun": "Myfresh Yufka 1 Kg",
+     "raf": 132.5
+    },
+    "sok": {
+     "fiyat": 99.5,
+     "urun": "Tamköy Yufka 1 Kg",
+     "raf": 99.5
+    },
+    "tarim_kredi": {
+     "fiyat": 119.0,
+     "urun": "Bagetta Yufka 1 Kg",
+     "raf": 119.0
+    }
+   }
+  },
+  "bulgur": {
+   "ad": "Bulgur (pilavlık + köftelik)",
+   "kategori": "Ekmek · Tahıl · Bakliyat",
+   "birim": "kg",
+   "fiyat": 34.0,
+   "kcal": 342,
+   "protein": 12.3,
+   "paket": {
+    "miktar": 1,
+    "ad": "1 kg"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 31.8,
+     "urun": "Torku Çatalhöyük Köftelik Bulgur 2.5 Kg",
+     "raf": 79.5
+    },
+    "bim": {
+     "fiyat": 34.0,
+     "urun": "Saban Pilavlık Bulgur 2.5 Kg",
+     "raf": 85.0
+    },
+    "carrefour": {
+     "fiyat": 30.0,
+     "urun": "Carrefour Pilavlık Bulgur 2.5 Kg",
+     "raf": 75.0
+    },
+    "hakmar": {
+     "fiyat": 37.4,
+     "urun": "Rençber Pilavlık Bulgur 2.5 Kg",
+     "raf": 93.5
+    },
+    "migros": {
+     "fiyat": 49.98,
+     "urun": "Torku Pilavlık Bulgur 2.5 Kg",
+     "raf": 124.95
+    },
+    "sok": {
+     "fiyat": 38.0,
+     "urun": "Anadolu Mutfağı Pilavlık Bulgur 1 Kg",
+     "raf": 38.0
+    },
+    "tarim_kredi": {
+     "fiyat": 42.5,
+     "urun": "Tarım Kredi Pilavlık Bulgur 1 Kg",
+     "raf": 42.5
+    }
+   }
+  },
+  "pirinc": {
+   "ad": "Pirinç (baldo/osmancık)",
+   "kategori": "Ekmek · Tahıl · Bakliyat",
+   "birim": "kg",
+   "fiyat": 67.8,
+   "kcal": 360,
+   "protein": 6.7,
+   "paket": {
+    "miktar": 1,
+    "ad": "1 kg"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 67.8,
+     "urun": "Ovadan Osmancık Pirinç 5 Kg",
+     "raf": 339.0
+    },
+    "bim": {
+     "fiyat": 65.8,
+     "urun": "Efsane Osmancık Pirinç 5 Kg",
+     "raf": 329.0
+    },
+    "carrefour": {
+     "fiyat": 63.58,
+     "urun": "Carrefour Osmancık Pirinç 2.5 Kg",
+     "raf": 158.95
+    },
+    "hakmar": {
+     "fiyat": 75.9,
+     "urun": "Rençber Osmancık Pirinç 2.5 Kg",
+     "raf": 189.75
+    },
+    "migros": {
+     "fiyat": 63.6,
+     "urun": "Migros Osmancık Pirinç 2.5 Kg",
+     "raf": 159.0
+    },
+    "sok": {
+     "fiyat": 71.6,
+     "urun": "Anadolu Mutfağı Osmancık Pirinç 2.5 Kg",
+     "raf": 179.0
+    },
+    "tarim_kredi": {
+     "fiyat": 70.0,
+     "urun": "Tarım Kredi Anadolu Osmancık Pirinç 5 Kg",
+     "raf": 350.0
+    }
+   }
+  },
+  "makarna": {
+   "ad": "Makarna / şehriye",
+   "kategori": "Ekmek · Tahıl · Bakliyat",
+   "birim": "kg",
+   "fiyat": 39.5,
+   "kcal": 371,
+   "protein": 13.0,
+   "paket": {
+    "miktar": 0.5,
+    "ad": "500 gr"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 39.5,
+     "urun": "Bendo Spagetti Makarna 500 Gr",
+     "raf": 19.75
+    },
+    "bim": {
+     "fiyat": 39.0,
+     "urun": "Arbella Burgu Makarna 500 Gr",
+     "raf": 19.5
+    },
+    "carrefour": {
+     "fiyat": 35.0,
+     "urun": "Carrefour Burgu Makarna 500 Gr",
+     "raf": 17.5
+    },
+    "hakmar": {
+     "fiyat": 39.5,
+     "urun": "Tat Spagetti Makarna 500 Gr",
+     "raf": 19.75
+    },
+    "migros": {
+     "fiyat": 41.5,
+     "urun": "Migros Spagetti Makarna 500 Gr",
+     "raf": 20.75
+    },
+    "sok": {
+     "fiyat": 39.5,
+     "urun": "Piyale Burgu Makarna 500 Gr",
+     "raf": 19.75
+    },
+    "tarim_kredi": {
+     "fiyat": 45.0,
+     "urun": "Tarım Kredi Burgu Makarna 500 Gr",
+     "raf": 22.5
+    }
+   }
+  },
+  "yulaf": {
+   "ad": "Yulaf ezmesi",
+   "kategori": "Ekmek · Tahıl · Bakliyat",
+   "birim": "kg",
+   "fiyat": 153.0,
+   "kcal": 389,
+   "protein": 13.0,
+   "paket": {
+    "miktar": 0.5,
+    "ad": "500 gr"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 200.0,
+     "urun": "Eti Lifalif Yulaf Ezmesi 500 Gr",
+     "raf": 100.0
+    },
+    "carrefour": {
+     "fiyat": 207.9,
+     "urun": "Eti Lifalif Yulaf Ezmesi 500 Gr",
+     "raf": 103.95
+    },
+    "hakmar": {
+     "fiyat": 199.0,
+     "urun": "Eti Lifalif Yulaf Ezmesi 500 Gr",
+     "raf": 99.5
+    },
+    "migros": {
+     "fiyat": 95.0,
+     "urun": "Mlife Yulaf Ezmesi 500 Gr",
+     "raf": 47.5
+    },
+    "sok": {
+     "fiyat": 106.0,
+     "urun": "Folife Yulaf Ezmesi 500 Gr",
+     "raf": 53.0
+    },
+    "tarim_kredi": {
+     "fiyat": 199.0,
+     "urun": "Eti Lifalif Yulaf Ezmesi 500 Gr",
+     "raf": 99.5
+    }
+   }
+  },
+  "un": {
+   "ad": "Un",
+   "kategori": "Ekmek · Tahıl · Bakliyat",
+   "birim": "kg",
+   "fiyat": 24.35,
+   "kcal": 364,
+   "protein": 10.0,
+   "paket": {
+    "miktar": 1,
+    "ad": "1 kg"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 27.7,
+     "urun": "Nimet Buğday Unu 5 Kg",
+     "raf": 138.5
+    },
+    "bim": {
+     "fiyat": 21.0,
+     "urun": "Özde Buğday Unu 5 Kg",
+     "raf": 105.0
+    },
+    "carrefour": {
+     "fiyat": 26.0,
+     "urun": "Carrefour Buğday Unu 5 Kg",
+     "raf": 130.0
+    },
+    "hakmar": {
+     "fiyat": 33.75,
+     "urun": "Akun Çorumlu Un 2 Kg",
+     "raf": 67.5
+    },
+    "tarim_kredi": {
+     "fiyat": 39.8,
+     "urun": "Tarım Kredi Un 5 Kg",
+     "raf": 199.0
+    }
+   }
+  },
+  "irmik": {
+   "ad": "İrmik",
+   "kategori": "Ekmek · Tahıl · Bakliyat",
+   "birim": "kg",
+   "fiyat": 47.0,
+   "kcal": 360,
+   "protein": 12.7,
+   "paket": {
+    "miktar": 0.5,
+    "ad": "500 gr"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 30.0,
+     "urun": "Oba İrmik 500 Gr",
+     "raf": 15.0
+    },
+    "bim": {
+     "fiyat": 47.0,
+     "urun": "Yazgan İrmik 500 Gr",
+     "raf": 23.5
+    },
+    "carrefour": {
+     "fiyat": 49.0,
+     "urun": "Carrefour İrmik 500 Gr",
+     "raf": 24.5
+    },
+    "hakmar": {
+     "fiyat": 47.0,
+     "urun": "Tat İrmik 500 Gr",
+     "raf": 23.5
+    },
+    "migros": {
+     "fiyat": 49.0,
+     "urun": "Migros İrmik 500 Gr",
+     "raf": 24.5
+    },
+    "sok": {
+     "fiyat": 47.0,
+     "urun": "Piyale İrmik 500 Gr",
+     "raf": 23.5
+    },
+    "tarim_kredi": {
+     "fiyat": 43.0,
+     "urun": "Tarım Kredi İrmik 500 Gr",
+     "raf": 21.5
+    }
+   }
+  },
+  "nisasta": {
+   "ad": "Buğday nişastası",
+   "kategori": "Ekmek · Tahıl · Bakliyat",
+   "birim": "kg",
+   "fiyat": 107.5,
+   "kcal": 381,
+   "protein": 0.3,
+   "paket": {
+    "miktar": 0.2,
+    "ad": "200 gr"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 112.5,
+     "urun": "Dorbi Buğday Nişastası 200 Gr",
+     "raf": 22.5
+    },
+    "carrefour": {
+     "fiyat": 253.0,
+     "urun": "Dr. Oetker Buğday Nişastası 150 Gr",
+     "raf": 37.95
+    },
+    "hakmar": {
+     "fiyat": 89.0,
+     "urun": "Öykü Buğday Nişastası 500 Gr",
+     "raf": 44.5
+    },
+    "migros": {
+     "fiyat": 123.8,
+     "urun": "Migros Buğday Nişastası 250 Gr",
+     "raf": 30.95
+    },
+    "sok": {
+     "fiyat": 102.5,
+     "urun": "Piyale Buğday Nişastası 200 Gr",
+     "raf": 20.5
+    },
+    "tarim_kredi": {
+     "fiyat": 252.5,
+     "urun": "Pakmaya Buğday Nişastası 200 Gr",
+     "raf": 50.5
+    }
+   }
+  },
+  "tarhana": {
+   "ad": "Tarhana",
+   "kategori": "Ekmek · Tahıl · Bakliyat",
+   "birim": "kg",
+   "fiyat": 228.29,
+   "kcal": 360,
+   "protein": 12.0,
+   "paket": {
+    "miktar": 0.5,
+    "ad": "500 gr"
+   },
+   "marketler": {
+    "migros": {
+     "fiyat": 423.8,
+     "urun": "Trakya Ev Tarhanası 250 Gr",
+     "raf": 105.95
+    },
+    "sok": {
+     "fiyat": 228.29,
+     "urun": "Bala Hatun Tarhana 350 Gr",
+     "raf": 79.9
+    },
+    "tarim_kredi": {
+     "fiyat": 278.0,
+     "urun": "Tarım Kredi Tatlı Tarhana 500 Gr",
+     "raf": 139.0
+    }
+   }
+  },
+  "maya": {
+   "ad": "Kuru maya",
+   "kategori": "Ekmek · Tahıl · Bakliyat",
+   "birim": "kg",
+   "fiyat": 418.18,
+   "kcal": 325,
+   "protein": 40.0,
+   "paket": {
+    "miktar": 0.01,
+    "ad": "10 gr paket"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 418.18,
+     "urun": "Dorbi Instant Kuru Maya 5x11 Gr",
+     "raf": 23.0
+    },
+    "bim": {
+     "fiyat": 418.18,
+     "urun": "Efsane Instant Kuru Hamur Mayası 5x11 Gr",
+     "raf": 23.0
+    },
+    "carrefour": {
+     "fiyat": 1099.0,
+     "urun": "Dr. Oetker Instant Kuru Maya 5x10 Gr",
+     "raf": 54.95
+    },
+    "hakmar": {
+     "fiyat": 1050.0,
+     "urun": "Dr. Oetker Instant Kuru Maya 5x10 Gr",
+     "raf": 52.5
+    },
+    "migros": {
+     "fiyat": 418.18,
+     "urun": "Migros Instant Kuru Hamur Mayası 5x11 Gr",
+     "raf": 23.0
+    }
+   }
+  },
+  "kuru_fasulye": {
+   "ad": "Kuru fasulye",
+   "kategori": "Ekmek · Tahıl · Bakliyat",
+   "birim": "kg",
+   "fiyat": 89.0,
+   "kcal": 333,
+   "protein": 23.0,
+   "paket": {
+    "miktar": 1,
+    "ad": "1 kg"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 57.5,
+     "urun": "Armada Anadolu Fasulye 1 Kg",
+     "raf": 57.5
+    },
+    "bim": {
+     "fiyat": 89.0,
+     "urun": "Saban Kuru Fasulye 1 Kg",
+     "raf": 89.0
+    },
+    "carrefour": {
+     "fiyat": 75.0,
+     "urun": "Carrefour Dermason Kuru Fasulye 1 Kg",
+     "raf": 75.0
+    },
+    "hakmar": {
+     "fiyat": 99.5,
+     "urun": "Rençber Dermason Fasulye 1 Kg",
+     "raf": 99.5
+    },
+    "migros": {
+     "fiyat": 89.95,
+     "urun": "Migros Dermason Kuru Fasulye 1 Kg",
+     "raf": 89.95
+    },
+    "sok": {
+     "fiyat": 89.0,
+     "urun": "Anadolu Mutfağı Kuru Fasulye 1 Kg",
+     "raf": 89.0
+    }
+   }
+  },
+  "nohut": {
+   "ad": "Nohut",
+   "kategori": "Ekmek · Tahıl · Bakliyat",
+   "birim": "kg",
+   "fiyat": 52.9,
+   "kcal": 364,
+   "protein": 19.0,
+   "paket": {
+    "miktar": 1,
+    "ad": "1 kg"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 62.5,
+     "urun": "Yöremce Koçbaşı Nohut 1 Kg",
+     "raf": 62.5
+    },
+    "bim": {
+     "fiyat": 52.75,
+     "urun": "Saban Nohut 1 Kg",
+     "raf": 52.75
+    },
+    "carrefour": {
+     "fiyat": 85.0,
+     "urun": "Carrefour Yerli Nohut 1 Kg",
+     "raf": 85.0
+    },
+    "hakmar": {
+     "fiyat": 64.5,
+     "urun": "Rençber Nohut 1 Kg",
+     "raf": 64.5
+    },
+    "migros": {
+     "fiyat": 144.95,
+     "urun": "Reis Koçbaşı Nohut 1 Kg",
+     "raf": 144.95
+    },
+    "sok": {
+     "fiyat": 52.9,
+     "urun": "Anadolu Mutfağı Nohut 1 Kg",
+     "raf": 52.9
+    }
+   }
+  },
+  "k_mercimek": {
+   "ad": "Kırmızı mercimek",
+   "kategori": "Ekmek · Tahıl · Bakliyat",
+   "birim": "kg",
+   "fiyat": 49.5,
+   "kcal": 358,
+   "protein": 24.0,
+   "paket": {
+    "miktar": 1,
+    "ad": "1 kg"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 49.5,
+     "urun": "Çiftçi Yaprak Kırmızı Mercimek 1 Kg",
+     "raf": 49.5
+    },
+    "bim": {
+     "fiyat": 43.6,
+     "urun": "Saban Kırmızı Mercimek 2.5 Kg",
+     "raf": 109.0
+    },
+    "carrefour": {
+     "fiyat": 30.0,
+     "urun": "Tat Yerli Kırmızı Mercimek 1 Kg",
+     "raf": 30.0
+    },
+    "hakmar": {
+     "fiyat": 49.5,
+     "urun": "Yurda Kırmızı Mercimek 1 Kg",
+     "raf": 49.5
+    },
+    "migros": {
+     "fiyat": 87.47,
+     "urun": "Yayla Kırmızı Mercimek 2 Kg",
+     "raf": 174.95
+    },
+    "sok": {
+     "fiyat": 49.5,
+     "urun": "Anadolu Mutfağı Kırmızı Mercimek 1 Kg",
+     "raf": 49.5
+    },
+    "tarim_kredi": {
+     "fiyat": 98.0,
+     "urun": "Tarım Kredi Kırmızı Mercimek Futbol 2.5 Kg",
+     "raf": 245.0
+    }
+   }
+  },
+  "y_mercimek": {
+   "ad": "Yeşil (kara) mercimek",
+   "kategori": "Ekmek · Tahıl · Bakliyat",
+   "birim": "kg",
+   "fiyat": 59.9,
+   "kcal": 352,
+   "protein": 24.6,
+   "paket": {
+    "miktar": 1,
+    "ad": "1 kg"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 64.5,
+     "urun": "Tat Köy Tipi Yeşil Mercimek 1 Kg",
+     "raf": 64.5
+    },
+    "bim": {
+     "fiyat": 54.0,
+     "urun": "Saban Yeşil Mercimek 1 Kg",
+     "raf": 54.0
+    },
+    "carrefour": {
+     "fiyat": 53.95,
+     "urun": "Carrefour Yeşil Mercimek 1 Kg",
+     "raf": 53.95
+    },
+    "hakmar": {
+     "fiyat": 67.5,
+     "urun": "Rençber Yeşil Mercimek 1 Kg",
+     "raf": 67.5
+    },
+    "migros": {
+     "fiyat": 54.0,
+     "urun": "Migros Yerli Yeşil Mercimek 1 Kg",
+     "raf": 54.0
+    },
+    "sok": {
+     "fiyat": 59.9,
+     "urun": "Anadolu Mutfağı Yeşil Mercimek 1 Kg",
+     "raf": 59.9
+    },
+    "tarim_kredi": {
+     "fiyat": 67.5,
+     "urun": "Tarım Kredi Anadolu Yeşil Mercimek 1 Kg",
+     "raf": 67.5
+    }
+   }
+  },
+  "bezelye": {
+   "ad": "Bezelye (dondurulmuş)",
+   "kategori": "Ekmek · Tahıl · Bakliyat",
+   "birim": "kg",
+   "fiyat": 98.89,
+   "kcal": 81,
+   "protein": 5.4,
+   "paket": {
+    "miktar": 0.5,
+    "ad": "500 gr"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 110.0,
+     "urun": "Çokça Dondurulmuş Bezelye 450 Gr",
+     "raf": 49.5
+    },
+    "bim": {
+     "fiyat": 87.78,
+     "urun": "Mutfağım Dondurulmuş Bezelye 450 Gr",
+     "raf": 39.5
+    },
+    "carrefour": {
+     "fiyat": 317.67,
+     "urun": "Feast Dondurulmuş Bezelye 450 Gr",
+     "raf": 142.95
+    },
+    "hakmar": {
+     "fiyat": 110.0,
+     "urun": "Mevsiminden Dondurulmuş Bezelye 450 Gr",
+     "raf": 49.5
+    },
+    "migros": {
+     "fiyat": 111.0,
+     "urun": "Migros Hızlı Dondurulmuş Bezelye 450 Gr",
+     "raf": 49.95
+    }
+   }
+  },
+  "domates": {
+   "ad": "Domates",
+   "kategori": "Sebze",
+   "birim": "kg",
+   "fiyat": 69.0,
+   "kcal": 18,
+   "protein": 0.9,
+   "marketler": {
+    "a101": {
+     "fiyat": 59.5,
+     "urun": "Domates 1 Kg",
+     "raf": 59.5
+    },
+    "bim": {
+     "fiyat": 69.0,
+     "urun": "Domates 1 Kg",
+     "raf": 69.0
+    },
+    "carrefour": {
+     "fiyat": 69.95,
+     "urun": "Salkım Domates 1 Kg",
+     "raf": 69.95
+    },
+    "hakmar": {
+     "fiyat": 79.95,
+     "urun": "Domates 1 Kg",
+     "raf": 79.95
+    },
+    "migros": {
+     "fiyat": 69.0,
+     "urun": "Domates 1 Kg",
+     "raf": 69.0
+    },
+    "sok": {
+     "fiyat": 69.0,
+     "urun": "Domates 1 Kg",
+     "raf": 69.0
+    },
+    "tarim_kredi": {
+     "fiyat": 69.0,
+     "urun": "Domates 1 Kg",
+     "raf": 69.0
+    }
+   }
+  },
+  "salatalik": {
+   "ad": "Salatalık",
+   "kategori": "Sebze",
+   "birim": "kg",
+   "fiyat": 139.5,
+   "kcal": 15,
+   "protein": 0.7,
+   "marketler": {
+    "bim": {
+     "fiyat": 149.0,
+     "urun": "Çengelköy Salatalık 1 Kg",
+     "raf": 149.0
+    },
+    "carrefour": {
+     "fiyat": 199.95,
+     "urun": "Çengelköy Salatalık 1 Kg",
+     "raf": 199.95
+    },
+    "sok": {
+     "fiyat": 130.0,
+     "urun": "Çengelköy Salatalık 1 Kg",
+     "raf": 130.0
+    }
+   }
+  },
+  "biber": {
+   "ad": "Biber (sivri / çarliston / kapya)",
+   "kategori": "Sebze",
+   "birim": "kg",
+   "fiyat": 99.0,
+   "kcal": 20,
+   "protein": 0.9,
+   "marketler": {
+    "carrefour": {
+     "fiyat": 79.95,
+     "urun": "Çarliston Biber 1 Kg",
+     "raf": 79.95
+    },
+    "hakmar": {
+     "fiyat": 69.95,
+     "urun": "Sivri Biber 1 Kg",
+     "raf": 69.95
+    },
+    "migros": {
+     "fiyat": 69.95,
+     "urun": "Çarliston Biber 1 Kg",
+     "raf": 69.95
+    },
+    "sok": {
+     "fiyat": 99.0,
+     "urun": "Çarliston Biber 1 Kg",
+     "raf": 99.0
+    }
+   }
+  },
+  "sogan": {
+   "ad": "Kuru soğan",
+   "kategori": "Sebze",
+   "birim": "kg",
+   "fiyat": 35.0,
+   "kcal": 40,
+   "protein": 1.1,
+   "marketler": {
+    "carrefour": {
+     "fiyat": 39.95,
+     "urun": "Kuru Soğan Dökme 1 Kg",
+     "raf": 39.95
+    },
+    "migros": {
+     "fiyat": 37.5,
+     "urun": "Kuru Soğan Dökme 1 Kg",
+     "raf": 37.5
+    },
+    "sok": {
+     "fiyat": 35.0,
+     "urun": "Kuru Soğan Dökme 1 Kg",
+     "raf": 35.0
+    },
+    "tarim_kredi": {
+     "fiyat": 32.9,
+     "urun": "Kuru Soğan Dökme 1 Kg",
+     "raf": 32.9
+    }
+   }
+  },
+  "sarimsak": {
+   "ad": "Sarımsak",
+   "kategori": "Sebze",
+   "birim": "kg",
+   "fiyat": 199.0,
+   "kcal": 149,
+   "protein": 6.4,
+   "marketler": {
+    "a101": {
+     "fiyat": 247.5,
+     "urun": "File Sarımsak 200 Gr",
+     "raf": 49.5
+    },
+    "bim": {
+     "fiyat": 199.0,
+     "urun": "Sarımsak 1 Kg",
+     "raf": 199.0
+    },
+    "carrefour": {
+     "fiyat": 219.95,
+     "urun": "Kuru Sarımsak 1 Kg",
+     "raf": 219.95
+    },
+    "hakmar": {
+     "fiyat": 199.95,
+     "urun": "Taşköprü Sarımsak 1 Kg",
+     "raf": 199.95
+    },
+    "sok": {
+     "fiyat": 199.0,
+     "urun": "Kuru Sarımsak 1 Kg",
+     "raf": 199.0
+    },
+    "tarim_kredi": {
+     "fiyat": 199.6,
+     "urun": "Sarımsak File 250 Gr",
+     "raf": 49.9
+    }
+   }
+  },
+  "patates": {
+   "ad": "Patates",
+   "kategori": "Sebze",
+   "birim": "kg",
+   "fiyat": 37.5,
+   "kcal": 77,
+   "protein": 2.0,
+   "marketler": {
+    "a101": {
+     "fiyat": 37.9,
+     "urun": "Patates 1 Kg",
+     "raf": 37.9
+    },
+    "bim": {
+     "fiyat": 37.5,
+     "urun": "Patates 1 Kg",
+     "raf": 37.5
+    },
+    "carrefour": {
+     "fiyat": 59.9,
+     "urun": "Kızartmalık Patates File 1 Kg",
+     "raf": 59.9
+    },
+    "hakmar": {
+     "fiyat": 39.95,
+     "urun": "Patates 1 Kg",
+     "raf": 39.95
+    },
+    "sok": {
+     "fiyat": 35.0,
+     "urun": "Patates 1 Kg",
+     "raf": 35.0
+    },
+    "tarim_kredi": {
+     "fiyat": 34.9,
+     "urun": "Patates 1 Kg",
+     "raf": 34.9
+    }
+   }
+  },
+  "havuc": {
+   "ad": "Havuç",
+   "kategori": "Sebze",
+   "birim": "kg",
+   "fiyat": 49.9,
+   "kcal": 41,
+   "protein": 0.9,
+   "marketler": {
+    "a101": {
+     "fiyat": 84.29,
+     "urun": "Havuç Paket 350 Gr",
+     "raf": 29.5
+    },
+    "bim": {
+     "fiyat": 49.0,
+     "urun": "Havuç 1 Kg",
+     "raf": 49.0
+    },
+    "carrefour": {
+     "fiyat": 39.95,
+     "urun": "Havuç 1 Kg",
+     "raf": 39.95
+    },
+    "hakmar": {
+     "fiyat": 49.95,
+     "urun": "Havuç 1 Kg",
+     "raf": 49.95
+    },
+    "sok": {
+     "fiyat": 49.9,
+     "urun": "Havuç 1 Kg",
+     "raf": 49.9
+    },
+    "tarim_kredi": {
+     "fiyat": 59.9,
+     "urun": "Havuç 1 Kg",
+     "raf": 59.9
+    }
+   }
+  },
+  "ispanak": {
+   "ad": "Ispanak",
+   "kategori": "Sebze",
+   "birim": "kg",
+   "fiyat": 89.9,
+   "kcal": 23,
+   "protein": 2.9,
+   "marketler": {
+    "carrefour": {
+     "fiyat": 284.33,
+     "urun": "Feast Ispanak 450 Gr",
+     "raf": 127.95
+    },
+    "hakmar": {
+     "fiyat": 79.95,
+     "urun": "Ispanak 1 Kg",
+     "raf": 79.95
+    },
+    "migros": {
+     "fiyat": 311.0,
+     "urun": "SuperFresh Ispanak 450 Gr",
+     "raf": 139.95
+    },
+    "sok": {
+     "fiyat": 89.9,
+     "urun": "Ispanak 1 Kg",
+     "raf": 89.9
+    }
+   }
+  },
+  "pirasa": {
+   "ad": "Pırasa",
+   "kategori": "Sebze",
+   "birim": "kg",
+   "fiyat": 69.95,
+   "kcal": 61,
+   "protein": 1.5,
+   "marketler": {
+    "carrefour": {
+     "fiyat": 79.95,
+     "urun": "Pırasa 1 Kg",
+     "raf": 79.95
+    },
+    "hakmar": {
+     "fiyat": 59.95,
+     "urun": "Pırasa 1 Kg",
+     "raf": 59.95
+    }
+   }
+  },
+  "brokoli": {
+   "ad": "Brokoli",
+   "kategori": "Sebze",
+   "birim": "kg",
+   "fiyat": 129.0,
+   "kcal": 34,
+   "protein": 2.8,
+   "marketler": {
+    "carrefour": {
+     "fiyat": 389.9,
+     "urun": "Feast Brokoli 500 Gr",
+     "raf": 194.95
+    },
+    "hakmar": {
+     "fiyat": 99.95,
+     "urun": "Brokoli 1 Kg",
+     "raf": 99.95
+    },
+    "sok": {
+     "fiyat": 129.0,
+     "urun": "Brokoli 1 Kg",
+     "raf": 129.0
+    }
+   }
+  },
+  "lahana": {
+   "ad": "Beyaz / mor lahana",
+   "kategori": "Sebze",
+   "birim": "kg",
+   "fiyat": 32.9,
+   "kcal": 25,
+   "protein": 1.3,
+   "marketler": {
+    "a101": {
+     "fiyat": 35.9,
+     "urun": "Beyaz Lahana 1 Kg",
+     "raf": 35.9
+    },
+    "carrefour": {
+     "fiyat": 32.95,
+     "urun": "Beyaz Lahana 1 Kg",
+     "raf": 32.95
+    },
+    "hakmar": {
+     "fiyat": 29.95,
+     "urun": "Beyaz Lahana 1 Kg",
+     "raf": 29.95
+    },
+    "sok": {
+     "fiyat": 29.9,
+     "urun": "Beyaz Lahana 1 Kg",
+     "raf": 29.9
+    },
+    "tarim_kredi": {
+     "fiyat": 29.9,
+     "urun": "Beyaz Lahana 1 Kg",
+     "raf": 29.9
+    }
+   }
+  },
+  "pancar": {
+   "ad": "Kırmızı pancar",
+   "kategori": "Sebze",
+   "birim": "kg",
+   "fiyat": 69.9,
+   "kcal": 43,
+   "protein": 1.6,
+   "marketler": {
+    "sok": {
+     "fiyat": 69.9,
+     "urun": "Pancar 1 Kg",
+     "raf": 69.9
+    }
+   }
+  },
+  "kabak": {
+   "ad": "Kabak",
+   "kategori": "Sebze",
+   "birim": "kg",
+   "fiyat": 79.9,
+   "kcal": 17,
+   "protein": 1.2,
+   "marketler": {
+    "carrefour": {
+     "fiyat": 129.95,
+     "urun": "Sakız Kabak 1 Kg",
+     "raf": 129.95
+    },
+    "migros": {
+     "fiyat": 139.95,
+     "urun": "Sakız Kabak 1 Kg",
+     "raf": 139.95
+    },
+    "sok": {
+     "fiyat": 79.9,
+     "urun": "Sakız Kabak 1 Kg",
+     "raf": 79.9
+    }
+   }
+  },
+  "bal_kabagi": {
+   "ad": "Bal kabağı",
+   "kategori": "Sebze",
+   "birim": "kg",
+   "fiyat": 59.9,
+   "kcal": 26,
+   "protein": 1.0,
+   "marketler": {
+    "sok": {
+     "fiyat": 59.9,
+     "urun": "Bal Kabağı 1 Kg",
+     "raf": 59.9
+    }
+   }
+  },
+  "marul": {
+   "ad": "Marul / roka / kıvırcık",
+   "kategori": "Sebze",
+   "birim": "kg",
+   "fiyat": 145.67,
+   "kcal": 15,
+   "protein": 1.4,
+   "marketler": {
+    "a101": {
+     "fiyat": 141.5,
+     "urun": "Marul 1 Adet",
+     "raf": 84.9
+    },
+    "hakmar": {
+     "fiyat": 83.25,
+     "urun": "Marul 1 Adet",
+     "raf": 49.95
+    },
+    "sok": {
+     "fiyat": 149.83,
+     "urun": "Kıvırcık Salata 1 Adet",
+     "raf": 89.9
+    }
+   }
+  },
+  "maydanoz": {
+   "ad": "Maydanoz / dereotu / nane (taze)",
+   "kategori": "Sebze",
+   "birim": "kg",
+   "fiyat": 192.67,
+   "kcal": 36,
+   "protein": 3.0,
+   "marketler": {
+    "a101": {
+     "fiyat": 186.0,
+     "urun": "Maydanoz 1 Adet",
+     "raf": 27.9
+    },
+    "carrefour": {
+     "fiyat": 159.67,
+     "urun": "Maydanoz 1 Adet",
+     "raf": 23.95
+    },
+    "hakmar": {
+     "fiyat": 133.0,
+     "urun": "Maydanoz 1 Adet",
+     "raf": 19.95
+    },
+    "sok": {
+     "fiyat": 199.33,
+     "urun": "Maydanoz Demet 1 Adet",
+     "raf": 29.9
+    }
+   }
+  },
+  "limon": {
+   "ad": "Limon",
+   "kategori": "Sebze",
+   "birim": "kg",
+   "fiyat": 39.0,
+   "kcal": 29,
+   "protein": 1.1,
+   "marketler": {
+    "a101": {
+     "fiyat": 29.5,
+     "urun": "Limon 1 Kg",
+     "raf": 29.5
+    },
+    "bim": {
+     "fiyat": 39.0,
+     "urun": "Limon 1 Kg",
+     "raf": 39.0
+    },
+    "carrefour": {
+     "fiyat": 39.95,
+     "urun": "Limon Enterdonat 1 Kg",
+     "raf": 39.95
+    },
+    "hakmar": {
+     "fiyat": 39.95,
+     "urun": "Limon Taze 1 Kg",
+     "raf": 39.95
+    },
+    "sok": {
+     "fiyat": 39.0,
+     "urun": "Limon 1 Kg",
+     "raf": 39.0
+    },
+    "tarim_kredi": {
+     "fiyat": 34.9,
+     "urun": "Limon 1 Kg",
+     "raf": 34.9
+    }
+   }
+  },
+  "armut": {
+   "ad": "Armut",
+   "kategori": "Meyve · Kuruyemiş",
+   "birim": "kg",
+   "fiyat": 74.9,
+   "kcal": 57,
+   "protein": 0.4,
+   "tane_gr": 180,
+   "marketler": {
+    "a101": {
+     "fiyat": 69.5,
+     "urun": "Deveci Armut 1 Kg",
+     "raf": 69.5
+    },
+    "bim": {
+     "fiyat": 75.0,
+     "urun": "Deveci Armut 1 Kg",
+     "raf": 75.0
+    },
+    "carrefour": {
+     "fiyat": 79.9,
+     "urun": "Armut Deveci 1 Adet",
+     "raf": 79.9
+    },
+    "hakmar": {
+     "fiyat": 59.95,
+     "urun": "Margarit Armut 1 Kg",
+     "raf": 59.95
+    },
+    "sok": {
+     "fiyat": 74.9,
+     "urun": "Deveci Armut 1 Kg",
+     "raf": 74.9
+    },
+    "tarim_kredi": {
+     "fiyat": 69.9,
+     "urun": "Deveci Armut 1 Kg",
+     "raf": 69.9
+    }
+   }
+  },
+  "portakal": {
+   "ad": "Portakal",
+   "kategori": "Meyve · Kuruyemiş",
+   "birim": "kg",
+   "fiyat": 39.0,
+   "kcal": 47,
+   "protein": 0.9,
+   "tane_gr": 200,
+   "marketler": {
+    "a101": {
+     "fiyat": 35.9,
+     "urun": "Portakal 1 Kg",
+     "raf": 35.9
+    },
+    "bim": {
+     "fiyat": 39.0,
+     "urun": "Portakal Sıkmalık 1 Kg",
+     "raf": 39.0
+    },
+    "carrefour": {
+     "fiyat": 34.95,
+     "urun": "Portakal Washington 1 Kg",
+     "raf": 34.95
+    },
+    "hakmar": {
+     "fiyat": 39.95,
+     "urun": "Finike Portakal 1 Kg",
+     "raf": 39.95
+    },
+    "migros": {
+     "fiyat": 39.95,
+     "urun": "Portakal 1 Kg",
+     "raf": 39.95
+    },
+    "sok": {
+     "fiyat": 49.9,
+     "urun": "Portakal 1 Kg",
+     "raf": 49.9
+    },
+    "tarim_kredi": {
+     "fiyat": 35.9,
+     "urun": "Portakal 1 Kg",
+     "raf": 35.9
+    }
+   }
+  },
+  "elma": {
+   "ad": "Elma",
+   "kategori": "Meyve · Kuruyemiş",
+   "birim": "kg",
+   "fiyat": 59.5,
+   "kcal": 52,
+   "protein": 0.3,
+   "tane_gr": 160,
+   "marketler": {
+    "a101": {
+     "fiyat": 59.5,
+     "urun": "Golden Elma 1 Kg",
+     "raf": 59.5
+    },
+    "bim": {
+     "fiyat": 39.0,
+     "urun": "Ekonomik Elma 1 Kg",
+     "raf": 39.0
+    },
+    "carrefour": {
+     "fiyat": 64.95,
+     "urun": "Golden Elma 1 Kg",
+     "raf": 64.95
+    },
+    "hakmar": {
+     "fiyat": 59.95,
+     "urun": "Elma Kırmızı 1 Kg",
+     "raf": 59.95
+    },
+    "migros": {
+     "fiyat": 69.0,
+     "urun": "Starking Elma 1 Kg",
+     "raf": 69.0
+    },
+    "sok": {
+     "fiyat": 69.9,
+     "urun": "Gala Elma 1 Kg",
+     "raf": 69.9
+    },
+    "tarim_kredi": {
+     "fiyat": 64.9,
+     "urun": "Golden Elma 1 Kg",
+     "raf": 64.9
+    }
+   }
+  },
+  "ceviz": {
+   "ad": "Ceviz içi",
+   "kategori": "Meyve · Kuruyemiş",
+   "birim": "kg",
+   "fiyat": 833.33,
+   "kcal": 654,
+   "protein": 15.0,
+   "paket": {
+    "miktar": 0.25,
+    "ad": "250 gr"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 833.33,
+     "urun": "Çerezya Ceviz İçi 150 Gr",
+     "raf": 125.0
+    },
+    "bim": {
+     "fiyat": 575.0,
+     "urun": "Rafık Ceviz İçi 200 Gr",
+     "raf": 115.0
+    },
+    "carrefour": {
+     "fiyat": 799.95,
+     "urun": "Ekonomik Ceviz İçi 1 Kg",
+     "raf": 799.95
+    },
+    "hakmar": {
+     "fiyat": 726.67,
+     "urun": "Çerezim Ceviz İçi 150 Gr",
+     "raf": 109.0
+    },
+    "migros": {
+     "fiyat": 599.9,
+     "urun": "By İzzet Ceviz İçi 500 Gr",
+     "raf": 299.95
+    },
+    "sok": {
+     "fiyat": 833.33,
+     "urun": "Amigo Ceviz İçi 150 Gr",
+     "raf": 125.0
+    },
+    "tarim_kredi": {
+     "fiyat": 726.67,
+     "urun": "Tarım Kredi Ceviz İçi 150 Gr",
+     "raf": 109.0
+    }
+   }
+  },
+  "findik": {
+   "ad": "Kavrulmuş fındık içi",
+   "kategori": "Meyve · Kuruyemiş",
+   "birim": "kg",
+   "fiyat": 993.33,
+   "kcal": 628,
+   "protein": 15.0,
+   "paket": {
+    "miktar": 0.25,
+    "ad": "250 gr"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 993.33,
+     "urun": "Çerezya Fındık İçi 150 Gr",
+     "raf": 149.0
+    },
+    "bim": {
+     "fiyat": 663.33,
+     "urun": "List Çiğ Fındık İçi 300 Gr",
+     "raf": 199.0
+    },
+    "carrefour": {
+     "fiyat": 899.95,
+     "urun": "Fındık İçi 1 Kg",
+     "raf": 899.95
+    },
+    "hakmar": {
+     "fiyat": 993.33,
+     "urun": "Çerezim Fındık İçi 150 Gr",
+     "raf": 149.0
+    },
+    "migros": {
+     "fiyat": 998.0,
+     "urun": "Erçal Çifte Kavrulmuş Fındık İçi 50 Gr",
+     "raf": 49.9
+    },
+    "sok": {
+     "fiyat": 993.33,
+     "urun": "Amigo Fındık İçi 150 Gr",
+     "raf": 149.0
+    }
+   }
+  },
+  "badem": {
+   "ad": "Çiğ badem",
+   "kategori": "Meyve · Kuruyemiş",
+   "birim": "kg",
+   "fiyat": 893.33,
+   "kcal": 575,
+   "protein": 21.0,
+   "paket": {
+    "miktar": 0.25,
+    "ad": "250 gr"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 893.33,
+     "urun": "Çerezya Çiğ Badem Kuruyemiş 150 Gr",
+     "raf": 134.0
+    },
+    "bim": {
+     "fiyat": 636.0,
+     "urun": "Simbat Çiğ Badem İçi 250 Gr",
+     "raf": 159.0
+    },
+    "carrefour": {
+     "fiyat": 1421.67,
+     "urun": "Tadım Çiğ Badem 90 Gr",
+     "raf": 127.95
+    },
+    "migros": {
+     "fiyat": 999.67,
+     "urun": "Migros Çiğ Badem İçi 150 Gr",
+     "raf": 149.95
+    },
+    "sok": {
+     "fiyat": 893.33,
+     "urun": "Amigo Dalından Çiğ Badem 150 Gr",
+     "raf": 134.0
+    }
+   }
+  },
+  "leblebi": {
+   "ad": "Sarı leblebi",
+   "kategori": "Meyve · Kuruyemiş",
+   "birim": "kg",
+   "fiyat": 260.0,
+   "kcal": 368,
+   "protein": 19.0,
+   "paket": {
+    "miktar": 0.25,
+    "ad": "250 gr"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 260.0,
+     "urun": "Çerezya Sarı Leblebi 200 Gr",
+     "raf": 52.0
+    },
+    "bim": {
+     "fiyat": 260.0,
+     "urun": "Simbat Sarı Leblebi 200 Gr",
+     "raf": 52.0
+    },
+    "hakmar": {
+     "fiyat": 260.0,
+     "urun": "Çerezim Sarı Leblebi 200 Gr",
+     "raf": 52.0
+    },
+    "migros": {
+     "fiyat": 284.75,
+     "urun": "Migros Sarı Leblebi 200 Gr",
+     "raf": 56.95
+    },
+    "sok": {
+     "fiyat": 260.0,
+     "urun": "Amigo Sarı Leblebi 200 Gr",
+     "raf": 52.0
+    }
+   }
+  },
+  "kuru_uzum": {
+   "ad": "Kuru üzüm",
+   "kategori": "Meyve · Kuruyemiş",
+   "birim": "kg",
+   "fiyat": 169.0,
+   "kcal": 299,
+   "protein": 3.1,
+   "paket": {
+    "miktar": 0.25,
+    "ad": "250 gr"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 199.0,
+     "urun": "Çerezya Kuru Üzüm 500 Gr",
+     "raf": 99.5
+    },
+    "bim": {
+     "fiyat": 169.0,
+     "urun": "Simbat Kuru Üzüm 500 Gr",
+     "raf": 84.5
+    },
+    "carrefour": {
+     "fiyat": 356.79,
+     "urun": "Tadım Sultaniye Kuru Üzüm 140 Gr",
+     "raf": 49.95
+    },
+    "hakmar": {
+     "fiyat": 178.0,
+     "urun": "Halis Kuru Üzüm 500 Gr",
+     "raf": 89.0
+    },
+    "migros": {
+     "fiyat": 249.9,
+     "urun": "Dovido Kuru Üzüm 500 Gr",
+     "raf": 124.95
+    },
+    "sok": {
+     "fiyat": 169.0,
+     "urun": "Amigo Dalından Kuru Üzüm 500 Gr",
+     "raf": 84.5
+    },
+    "tarim_kredi": {
+     "fiyat": 190.0,
+     "urun": "TMO Çekirdeksiz Kuru Üzüm 500 Gr",
+     "raf": 95.0
+    }
+   }
+  },
+  "kuru_kayisi": {
+   "ad": "Kuru kayısı",
+   "kategori": "Meyve · Kuruyemiş",
+   "birim": "kg",
+   "fiyat": 508.0,
+   "kcal": 241,
+   "protein": 3.4,
+   "paket": {
+    "miktar": 0.25,
+    "ad": "250 gr"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 650.0,
+     "urun": "Çerezya Kurumeyve Kuru Kayısı 250 Gr",
+     "raf": 162.5
+    },
+    "bim": {
+     "fiyat": 508.0,
+     "urun": "Simbat Kuru Kayısı 250 Gr",
+     "raf": 127.0
+    },
+    "carrefour": {
+     "fiyat": 892.86,
+     "urun": "Tadım Kuru Kayısı 140 Gr",
+     "raf": 125.0
+    },
+    "hakmar": {
+     "fiyat": 530.0,
+     "urun": "Halis Kuru Kayısı 300 Gr",
+     "raf": 159.0
+    },
+    "migros": {
+     "fiyat": 159.6,
+     "urun": "Gülmaş Kesme Kuru Kayısı 250 Gr",
+     "raf": 39.9
+    },
+    "sok": {
+     "fiyat": 508.0,
+     "urun": "Amigo Dalından Kuru Kayısı 250 Gr",
+     "raf": 127.0
+    },
+    "tarim_kredi": {
+     "fiyat": 745.0,
+     "urun": "Tarım Kredi Kuru Kayısı 200 Gr",
+     "raf": 149.0
+    }
+   }
+  },
+  "zeytin": {
+   "ad": "Siyah zeytin",
+   "kategori": "Kahvaltılık · Yağ · Diğer",
+   "birim": "kg",
+   "fiyat": 149.5,
+   "kcal": 200,
+   "protein": 1.5,
+   "paket": {
+    "miktar": 0.5,
+    "ad": "500 gr"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 124.5,
+     "urun": "Zeo 2XS-3XS Salamura Siyah Zeytin 2 Kg",
+     "raf": 249.0
+    },
+    "bim": {
+     "fiyat": 185.0,
+     "urun": "Marmarabirlik Siyah Zeytin 261-290 1 Kg",
+     "raf": 185.0
+    },
+    "carrefour": {
+     "fiyat": 357.14,
+     "urun": "Carrefour Kuru Sele Siyah Zeytin 350 Gr",
+     "raf": 125.0
+    },
+    "hakmar": {
+     "fiyat": 181.67,
+     "urun": "Nadide Siyah Zeytin 600 Gr",
+     "raf": 109.0
+    },
+    "migros": {
+     "fiyat": 220.0,
+     "urun": "Gürağaç Doğal Siyah Zeytin 500 Gr",
+     "raf": 110.0
+    },
+    "sok": {
+     "fiyat": 149.5,
+     "urun": "Lio Salamura Siyah Zeytin 381-460 2 Kg",
+     "raf": 299.0
+    },
+    "tarim_kredi": {
+     "fiyat": 199.29,
+     "urun": "Marmarabirlik Siyah Zeytin 4XS 1.4 Kg",
+     "raf": 279.0
+    }
+   }
+  },
+  "pekmez": {
+   "ad": "Üzüm pekmezi",
+   "kategori": "Kahvaltılık · Yağ · Diğer",
+   "birim": "kg",
+   "fiyat": 195.31,
+   "kcal": 290,
+   "protein": 0.0,
+   "paket": {
+    "miktar": 0.7,
+    "ad": "700 gr kavanoz"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 195.31,
+     "urun": "Seyidoğlu Kış Pekmezi 640 Gr",
+     "raf": 125.0
+    },
+    "bim": {
+     "fiyat": 149.0,
+     "urun": "Şitoğlu Kış Pekmezi 1 Kg",
+     "raf": 149.0
+    },
+    "carrefour": {
+     "fiyat": 187.5,
+     "urun": "Carrefour Üzüm Pekmezi 800 Gr",
+     "raf": 150.0
+    },
+    "hakmar": {
+     "fiyat": 297.5,
+     "urun": "Seyidoğlu Üzüm Pekmezi 400 Gr",
+     "raf": 119.0
+    },
+    "migros": {
+     "fiyat": 248.75,
+     "urun": "Migros Üzüm Pekmezi 800 Gr",
+     "raf": 199.0
+    },
+    "sok": {
+     "fiyat": 236.25,
+     "urun": "Taşkale Üzüm Pekmezi 800 Gr",
+     "raf": 189.0
+    },
+    "tarim_kredi": {
+     "fiyat": 262.38,
+     "urun": "Tarım Kredi Üzüm Pekmezi 800 Gr",
+     "raf": 209.9
+    }
+   }
+  },
+  "tahin": {
+   "ad": "Tahin",
+   "kategori": "Kahvaltılık · Yağ · Diğer",
+   "birim": "kg",
+   "fiyat": 208.33,
+   "kcal": 595,
+   "protein": 17.0,
+   "paket": {
+    "miktar": 0.3,
+    "ad": "300 gr"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 208.33,
+     "urun": "Hun Tahin 600 Gr",
+     "raf": 125.0
+    },
+    "bim": {
+     "fiyat": 159.0,
+     "urun": "İnci Tahin Pet 1 Kg",
+     "raf": 159.0
+    },
+    "carrefour": {
+     "fiyat": 231.03,
+     "urun": "Carrefour Tahin 290 Gr",
+     "raf": 67.0
+    },
+    "hakmar": {
+     "fiyat": 188.33,
+     "urun": "Şitoğlu Cam Tahin 600 Gr",
+     "raf": 113.0
+    },
+    "migros": {
+     "fiyat": 208.33,
+     "urun": "Migros Tahin 600 Gr",
+     "raf": 125.0
+    },
+    "sok": {
+     "fiyat": 208.33,
+     "urun": "Taşkale Tahin 600 Gr",
+     "raf": 125.0
+    },
+    "tarim_kredi": {
+     "fiyat": 208.33,
+     "urun": "Tarım Kredi Tahin 600 Gr",
+     "raf": 125.0
+    }
+   }
+  },
+  "nar_eksisi": {
+   "ad": "Nar ekşisi",
+   "kategori": "Kahvaltılık · Yağ · Diğer",
+   "birim": "kg",
+   "fiyat": 396.0,
+   "kcal": 270,
+   "protein": 0.0,
+   "paket": {
+    "miktar": 0.25,
+    "ad": "250 ml şişe"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 460.0,
+     "urun": "Galle %100 Nar Ekşisi 250 Ml",
+     "raf": 115.0
+    },
+    "bim": {
+     "fiyat": 394.0,
+     "urun": "Fıçı %100 Nar Ekşisi 250 Ml",
+     "raf": 98.5
+    },
+    "carrefour": {
+     "fiyat": 500.0,
+     "urun": "Carrefour %100 Nar Ekşisi 250 Ml",
+     "raf": 125.0
+    },
+    "hakmar": {
+     "fiyat": 436.0,
+     "urun": "Happylife %100 Nar Ekşisi 250 Ml",
+     "raf": 109.0
+    },
+    "migros": {
+     "fiyat": 899.84,
+     "urun": "Kühne %100 Nar Ekşisi 250 Ml",
+     "raf": 224.96
+    },
+    "sok": {
+     "fiyat": 396.0,
+     "urun": "Bizim Vatan Nar Ekşisi 250 Ml",
+     "raf": 99.0
+    }
+   }
+  },
+  "zeytinyagi": {
+   "ad": "Zeytinyağı",
+   "kategori": "Kahvaltılık · Yağ · Diğer",
+   "birim": "lt",
+   "fiyat": 269.0,
+   "kcal": 813,
+   "protein": 0.0,
+   "paket": {
+    "miktar": 1,
+    "ad": "1 lt"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 269.0,
+     "urun": "Zeo Sızma Zeytinyağı 1 Lt",
+     "raf": 269.0
+    },
+    "bim": {
+     "fiyat": 249.0,
+     "urun": "Güven Asa Naturel Sızma Zeytinyağı 1 Lt",
+     "raf": 249.0
+    },
+    "carrefour": {
+     "fiyat": 360.0,
+     "urun": "Yudum Egemden Yumuşak Sızma Zeytinyağı 500 Ml",
+     "raf": 180.0
+    },
+    "hakmar": {
+     "fiyat": 359.0,
+     "urun": "Kristal Naturel Sızma Zeytinyağı 1 Lt",
+     "raf": 359.0
+    },
+    "migros": {
+     "fiyat": 199.8,
+     "urun": "Migros Naturel Sızma Zeytinyağı 5 Lt",
+     "raf": 999.0
+    },
+    "sok": {
+     "fiyat": 310.0,
+     "urun": "Lio Sızma Zeytinyağı 1 Lt",
+     "raf": 310.0
+    },
+    "tarim_kredi": {
+     "fiyat": 310.0,
+     "urun": "Tarım Kredi Anadolu Sızma Zeytinyağı 1 Lt",
+     "raf": 310.0
+    }
+   }
+  },
+  "aycicek": {
+   "ad": "Ayçiçek yağı",
+   "kategori": "Kahvaltılık · Yağ · Diğer",
+   "birim": "lt",
+   "fiyat": 89.0,
+   "kcal": 813,
+   "protein": 0.0,
+   "paket": {
+    "miktar": 5,
+    "ad": "5 lt"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 89.0,
+     "urun": "Karam Ayçiçek Yağı 5 Lt",
+     "raf": 445.0
+    },
+    "bim": {
+     "fiyat": 89.0,
+     "urun": "Abalı Ayçiçek Yağı 5 Lt",
+     "raf": 445.0
+    },
+    "carrefour": {
+     "fiyat": 93.75,
+     "urun": "Komili Ayçiçek Yağı Pet 4 Lt",
+     "raf": 375.0
+    },
+    "hakmar": {
+     "fiyat": 95.8,
+     "urun": "Yurda Ayçiçek Yağı 5 Lt",
+     "raf": 479.0
+    },
+    "migros": {
+     "fiyat": 117.97,
+     "urun": "Migros Ayçiçek Yağı 2 Lt",
+     "raf": 235.95
+    },
+    "sok": {
+     "fiyat": 125.0,
+     "urun": "Evin Ayçiçek Yağı 1 Lt",
+     "raf": 125.0
+    }
+   }
+  },
+  "salca": {
+   "ad": "Domates / biber salçası",
+   "kategori": "Kahvaltılık · Yağ · Diğer",
+   "birim": "kg",
+   "fiyat": 76.51,
+   "kcal": 82,
+   "protein": 4.3,
+   "paket": {
+    "miktar": 0.83,
+    "ad": "830 gr kavanoz"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 81.33,
+     "urun": "Çokça Domates Salçası 28-30 Brix 830 Gr",
+     "raf": 67.5
+    },
+    "bim": {
+     "fiyat": 59.64,
+     "urun": "Sultan Gold Domates Salçası 830 Gr",
+     "raf": 49.5
+    },
+    "carrefour": {
+     "fiyat": 68.97,
+     "urun": "Tukaş Domates Salçası 4.35 Kg",
+     "raf": 300.0
+    },
+    "hakmar": {
+     "fiyat": 81.33,
+     "urun": "Yurda Domates Salçası 830 Gr",
+     "raf": 67.5
+    },
+    "migros": {
+     "fiyat": 83.07,
+     "urun": "Migros Domates Salçası 830 Gr",
+     "raf": 68.95
+    },
+    "sok": {
+     "fiyat": 76.51,
+     "urun": "Bizim Vatan Domates Salçası 4.3 Kg",
+     "raf": 329.0
+    }
+   }
+  },
+  "seker": {
+   "ad": "Toz şeker",
+   "kategori": "Kahvaltılık · Yağ · Diğer",
+   "birim": "kg",
+   "fiyat": 51.85,
+   "kcal": 387,
+   "protein": 0.0,
+   "paket": {
+    "miktar": 1,
+    "ad": "1 kg"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 55.9,
+     "urun": "Nar Toz Şeker 5 Kg",
+     "raf": 279.5
+    },
+    "bim": {
+     "fiyat": 47.8,
+     "urun": "Şafak Toz Şeker 5 Kg",
+     "raf": 239.0
+    },
+    "carrefour": {
+     "fiyat": 45.0,
+     "urun": "Carrefour Toz Şeker 5 Kg",
+     "raf": 225.0
+    },
+    "hakmar": {
+     "fiyat": 57.5,
+     "urun": "Akşeker Toz Şeker 2 Kg",
+     "raf": 115.0
+    },
+    "migros": {
+     "fiyat": 49.98,
+     "urun": "Migros Toz Şeker 3 Kg",
+     "raf": 149.95
+    },
+    "tarim_kredi": {
+     "fiyat": 49.8,
+     "urun": "Destan Toz Şeker 5 Kg",
+     "raf": 249.0
+    }
+   }
+  },
+  "cay": {
+   "ad": "Çay",
+   "kategori": "Kahvaltılık · Yağ · Diğer",
+   "birim": "kg",
+   "fiyat": 279.0,
+   "kcal": 0,
+   "protein": 0.0,
+   "paket": {
+    "miktar": 0.5,
+    "ad": "500 gr"
+   },
+   "marketler": {
+    "a101": {
+     "fiyat": 272.5,
+     "urun": "Çaykur Mezopotamya Siyah Çay 400 Gr",
+     "raf": 109.0
+    },
+    "bim": {
+     "fiyat": 279.0,
+     "urun": "Berk Harman Siyah Çay 1 Kg",
+     "raf": 279.0
+    },
+    "carrefour": {
+     "fiyat": 225.0,
+     "urun": "Efor Rize Siyah Çay 1 Kg",
+     "raf": 225.0
+    },
+    "hakmar": {
+     "fiyat": 279.0,
+     "urun": "Herdem Harman Siyah Çay 1 Kg",
+     "raf": 279.0
+    },
+    "migros": {
+     "fiyat": 279.95,
+     "urun": "Migros Harman Siyah Çay 1 Kg",
+     "raf": 279.95
+    },
+    "sok": {
+     "fiyat": 295.0,
+     "urun": "Deren Tiryaki Siyah Çay 1 Kg",
+     "raf": 295.0
+    }
+   }
+  }
+ },
+ "sabit": [
+  {
+   "ad": "Tuz, karabiber, pul biber, kuru nane, kimyon, tarçın",
+   "tutar": 350
+  }
+ ],
+ "kaynak": {
+  "ad": "Market Fiyatı (TÜBİTAK)",
+  "url": "https://marketfiyati.org.tr",
+  "konum": [
+   39.9334,
+   32.8597
+  ],
+  "not": "Her markette en ucuz uygun ürünün birim fiyatı. Varsayılan = A101, BİM, ŞOK ortancası."
+ }
+}

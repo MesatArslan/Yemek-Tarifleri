@@ -1,0 +1,721 @@
+{
+ "ad": "30 günlük sağlıklı ev menüsü",
+ "kisiler": [
+  {
+   "id": "erkek",
+   "ad": "Yetişkin erkek",
+   "kat": 1.0,
+   "varsayilan": 2
+  },
+  {
+   "id": "kadin",
+   "ad": "Yetişkin kadın",
+   "kat": 0.82,
+   "varsayilan": 1
+  },
+  {
+   "id": "lise",
+   "ad": "Lise öğrencisi (14–18 yaş)",
+   "kat": 1.0,
+   "varsayilan": 1
+  },
+  {
+   "id": "cocuk",
+   "ad": "Çocuk (7–13 yaş)",
+   "kat": 0.75,
+   "varsayilan": 0
+  },
+  {
+   "id": "kucuk",
+   "ad": "Küçük çocuk (4–6 yaş)",
+   "kat": 0.55,
+   "varsayilan": 0
+  }
+ ],
+ "ogunler": [
+  [
+   "kahvalti",
+   "🍳 Kahvaltı"
+  ],
+  [
+   "ogle",
+   "🥣 Öğle"
+  ],
+  [
+   "ara",
+   "🥜 Ara öğün"
+  ],
+  [
+   "aksam",
+   "🍲 Akşam"
+  ]
+ ],
+ "hane_meyve": {
+  "ad": "🍐 Meyve (bütün aile, günlük)",
+  "tane": {
+   "armut": 2,
+   "portakal": 3,
+   "elma": 1
+  }
+ },
+ "alisveris_gun": 4,
+ "gunler": [
+  {
+   "kahvalti": [
+    "haslanmis_yumurta",
+    "peynir_zeytin",
+    "sogus",
+    "ceviz_kahv",
+    "ekmek"
+   ],
+   "ogle": [
+    "mercimek_corbasi",
+    "kabak_mucver",
+    "ekmek"
+   ],
+   "ara": [
+    "kuruyemis_ceviz",
+    "sut_bardak"
+   ],
+   "aksam": [
+    "kuru_fasulye",
+    "bulgur_pilavi",
+    "mevsim_salata"
+   ]
+  },
+  {
+   "kahvalti": [
+    "yulaf_lapasi",
+    "yumurta_1",
+    "peynir_zeytin"
+   ],
+   "ogle": [
+    "tarhana_corbasi",
+    "gozleme"
+   ],
+   "ara": [
+    "kuruyemis_findik",
+    "ayran"
+   ],
+   "aksam": [
+    "tavuk_sote",
+    "bulgur_pilavi",
+    "cacik"
+   ]
+  },
+  {
+   "kahvalti": [
+    "ispanakli_omlet",
+    "peynir_zeytin",
+    "sogus",
+    "ekmek"
+   ],
+   "ogle": [
+    "ezogelin",
+    "salcali_makarna",
+    "cacik"
+   ],
+   "ara": [
+    "kuruyemis_leblebi",
+    "sut_bardak"
+   ],
+   "aksam": [
+    "kiymali_ispanak",
+    "yogurt",
+    "gavurdag",
+    "ekmek"
+   ]
+  },
+  {
+   "kahvalti": [
+    "menemen",
+    "peynir_zeytin",
+    "ekmek"
+   ],
+   "ogle": [
+    "sebze_corbasi",
+    "kasar_tost"
+   ],
+   "ara": [
+    "kuruyemis_badem",
+    "yogurt"
+   ],
+   "aksam": [
+    "balik_tava",
+    "roka_salata",
+    "ekmek"
+   ]
+  },
+  {
+   "kahvalti": [
+    "kasar_tost",
+    "yumurta_1",
+    "sogus",
+    "sut_bardak"
+   ],
+   "ogle": [
+    "yayla_corbasi",
+    "mercimekli_bulgur",
+    "havuc_tarator"
+   ],
+   "ara": [
+    "kuruyemis_ceviz",
+    "ayran"
+   ],
+   "aksam": [
+    "etli_nohut",
+    "pirinc_pilavi",
+    "pancar_salatasi"
+   ]
+  },
+  {
+   "kahvalti": [
+    "pogaca",
+    "haslanmis_yumurta",
+    "peynir_zeytin",
+    "sogus",
+    "tahin_pekmez"
+   ],
+   "ogle": [
+    "domates_corbasi",
+    "tepsi_boregi",
+    "ayran"
+   ],
+   "ara": [
+    "kuruyemis_leblebi",
+    "sut_bardak"
+   ],
+   "aksam": [
+    "lahmacun",
+    "ayran",
+    "roka_salata"
+   ]
+  },
+  {
+   "kahvalti": [
+    "simit",
+    "haslanmis_yumurta",
+    "peynir_zeytin",
+    "sogus",
+    "tahin_pekmez",
+    "ceviz_kahv"
+   ],
+   "ogle": [
+    "tavuk_corbasi",
+    "kisir",
+    "ayran"
+   ],
+   "ara": [
+    "sutlac"
+   ],
+   "aksam": [
+    "firin_balik",
+    "bulgur_pilavi",
+    "mevsim_salata"
+   ]
+  },
+  {
+   "kahvalti": [
+    "haslanmis_yumurta",
+    "peynir_zeytin",
+    "sogus",
+    "ceviz_kahv",
+    "ekmek"
+   ],
+   "ogle": [
+    "kara_mercimek",
+    "patates_salatasi",
+    "ekmek"
+   ],
+   "ara": [
+    "kuruyemis_ceviz",
+    "sut_bardak"
+   ],
+   "aksam": [
+    "pirasa",
+    "mercimekli_bulgur",
+    "yogurt"
+   ]
+  },
+  {
+   "kahvalti": [
+    "yulaf_lapasi",
+    "yumurta_1",
+    "peynir_zeytin"
+   ],
+   "ogle": [
+    "brokoli_corbasi",
+    "gozleme"
+   ],
+   "ara": [
+    "kuruyemis_findik",
+    "ayran"
+   ],
+   "aksam": [
+    "tavuk_guvec",
+    "bulgur_pilavi",
+    "gavurdag"
+   ]
+  },
+  {
+   "kahvalti": [
+    "ispanakli_omlet",
+    "peynir_zeytin",
+    "sogus",
+    "ekmek"
+   ],
+   "ogle": [
+    "sehriye_corbasi",
+    "mercimekli_bulgur",
+    "yogurt"
+   ],
+   "ara": [
+    "kuruyemis_leblebi",
+    "sut_bardak"
+   ],
+   "aksam": [
+    "nohut_yemegi",
+    "pirinc_pilavi",
+    "yogurtlu_ispanak"
+   ]
+  },
+  {
+   "kahvalti": [
+    "menemen",
+    "peynir_zeytin",
+    "ekmek"
+   ],
+   "ogle": [
+    "pancar_corbasi",
+    "kabak_mucver",
+    "ekmek"
+   ],
+   "ara": [
+    "kuruyemis_badem",
+    "yogurt"
+   ],
+   "aksam": [
+    "firin_balik",
+    "bulgur_pilavi",
+    "mevsim_salata"
+   ]
+  },
+  {
+   "kahvalti": [
+    "kasar_tost",
+    "yumurta_1",
+    "sogus",
+    "sut_bardak"
+   ],
+   "ogle": [
+    "mercimek_corbasi",
+    "kabak_mucver",
+    "ekmek"
+   ],
+   "ara": [
+    "kuruyemis_ceviz",
+    "ayran"
+   ],
+   "aksam": [
+    "sulu_kofte",
+    "yogurt",
+    "ekmek",
+    "mevsim_salata"
+   ]
+  },
+  {
+   "kahvalti": [
+    "pogaca",
+    "haslanmis_yumurta",
+    "peynir_zeytin",
+    "sogus",
+    "tahin_pekmez"
+   ],
+   "ogle": [
+    "tarhana_corbasi",
+    "gozleme"
+   ],
+   "ara": [
+    "kuruyemis_leblebi",
+    "sut_bardak"
+   ],
+   "aksam": [
+    "firin_kanat",
+    "firin_patates",
+    "mevsim_salata"
+   ]
+  },
+  {
+   "kahvalti": [
+    "simit",
+    "haslanmis_yumurta",
+    "peynir_zeytin",
+    "sogus",
+    "tahin_pekmez",
+    "ceviz_kahv"
+   ],
+   "ogle": [
+    "ezogelin",
+    "salcali_makarna",
+    "cacik"
+   ],
+   "ara": [
+    "kabak_tatlisi"
+   ],
+   "aksam": [
+    "balik_tava",
+    "roka_salata",
+    "ekmek"
+   ]
+  },
+  {
+   "kahvalti": [
+    "haslanmis_yumurta",
+    "peynir_zeytin",
+    "sogus",
+    "ceviz_kahv",
+    "ekmek"
+   ],
+   "ogle": [
+    "sebze_corbasi",
+    "kasar_tost"
+   ],
+   "ara": [
+    "kuruyemis_ceviz",
+    "sut_bardak"
+   ],
+   "aksam": [
+    "kuru_fasulye",
+    "bulgur_pilavi",
+    "mevsim_salata"
+   ]
+  },
+  {
+   "kahvalti": [
+    "yulaf_lapasi",
+    "yumurta_1",
+    "peynir_zeytin"
+   ],
+   "ogle": [
+    "yayla_corbasi",
+    "mercimekli_bulgur",
+    "havuc_tarator"
+   ],
+   "ara": [
+    "kuruyemis_findik",
+    "ayran"
+   ],
+   "aksam": [
+    "tavuklu_bezelye",
+    "pirinc_pilavi",
+    "havuc_tarator"
+   ]
+  },
+  {
+   "kahvalti": [
+    "ispanakli_omlet",
+    "peynir_zeytin",
+    "sogus",
+    "ekmek"
+   ],
+   "ogle": [
+    "domates_corbasi",
+    "tepsi_boregi",
+    "ayran"
+   ],
+   "ara": [
+    "kuruyemis_leblebi",
+    "sut_bardak"
+   ],
+   "aksam": [
+    "izmir_kofte",
+    "pirinc_pilavi",
+    "coban_salata"
+   ]
+  },
+  {
+   "kahvalti": [
+    "menemen",
+    "peynir_zeytin",
+    "ekmek"
+   ],
+   "ogle": [
+    "tavuk_corbasi",
+    "kisir",
+    "ayran"
+   ],
+   "ara": [
+    "kuruyemis_badem",
+    "yogurt"
+   ],
+   "aksam": [
+    "balik_tava",
+    "roka_salata",
+    "ekmek"
+   ]
+  },
+  {
+   "kahvalti": [
+    "kasar_tost",
+    "yumurta_1",
+    "sogus",
+    "sut_bardak"
+   ],
+   "ogle": [
+    "kara_mercimek",
+    "patates_salatasi",
+    "ekmek"
+   ],
+   "ara": [
+    "kuruyemis_ceviz",
+    "ayran"
+   ],
+   "aksam": [
+    "tavuk_sis",
+    "bulgur_pilavi",
+    "humus"
+   ]
+  },
+  {
+   "kahvalti": [
+    "pogaca",
+    "haslanmis_yumurta",
+    "peynir_zeytin",
+    "sogus",
+    "tahin_pekmez"
+   ],
+   "ogle": [
+    "brokoli_corbasi",
+    "gozleme"
+   ],
+   "ara": [
+    "kuruyemis_leblebi",
+    "sut_bardak"
+   ],
+   "aksam": [
+    "manti",
+    "coban_salata"
+   ]
+  },
+  {
+   "kahvalti": [
+    "simit",
+    "haslanmis_yumurta",
+    "peynir_zeytin",
+    "sogus",
+    "tahin_pekmez",
+    "ceviz_kahv"
+   ],
+   "ogle": [
+    "sehriye_corbasi",
+    "mercimekli_bulgur",
+    "yogurt"
+   ],
+   "ara": [
+    "muhallebi"
+   ],
+   "aksam": [
+    "firin_balik",
+    "bulgur_pilavi",
+    "mevsim_salata"
+   ]
+  },
+  {
+   "kahvalti": [
+    "haslanmis_yumurta",
+    "peynir_zeytin",
+    "sogus",
+    "ceviz_kahv",
+    "ekmek"
+   ],
+   "ogle": [
+    "pancar_corbasi",
+    "kabak_mucver",
+    "ekmek"
+   ],
+   "ara": [
+    "kuruyemis_ceviz",
+    "sut_bardak"
+   ],
+   "aksam": [
+    "kasarli_brokoli",
+    "mercimekli_bulgur",
+    "yogurt"
+   ]
+  },
+  {
+   "kahvalti": [
+    "yulaf_lapasi",
+    "yumurta_1",
+    "peynir_zeytin"
+   ],
+   "ogle": [
+    "mercimek_corbasi",
+    "kabak_mucver",
+    "ekmek"
+   ],
+   "ara": [
+    "kuruyemis_findik",
+    "ayran"
+   ],
+   "aksam": [
+    "tavuk_sote",
+    "bulgur_pilavi",
+    "cacik"
+   ]
+  },
+  {
+   "kahvalti": [
+    "ispanakli_omlet",
+    "peynir_zeytin",
+    "sogus",
+    "ekmek"
+   ],
+   "ogle": [
+    "tarhana_corbasi",
+    "gozleme"
+   ],
+   "ara": [
+    "kuruyemis_leblebi",
+    "sut_bardak"
+   ],
+   "aksam": [
+    "kiymali_ispanak",
+    "yogurt",
+    "gavurdag",
+    "ekmek"
+   ]
+  },
+  {
+   "kahvalti": [
+    "menemen",
+    "peynir_zeytin",
+    "ekmek"
+   ],
+   "ogle": [
+    "ezogelin",
+    "salcali_makarna",
+    "cacik"
+   ],
+   "ara": [
+    "kuruyemis_badem",
+    "yogurt"
+   ],
+   "aksam": [
+    "firin_balik",
+    "bulgur_pilavi",
+    "mevsim_salata"
+   ]
+  },
+  {
+   "kahvalti": [
+    "kasar_tost",
+    "yumurta_1",
+    "sogus",
+    "sut_bardak"
+   ],
+   "ogle": [
+    "sebze_corbasi",
+    "kasar_tost"
+   ],
+   "ara": [
+    "kuruyemis_ceviz",
+    "ayran"
+   ],
+   "aksam": [
+    "etli_nohut",
+    "pirinc_pilavi",
+    "pancar_salatasi"
+   ]
+  },
+  {
+   "kahvalti": [
+    "pogaca",
+    "haslanmis_yumurta",
+    "peynir_zeytin",
+    "sogus",
+    "tahin_pekmez"
+   ],
+   "ogle": [
+    "yayla_corbasi",
+    "mercimekli_bulgur",
+    "havuc_tarator"
+   ],
+   "ara": [
+    "kuruyemis_leblebi",
+    "sut_bardak"
+   ],
+   "aksam": [
+    "kuru_kofte",
+    "piyaz",
+    "firin_patates"
+   ]
+  },
+  {
+   "kahvalti": [
+    "simit",
+    "haslanmis_yumurta",
+    "peynir_zeytin",
+    "sogus",
+    "tahin_pekmez",
+    "ceviz_kahv"
+   ],
+   "ogle": [
+    "domates_corbasi",
+    "tepsi_boregi",
+    "ayran"
+   ],
+   "ara": [
+    "irmik_helvasi"
+   ],
+   "aksam": [
+    "firin_tavuk",
+    "mevsim_salata",
+    "yogurt"
+   ]
+  },
+  {
+   "kahvalti": [
+    "haslanmis_yumurta",
+    "peynir_zeytin",
+    "sogus",
+    "ceviz_kahv",
+    "ekmek"
+   ],
+   "ogle": [
+    "tavuk_corbasi",
+    "kisir",
+    "ayran"
+   ],
+   "ara": [
+    "kuruyemis_ceviz",
+    "sut_bardak"
+   ],
+   "aksam": [
+    "nohut_yemegi",
+    "pirinc_pilavi",
+    "yogurtlu_ispanak"
+   ]
+  },
+  {
+   "kahvalti": [
+    "yulaf_lapasi",
+    "yumurta_1",
+    "peynir_zeytin"
+   ],
+   "ogle": [
+    "kara_mercimek",
+    "patates_salatasi",
+    "ekmek"
+   ],
+   "ara": [
+    "kuruyemis_findik",
+    "ayran"
+   ],
+   "aksam": [
+    "kremali_tavuklu_makarna",
+    "roka_salata"
+   ]
+  }
+ ]
+}
