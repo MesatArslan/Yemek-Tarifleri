@@ -280,3 +280,15 @@ ul.malz li:last-child { border-bottom: 0; }
 ol.adim { margin: 0; padding-left: 1.3rem; }
 ol.adim li { padding: .2rem 0; font-size: .93rem; line-height: 1.5; }
 @media (max-width: 600px) { .m-mik { min-width: 6.8rem; } }
+
+/* Servis: ortaya / kaç tabak çıkar */
+.y-ortaya { font-size: .75rem; color: #2e7d32; background: #e8f5e9; border-radius: 99px; padding: 0 .5rem; }
+.y-cikan { font-size: .8rem; color: var(--metin, #333); background: #fff3e0; border-radius: 99px; padding: 0 .5rem; }
+.tabak { background: #fff8ef; border: 1px solid #f3dcc0; border-radius: 10px; padding: .5rem .75rem; margin-bottom: .6rem; }
+.tabak h4 { margin: 0 0 .35rem; }
+.tabak h4 small { font-weight: normal; color: var(--soluk); }
+.tabak ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem .9rem; }
+.tabak li { display: flex; gap: .4rem; align-items: baseline; }
+.tabak li small { color: var(--soluk); }
+@media (max-width: 600px) { .y-bas { flex-wrap: wrap; } .y-sag { flex-wrap: wrap; } }
+.tabak h4 { display: block; } .tabak h4 small { display: block; margin-top: .1rem; }

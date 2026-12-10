@@ -5,6 +5,9 @@
    "beyaz_peynir": 40,
    "zeytin": 20,
    "cay": 4
+  },
+  "servis": {
+   "tip": "ortaya"
   }
  },
  "sogus": {
@@ -12,6 +15,9 @@
   "malzemeler": {
    "domates": 100,
    "salatalik": 80
+  },
+  "servis": {
+   "tip": "ortaya"
   }
  },
  "haslanmis_yumurta": {
@@ -24,12 +30,24 @@
    "Yumurtaları tencereye tek sıra diz, üstünü 2 parmak geçecek kadar soğuk su koy.",
    "Su kaynamaya başlayınca altını kıs: kayısı kıvamı için 6 dakika, tam katı için 9 dakika pişir.",
    "Hemen soğuk suya al; soğuyunca soy."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "yumurta",
+   "miktar": 2,
+   "tam": true
+  }
  },
  "yumurta_1": {
   "ad": "Haşlanmış yumurta (1)",
   "malzemeler": {
    "yumurta": 1
+  },
+  "servis": {
+   "tip": "kisi",
+   "birim": "yumurta",
+   "miktar": 1,
+   "tam": true
   }
  },
  "menemen": {
@@ -47,7 +65,10 @@
    "Tavada zeytinyağını ısıt; soğan ve biberi orta ateşte 4-5 dakika yumuşayana kadar sotele.",
    "Domatesi ekle, tuzla; suyunu çekene kadar 6-8 dakika pişir.",
    "Yumurtaları kır, sarılarını hafifçe dağıtarak karıştır. 2-3 dakika pişir, yumurta tam katılaşmadan ocaktan al. Pul biberle servis et."
-  ]
+  ],
+  "servis": {
+   "tip": "ortaya"
+  }
  },
  "ispanakli_omlet": {
   "ad": "Ispanaklı omlet",
@@ -63,7 +84,10 @@
    "Tavada yağı ısıt, ıspanağı 2 dakika söndür, az tuz ekle.",
    "Yumurtaları çırp, peyniri karıştırıp ıspanağın üstüne dök.",
    "Kapağı kapat, kısık ateşte 4-5 dakika üstü pişene kadar beklet."
-  ]
+  ],
+  "servis": {
+   "tip": "ortaya"
+  }
  },
  "yulaf_lapasi": {
   "ad": "Sütlü yulaf lapası (elma + ceviz + pekmez)",
@@ -79,13 +103,21 @@
    "Sütü tencereye al, kaynamaya yakın yulafı ekle.",
    "Kısık ateşte karıştırarak 4-5 dakika koyulaşana kadar pişir.",
    "Kaselere paylaştır; üstüne rendelenmiş elma, kırılmış ceviz ve pekmez gezdir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kase",
+   "miktar": 1
+  }
  },
  "tahin_pekmez": {
   "ad": "Tahin-pekmez",
   "malzemeler": {
    "tahin": 15,
    "pekmez": 20
+  },
+  "servis": {
+   "tip": "ortaya"
   }
  },
  "kasar_tost": {
@@ -99,24 +131,42 @@
   "adimlar": [
    "Ekmek dilimlerinin arasına kaşar ve ince domates dilimleri koy.",
    "Tost makinesinde ya da kapağı kapalı tavada her yüzünü 2-3 dakika, kaşar eriyene kadar pişir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "tost",
+   "miktar": 1,
+   "tam": true
+  }
  },
  "ceviz_kahv": {
   "ad": "Ceviz (3–4 tane)",
   "malzemeler": {
    "ceviz": 12
+  },
+  "servis": {
+   "tip": "ortaya"
   }
  },
  "ekmek": {
   "ad": "Tam buğday ekmeği",
   "malzemeler": {
    "ekmek": 100
+  },
+  "servis": {
+   "tip": "kisi",
+   "birim": "dilim",
+   "miktar": 3,
+   "tam": true
   }
  },
  "kasar_dilim": {
   "ad": "Kaşar peyniri",
   "malzemeler": {
    "kasar": 30
+  },
+  "servis": {
+   "tip": "ortaya"
   }
  },
  "cay_gece": {
@@ -129,14 +179,26 @@
    "Çaydanlıkta suyu kaynat.",
    "Demliğe kişi başı 1 tatlı kaşığı çay koy, üstüne biraz kaynar su ekle.",
    "Demliği çaydanlığın üstünde kısık ateşte 15 dakika demle."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "çay bardağı",
+   "miktar": 2,
+   "tam": true
+  }
  },
  "simit": {
   "ad": "Simit (1 tane)",
   "malzemeler": {
    "simit": 1
   },
-  "yapilis": "Fırından hazır alınır."
+  "yapilis": "Fırından hazır alınır.",
+  "servis": {
+   "tip": "kisi",
+   "birim": "simit",
+   "miktar": 1,
+   "tam": true
+  }
  },
  "pogaca": {
   "ad": "Peynirli poğaça (2 tane, ev yapımı)",
@@ -157,7 +219,13 @@
    "Üstünü örtüp ılık bir yerde 40 dakika mayala.",
    "Ceviz büyüklüğünde bezeler kopar; elinde açıp içine ufalanmış peynir ve maydanoz koy, kapat.",
    "Yağlı kağıt serili tepsiye diz, üstlerine yumurta sarısı sür. Önceden ısıtılmış 180 °C fırında 25 dakika kızarana kadar pişir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "poğaça",
+   "miktar": 2,
+   "tam": true
+  }
  },
  "gozleme": {
   "ad": "Peynirli-ıspanaklı gözleme",
@@ -173,7 +241,13 @@
    "Yufkayı ikiye katla; bir yarısına harcı yay, diğer yarısıyla kapat, kenarları içe kıvır.",
    "Yağsız geniş tavada orta ateşte bir yüzü kızarınca çevir (her yüz 3-4 dakika).",
    "Sıcakken üstüne tereyağı sür, dilimleyerek servis et."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "gözleme",
+   "miktar": 1,
+   "tam": true
+  }
  },
  "mercimek_corbasi": {
   "ad": "Mercimek çorbası",
@@ -194,7 +268,13 @@
    "Mercimek, havuç, patates ve sıcak suyu ekle (kişi başı 1,5 su bardağı).",
    "Kaynayınca altını kıs, kapağı aralık 30 dakika mercimekler dağılana kadar pişir.",
    "Blenderdan geçir, tuzla; koyu gelirse sıcak su ekle. Limonla servis et."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kase",
+   "miktar": 1,
+   "ml": 300
+  }
  },
  "kara_mercimek": {
   "ad": "Kara mercimek çorbası",
@@ -212,7 +292,13 @@
    "Soğanı küp doğra, tereyağında kavur; salça ve unu ekleyip 1 dakika çevir.",
    "Mercimek, rendelenmiş havuç ve sıcak suyu ekle, 25 dakika pişir.",
    "İstersen yarısını blenderdan geçirip geri kat. Kuru nane ve pul biberli yağ gezdirerek servis et."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kase",
+   "miktar": 1,
+   "ml": 300
+  }
  },
  "ezogelin": {
   "ad": "Ezogelin çorbası",
@@ -230,7 +316,13 @@
    "Soğanı tereyağında kavur, salçayı ekleyip kokusu çıkana kadar çevir.",
    "Bakliyatı ve sıcak suyu ekle (kişi başı 1,5 su bardağı); kısık ateşte 35 dakika pişir.",
    "Tuz, kuru nane ve pul biberle tatlandır; çok koyulaşırsa sıcak su ekle."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kase",
+   "miktar": 1,
+   "ml": 300
+  }
  },
  "tarhana_corbasi": {
   "ad": "Tarhana çorbası",
@@ -244,7 +336,13 @@
    "Tarhanayı 1 su bardağı soğuk suda 15 dakika beklet, topak kalmasın.",
    "Salçayı tereyağında 1 dakika kavur.",
    "Tarhanayı ve kalan suyu ekle; sürekli karıştırarak kaynat, kısık ateşte 10 dakika pişir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kase",
+   "miktar": 1,
+   "ml": 300
+  }
  },
  "yayla_corbasi": {
   "ad": "Yayla çorbası",
@@ -262,7 +360,13 @@
    "Tencereden birkaç kepçe sıcak suyu azar azar ekleyerek karışımı ılıştır, sonra tencereye dök.",
    "Kaynayana kadar hep aynı yöne karıştır (kesilmesin), 5 dakika pişir.",
    "Tereyağında kuru naneyi kızdırıp üstüne gezdir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kase",
+   "miktar": 1,
+   "ml": 300
+  }
  },
  "domates_corbasi": {
   "ad": "Domates çorbası",
@@ -279,7 +383,13 @@
    "Tereyağında unu 2 dakika kavur, domatesi ekle, 10 dakika pişir.",
    "Sıcak su ve sütü yavaşça ekle; karıştırarak kaynat, tuzla.",
    "Üstüne rendelenmiş kaşar serperek servis et."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kase",
+   "miktar": 1,
+   "ml": 300
+  }
  },
  "tavuk_corbasi": {
   "ad": "Terbiyeli tavuk suyu çorba",
@@ -297,7 +407,13 @@
    "Suyuna şehriye ve rendelenmiş havucu ekle, 10 dakika pişir.",
    "Un, yoğurt ve limonu çırp; birkaç kepçe sıcak suyla ılıştırıp tencereye ekle.",
    "Didiklenmiş tavuğu ekle, bir taşım kaynat; karabiberle servis et."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kase",
+   "miktar": 1,
+   "ml": 300
+  }
  },
  "sehriye_corbasi": {
   "ad": "Şehriye çorbası",
@@ -312,7 +428,13 @@
    "Tereyağında şehriyeyi pembeleşene kadar kavur.",
    "Salça ve rendelenmiş domatesi ekleyip 2 dakika çevir.",
    "Sıcak suyu ekle, tuzla; şehriye yumuşayana kadar 10 dakika pişir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kase",
+   "miktar": 1,
+   "ml": 300
+  }
  },
  "sebze_corbasi": {
   "ad": "Sebze çorbası",
@@ -331,7 +453,13 @@
    "Zeytinyağında soğan ve havucu 5 dakika çevir, diğer sebzeleri ekle.",
    "Sıcak su ekleyip 25 dakika pişir, blenderdan geçir.",
    "Unu sütle pürüzsüz aç, karıştırarak çorbaya ekle; 5 dakika kaynat, tuzla."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kase",
+   "miktar": 1,
+   "ml": 300
+  }
  },
  "brokoli_corbasi": {
   "ad": "Brokoli çorbası",
@@ -349,7 +477,13 @@
    "Soğanı tereyağında çevir, unu ekleyip 1 dakika kavur.",
    "Brokoli, patates ve sıcak suyu ekle; 20 dakika pişir, blenderdan geçir.",
    "Sütü ekle, bir taşım kaynat; tuz ve karabiberle tatlandır."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kase",
+   "miktar": 1,
+   "ml": 300
+  }
  },
  "pancar_corbasi": {
   "ad": "Bölceli pancar çorbası",
@@ -369,7 +503,13 @@
    "Soğan ve salçayı zeytinyağında kavur.",
    "Sebzeleri ve sıcak suyu ekle, 30 dakika pişir.",
    "Limon ve tuzla bitir. Tabakta üstüne bir kaşık yoğurt koy."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kase",
+   "miktar": 1,
+   "ml": 300
+  }
  },
  "kuru_fasulye": {
   "ad": "Kuru fasulye",
@@ -386,7 +526,12 @@
    "Soğanı yağda pembeleştir, salçayı ekleyip 2 dakika kavur.",
    "Fasulyeyi ve üstünü 3 parmak geçecek kadar sıcak su ekle.",
    "Kısık ateşte 1,5 saat (düdüklüde 25 dakika) yumuşayana kadar pişir; tuzu en son ekle."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kepçe",
+   "miktar": 2
+  }
  },
  "etli_nohut": {
   "ad": "Etli (kıymalı) nohut",
@@ -403,7 +548,12 @@
    "Kıymayı suyunu çekene kadar kavur, doğranmış soğanı ekle.",
    "Salçayı ekleyip 2 dakika çevir.",
    "Nohudu ve sıcak suyu ekle; kısık ateşte 30 dakika pişir, tuzla."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kepçe",
+   "miktar": 2
+  }
  },
  "nohut_yemegi": {
   "ad": "Nohut yemeği (etsiz)",
@@ -419,7 +569,12 @@
    "Bir akşam önceden ıslattığın nohudu haşla.",
    "Soğan ve biberi yağda kavur, salçayı ekle.",
    "Nohudu ve sıcak suyu ekle; 40 dakika pişir, tuzla."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kepçe",
+   "miktar": 2
+  }
  },
  "tavuklu_bezelye": {
   "ad": "Tavuklu bezelye",
@@ -438,7 +593,12 @@
    "Soğanı ekleyip 3 dakika, salçayı ekleyip 1 dakika çevir.",
    "Küp patates, havuç ve bezelyeyi ekle; üstünü geçecek kadar sıcak su koy.",
    "Kapağı kapalı kısık ateşte 30 dakika pişir, tuzla."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kepçe",
+   "miktar": 2
+  }
  },
  "kasarli_brokoli": {
   "ad": "Kaşarlı-salçalı brokoli",
@@ -455,7 +615,12 @@
    "Tavada zeytinyağında sarımsak ve salçayı 1 dakika çevir, 3-4 yemek kaşığı su ekle.",
    "Brokoliyi fırın kabına diz, sosu dök, üstüne kaşar rendele.",
    "200 °C fırında kaşar eriyip kızarana kadar 10 dakika pişir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kepçe",
+   "miktar": 2
+  }
  },
  "kuru_kofte": {
   "ad": "Kuru köfte",
@@ -473,7 +638,13 @@
    "Harcı 30 dakika buzdolabında dinlendir.",
    "Ceviz büyüklüğünde parçalar alıp yassılaştır.",
    "Az yağlı tavada her yüzünü 3-4 dakika pişir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "köfte",
+   "miktar": 4,
+   "tam": true
+  }
  },
  "izmir_kofte": {
   "ad": "İzmir köfte (fırında)",
@@ -494,7 +665,13 @@
    "Tepsiye köfte, patates, biber ve domates dilimlerini sırayla diz.",
    "Salçayı 1 su bardağı sıcak suyla açıp üstüne dök.",
    "200 °C fırında 30-35 dakika pişir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "köfte",
+   "miktar": 4,
+   "tam": true
+  }
  },
  "sulu_kofte": {
   "ad": "Sulu köfte",
@@ -514,7 +691,12 @@
    "Tencerede salçayı yağda çevir, 4-5 su bardağı sıcak su ekle, kaynat.",
    "Küp patates ve havucu ekle, 10 dakika pişir.",
    "Köfteleri tek tek at; kısık ateşte 20 dakika pişir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kepçe",
+   "miktar": 2
+  }
  },
  "kiymali_ispanak": {
   "ad": "Kıymalı ıspanak",
@@ -532,7 +714,12 @@
    "Kıymayı kavur, soğanı ekle, sonra salçayı ekle.",
    "Ispanağı ve yıkanmış pirinci ekle, yarım su bardağı su koy.",
    "Kapağı kapalı kısık ateşte 20 dakika pişir. Yoğurtla servis et."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kepçe",
+   "miktar": 2
+  }
  },
  "etli_patates": {
   "ad": "Etli patates kavurma",
@@ -550,7 +737,12 @@
    "Salçayı ekleyip 1 dakika çevir.",
    "Küp patatesleri ekle, üstünü geçmeyecek kadar sıcak su koy.",
    "Kapağı kapalı 25 dakika, patatesler yumuşayana kadar pişir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kepçe",
+   "miktar": 2
+  }
  },
  "tavuk_guvec": {
   "ad": "Tavuk güveç",
@@ -568,7 +760,12 @@
    "Salça, zeytinyağı, tuz, kekik ve karabiberle harmanla.",
    "Güveç ya da fırın kabına al, yarım su bardağı su ekle, üstünü folyoyla kapat.",
    "200 °C fırında 40 dakika pişir; folyoyu açıp 10 dakika daha kızart."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kepçe",
+   "miktar": 2
+  }
  },
  "firin_tavuk": {
   "ad": "Fırında patatesli tavuk but",
@@ -585,7 +782,13 @@
    "Patates ve havucu iri doğra, aynı sosla harmanla.",
    "Tepsiye sebzeleri yay, butları üstüne diz.",
    "200 °C fırında 50 dakika pişir; yarısında butları çevir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "but",
+   "miktar": 1,
+   "tam": true
+  }
  },
  "tavuk_sote": {
   "ad": "Sebzeli tavuk sote",
@@ -601,7 +804,12 @@
    "Tavuğu şerit doğra; soğan, biber ve domatesi doğra.",
    "Geniş tavada yağı kızdır; tavuğu yüksek ateşte suyunu çekip renk alana kadar sotele.",
    "Soğan ve biberi ekleyip 5 dakika, domatesi ekleyip 5 dakika daha pişir. Tuz, karabiber ve kekik ekle."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kepçe",
+   "miktar": 2
+  }
  },
  "tavuk_sis": {
   "ad": "Tavuk şiş (fırın / tava)",
@@ -617,7 +825,13 @@
    "Tavuğu küp doğra; yoğurt, salça, yağ, tuz, pul biber ve kekikle en az 2 saat marine et.",
    "Şişlere biber parçalarıyla sırayla diz.",
    "220 °C fırında 20 dakika ya da döküm tavada her yüzü 3-4 dakika pişir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "şiş",
+   "miktar": 2,
+   "tam": true
+  }
  },
  "firin_kanat": {
   "ad": "Fırında tavuk kanat",
@@ -632,7 +846,13 @@
    "Kanatları yoğurt, salça, yağ ve baharatla en az 1 saat marine et.",
    "Fırın tepsisinin üstündeki ızgara teline diz.",
    "200 °C'de 35-40 dakika pişir, yarısında çevir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kanat",
+   "miktar": 3,
+   "tam": true
+  }
  },
  "firin_patates": {
   "ad": "Fırın patates",
@@ -645,7 +865,12 @@
    "Patatesleri yıka, kabuklu olarak elma dilimi doğra.",
    "Zeytinyağı, tuz, toz kırmızı biber ve kekikle harmanla.",
    "Tepsiye tek kat yay; 200 °C'de 35 dakika kızarana kadar pişir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "servis kaşığı",
+   "miktar": 3
+  }
  },
  "pirasa": {
   "ad": "Zeytinyağlı pırasa",
@@ -662,7 +887,12 @@
    "Zeytinyağında havucu 3 dakika çevir, pırasayı ekleyip 5 dakika söndür.",
    "Pirinç, tuz, bir tutam şeker ve yarım su bardağı su ekle.",
    "Kapağı kapalı kısık ateşte 30 dakika pişir. Soğuyunca limonla servis et."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kepçe",
+   "miktar": 2
+  }
  },
  "kabak_mucver": {
   "ad": "Kabak mücveri (fırında)",
@@ -680,7 +910,13 @@
    "Yumurta, un, ufalanmış peynir, doğranmış dereotu ve karabiberle karıştır.",
    "Yağlı kağıt serili tepsiye kaşıkla yassı parçalar dök, üstüne biraz yağ gezdir.",
    "200 °C fırında 25 dakika pişir, yarısında çevir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "mücver",
+   "miktar": 3,
+   "tam": true
+  }
  },
  "mercimekli_bulgur": {
   "ad": "Mercimekli bulgur pilavı",
@@ -697,7 +933,12 @@
    "Soğanı yağda kavur, salçayı ekle.",
    "Bulgur ve mercimeği ekleyip 2 dakika çevir; 2 katı sıcak su ve tuz koy.",
    "Kısık ateşte suyunu çekene kadar 15 dakika pişir; havlu örtüp 10 dakika demlendir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "servis kaşığı",
+   "miktar": 3
+  }
  },
  "tepsi_boregi": {
   "ad": "Ispanaklı tepsi böreği",
@@ -716,7 +957,13 @@
    "Tepsiyi yağla. Yufkaları ikiye bölüp her katı sosla ıslatarak ser; yarıya gelince harcı yay.",
    "Kalan yufkaları da sosla ıslatıp kapat; dilimle, üstüne kalan sosu dök.",
    "180 °C fırında 40 dakika kızarana kadar pişir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "dilim börek",
+   "miktar": 1,
+   "tam": true
+  }
  },
  "lahmacun": {
   "ad": "Ev lahmacunu (3 tane)",
@@ -738,7 +985,13 @@
    "Hamurdan mandalina büyüklüğünde bezeler yap, çok ince aç.",
    "Harcı ince bir tabaka halinde kenarlara kadar sür.",
    "Fırını en yüksek ısıya (250 °C) getir; alt rafta 6-8 dakika pişir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "lahmacun",
+   "miktar": 3,
+   "tam": true
+  }
  },
  "manti": {
   "ad": "Ev mantısı",
@@ -759,7 +1012,12 @@
    "Hamuru ince aç, 2-3 cm kareler kes; ortalarına nohut kadar harç koyup dört ucunu birleştir.",
    "Kaynar tuzlu suda 10-12 dakika haşla, süz.",
    "Üstüne sarımsaklı yoğurt dök; tereyağında salça ve pul biberi kızdırıp gezdir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "tabak",
+   "miktar": 1
+  }
  },
  "kremali_tavuklu_makarna": {
   "ad": "Kremalı tavuklu makarna",
@@ -777,7 +1035,12 @@
    "Tavuğu küp doğra, yağda sotele.",
    "Krema ve sütü ekle, 3 dakika kaynat; tuz ve karabiber ekle.",
    "Makarnayı ve rendelenmiş kaşarı ekleyip karıştır."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "tabak",
+   "miktar": 1
+  }
  },
  "salcali_makarna": {
   "ad": "Salçalı makarna",
@@ -792,7 +1055,12 @@
    "Makarnayı tuzlu suda haşla, süz.",
    "Salça ve rendelenmiş domatesi yağda 3 dakika çevir.",
    "Makarnayı sosla harmanla."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "tabak",
+   "miktar": 1
+  }
  },
  "balik_tava": {
   "ad": "Hamsi / istavrit tava",
@@ -808,7 +1076,12 @@
    "Tuzla, una ya da mısır ununa bula.",
    "Geniş tavada az yağı iyice kızdır, balıkları tek sıra diz.",
    "Her yüzünü 3-4 dakika kızart, kağıt havluya al. Limonla servis et."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "tabak",
+   "miktar": 1
+  }
  },
  "firin_balik": {
   "ad": "Fırında sebzeli balık",
@@ -825,7 +1098,12 @@
    "Fırın kabına halka soğan yay, balıkları üstüne diz.",
    "Üstüne domates dilimleri, zeytinyağı ve limon suyu gezdir.",
    "200 °C fırında 20-25 dakika pişir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "tabak",
+   "miktar": 1
+  }
  },
  "bulgur_pilavi": {
   "ad": "Bulgur pilavı",
@@ -842,7 +1120,12 @@
    "Rendelenmiş domatesi ekle, 2 dakika pişir.",
    "Bulguru ekleyip 2 dakika çevir; 2 katı sıcak su ve tuz koy.",
    "Kısık ateşte suyunu çekene kadar 15 dakika pişir, 10 dakika demlendir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "servis kaşığı",
+   "miktar": 3
+  }
  },
  "pirinc_pilavi": {
   "ad": "Pirinç pilavı",
@@ -857,7 +1140,12 @@
    "Tencerede yağı ısıt, pirinci 3 dakika kavur.",
    "1,5 katı sıcak su ve tuz ekle; kaynayınca kıs, kapağı kapalı 15 dakika pişir.",
    "Ocaktan al; kapakla tencere arasına havlu koyup 10 dakika demlendir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "servis kaşığı",
+   "miktar": 3
+  }
  },
  "cacik": {
   "ad": "Dereotlu cacık",
@@ -872,12 +1160,22 @@
    "Salatalığı rendele ya da küçük doğra.",
    "Yoğurdu biraz soğuk suyla aç; ezilmiş sarımsak ve tuz ekle.",
    "Salatalık ve dereotunu karıştır; üstüne zeytinyağı ve kuru nane gezdir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kase",
+   "miktar": 1
+  }
  },
  "yogurt": {
   "ad": "Yoğurt (1 kase)",
   "malzemeler": {
    "yogurt": 150
+  },
+  "servis": {
+   "tip": "kisi",
+   "birim": "kase",
+   "miktar": 1
   }
  },
  "ayran": {
@@ -888,7 +1186,13 @@
   "sure_dk": 5,
   "adimlar": [
    "Yoğurdu soğuk su ve tuzla köpürene kadar çırp."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "bardak",
+   "miktar": 1,
+   "tam": true
+  }
  },
  "coban_salata": {
   "ad": "Çoban salatası",
@@ -906,7 +1210,10 @@
    "Domates, salatalık, biber ve soğanı küçük küp doğra.",
    "Soğanı tuzla ovup yıka, acısı gitsin.",
    "Maydanozu kıy; limon, zeytinyağı ve tuzla harmanla."
-  ]
+  ],
+  "servis": {
+   "tip": "ortaya"
+  }
  },
  "mevsim_salata": {
   "ad": "Mevsim salatası",
@@ -921,7 +1228,10 @@
   "adimlar": [
    "Marul ve lahanayı ince kıy, havucu rendele.",
    "Limon, zeytinyağı ve tuzu servis anında ekle."
-  ]
+  ],
+  "servis": {
+   "tip": "ortaya"
+  }
  },
  "roka_salata": {
   "ad": "Roka salatası",
@@ -931,6 +1241,9 @@
    "sogan": 15,
    "zeytinyagi": 8,
    "limon": 10
+  },
+  "servis": {
+   "tip": "ortaya"
   }
  },
  "havuc_tarator": {
@@ -947,7 +1260,10 @@
    "Havucu rendele, yağda 3 dakika söndür, soğut.",
    "Yoğurda ezilmiş sarımsak ve tuz ekle.",
    "Havuç ve kırılmış cevizi karıştır."
-  ]
+  ],
+  "servis": {
+   "tip": "ortaya"
+  }
  },
  "patates_salatasi": {
   "ad": "Patates salatası",
@@ -963,7 +1279,10 @@
    "Patatesleri kabuklu haşla, soy, küp doğra.",
    "Yeşil soğan ve maydanozu kıy.",
    "Limon, zeytinyağı, tuz ve pul biberle harmanla."
-  ]
+  ],
+  "servis": {
+   "tip": "ortaya"
+  }
  },
  "gavurdag": {
   "ad": "Gavurdağı salatası",
@@ -981,7 +1300,10 @@
    "Domates, soğan, biber ve maydanozu çok küçük doğra.",
    "Cevizi iri kır.",
    "Nar ekşisi, zeytinyağı, tuz ve pul biberle harmanla."
-  ]
+  ],
+  "servis": {
+   "tip": "ortaya"
+  }
  },
  "kisir": {
   "ad": "Kısır",
@@ -1001,7 +1323,10 @@
    "Salça, pul biber, tuz ve kimyonu ekleyip 3-4 dakika yoğur.",
    "Soğuyunca ince doğranmış domates, maydanoz, nane ve yeşilliği ekle.",
    "Nar ekşisi, limon ve zeytinyağıyla harmanla; marul yapraklarıyla servis et."
-  ]
+  ],
+  "servis": {
+   "tip": "ortaya"
+  }
  },
  "yogurtlu_ispanak": {
   "ad": "Yoğurtlu ıspanak salatası",
@@ -1016,7 +1341,10 @@
    "Ispanağı doğra, 2 dakika söndür, süz, soğut.",
    "Yoğurda ezilmiş sarımsak ve tuz ekle.",
    "Ispanakla karıştır, üstüne zeytinyağı gezdir."
-  ]
+  ],
+  "servis": {
+   "tip": "ortaya"
+  }
  },
  "pancar_salatasi": {
   "ad": "Pancar salatası",
@@ -1031,7 +1359,10 @@
    "Pancarı kabuklu olarak 40 dakika haşla ya da fırınla.",
    "Soyup rendele ya da küp doğra.",
    "Sarımsak, limon, zeytinyağı ve tuzla karıştır."
-  ]
+  ],
+  "servis": {
+   "tip": "ortaya"
+  }
  },
  "piyaz": {
   "ad": "Piyaz",
@@ -1050,7 +1381,10 @@
    "Soğanı ince halka doğra, tuzla ovup yıka; maydanozu kıy.",
    "Tahin ve limonu biraz suyla açıp sos yap.",
    "Fasulye, soğan ve maydanozu sosla karıştır; üstüne dilimlenmiş haşlanmış yumurta koy."
-  ]
+  ],
+  "servis": {
+   "tip": "ortaya"
+  }
  },
  "humus": {
   "ad": "Humus",
@@ -1066,12 +1400,21 @@
    "Haşlanmış nohudu (sıcakken) blendera al.",
    "Tahin, limon, sarımsak, tuz ve biraz haşlama suyu ekleyip pürüzsüz olana kadar çek.",
    "Tabağa yay, üstüne zeytinyağı ve pul biber gezdir."
-  ]
+  ],
+  "servis": {
+   "tip": "ortaya"
+  }
  },
  "sut_bardak": {
   "ad": "Süt (1 su bardağı)",
   "malzemeler": {
    "sut": 200
+  },
+  "servis": {
+   "tip": "kisi",
+   "birim": "bardak",
+   "miktar": 1,
+   "tam": true
   }
  },
  "kuruyemis_ceviz": {
@@ -1079,6 +1422,11 @@
   "malzemeler": {
    "ceviz": 20,
    "kuru_uzum": 20
+  },
+  "servis": {
+   "tip": "kisi",
+   "birim": "avuç",
+   "miktar": 1
   }
  },
  "kuruyemis_findik": {
@@ -1086,6 +1434,11 @@
   "malzemeler": {
    "findik": 15,
    "kuru_kayisi": 25
+  },
+  "servis": {
+   "tip": "kisi",
+   "birim": "avuç",
+   "miktar": 1
   }
  },
  "kuruyemis_leblebi": {
@@ -1093,6 +1446,11 @@
   "malzemeler": {
    "leblebi": 25,
    "kuru_uzum": 15
+  },
+  "servis": {
+   "tip": "kisi",
+   "birim": "avuç",
+   "miktar": 1
   }
  },
  "kuruyemis_badem": {
@@ -1100,6 +1458,11 @@
   "malzemeler": {
    "badem": 15,
    "kuru_kayisi": 25
+  },
+  "servis": {
+   "tip": "kisi",
+   "birim": "avuç",
+   "miktar": 1
   }
  },
  "sutlac": {
@@ -1117,7 +1480,12 @@
    "Unu biraz soğuk sütle açıp karıştırarak ekle; 10 dakika koyulaşana kadar pişir.",
    "Fırına dayanıklı kaselere paylaştır.",
    "Fırının üst ızgarasında, üstü kızarana kadar 10-15 dakika tut. Soğutup buzdolabında beklet."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kase",
+   "miktar": 1
+  }
  },
  "kabak_tatlisi": {
   "ad": "Kabak tatlısı (ceviz + tahin)",
@@ -1132,7 +1500,13 @@
    "Bal kabağını soyup dilimle, tencereye diz, üstüne şeker serp; bir gece beklet.",
    "Çıkan kendi suyunda kapağı kapalı kısık ateşte 40 dakika pişir.",
    "Soğuyunca dövülmüş ceviz ve tahinle servis et."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "dilim",
+   "miktar": 2,
+   "tam": true
+  }
  },
  "muhallebi": {
   "ad": "Muhallebi",
@@ -1147,7 +1521,12 @@
    "Süt, şeker, un ve nişastayı soğukken tencerede pürüzsüz karıştır.",
    "Orta ateşte sürekli karıştırarak koyulaşıp kaynayana kadar pişir.",
    "Kaselere dök, soğut; tarçınla servis et."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kase",
+   "miktar": 1
+  }
  },
  "irmik_helvasi": {
   "ad": "Sütlü irmik helvası",
@@ -1164,6 +1543,11 @@
    "Ayrı tencerede süt ve şekeri ısıt.",
    "Sıcak sütü irmiğe dikkatlice ekle (sıçrar), suyunu çekene kadar karıştır.",
    "Ocaktan al, kapağı kapalı 10 dakika demlendir."
-  ]
+  ],
+  "servis": {
+   "tip": "kisi",
+   "birim": "kase",
+   "miktar": 1
+  }
  }
 }

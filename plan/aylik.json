@@ -5,31 +5,36 @@
    "id": "erkek",
    "ad": "Yetişkin erkek",
    "kat": 1.0,
-   "varsayilan": 2
+   "varsayilan": 2,
+   "kisa": "Erkek"
   },
   {
    "id": "kadin",
    "ad": "Yetişkin kadın",
    "kat": 0.82,
-   "varsayilan": 1
+   "varsayilan": 1,
+   "kisa": "Kadın"
   },
   {
    "id": "lise",
    "ad": "Lise öğrencisi (14–18 yaş)",
    "kat": 1.0,
-   "varsayilan": 1
+   "varsayilan": 1,
+   "kisa": "Öğrenci"
   },
   {
    "id": "cocuk",
    "ad": "Çocuk (7–13 yaş)",
    "kat": 0.75,
-   "varsayilan": 0
+   "varsayilan": 0,
+   "kisa": "Çocuk"
   },
   {
    "id": "kucuk",
    "ad": "Küçük çocuk (4–6 yaş)",
    "kat": 0.55,
-   "varsayilan": 0
+   "varsayilan": 0,
+   "kisa": "Küçük çocuk"
   }
  ],
  "ogunler": [

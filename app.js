@@ -589,12 +589,31 @@ async function planSayfasi(sekme, params) {
     const o = M[id].birim === 'adet' ? '' : (olcuYaz(id, q) || (M[id].tane_gr ? `${sayi(Math.max(1, Math.round(q / M[id].tane_gr)))} tane` : ''));
     return `<li><span class="m-mik">${o || agirlikYaz(id, q)}</span><span class="m-ad">${adKucuk(id)}${o ? ` <span class="gr">${agirlikYaz(id, q)}</span>` : ''}</span></li>`;
   }).join('')}</ul>`;
+  // Servis: ortaya mı konur, yoksa kim tabağına ne kadar alır (yetişkin erkek ölçüsü × kişi katsayısı)
+  const servisBilgi = ym => {
+    const sv = ym.servis;
+    if (!sv || sv.tip === 'ortaya') return { etiket: '<span class="y-ortaya" title="Ortaya konur, herkes kendi alır">ortaya</span>', tabak: '' };
+    const kisiler = plan.kisiler.filter(k => ayar.kisi[k.id] > 0);
+    const pay = k => sv.tam ? Math.max(1, Math.round(sv.miktar * k.kat)) : sv.miktar * k.kat;
+    const payYaz = c => sv.tam ? sayi(c) : kesir(c);
+    const toplam = kisiler.reduce((s, k) => s + ayar.kisi[k.id] * pay(k), 0);
+    const hacim = sv.ml ? ` (≈ ${sayi(Math.round(toplam * sv.ml / 100) / 10, 1)} lt)` : '';
+    const cikan = `${payYaz(toplam)} ${sv.birim}${hacim}`;
+    const satir = kisiler.map(k => `<li><span>${kacir(k.kisa || k.ad)}${ayar.kisi[k.id] > 1 ? ` <small>×${ayar.kisi[k.id]}</small>` : ''}</span><b>${payYaz(pay(k))} ${sv.birim}</b></li>`).join('');
+    return {
+      etiket: `<span class="y-cikan" title="Bu kadar çıkar">≈ ${cikan}</span>`,
+      tabak: `<div class="tabak"><h4>🍽️ Tabaklara, kişi başı <small>— tencereden ≈ ${cikan} çıkar</small></h4><ul>${satir}</ul></div>`,
+      kisa: kisiler.map(k => `${kacir(k.kisa || k.ad)} ${payYaz(pay(k))}`).join(' · ') + ` ${sv.birim}`,
+    };
+  };
   const yemekHTML = y => {
-    const ym = y.did ? yemek[y.did] : { ad: y.ad };
-    if (!ym.adimlar?.length) return `<div class="yemek basit"><div class="y-bas"><b>${kacir(ym.ad)}</b><span class="y-tl">${tl(y.tl)}</span></div>
-      <div class="y-kisa">${Object.entries(y.mik).map(([id, q]) => `${miktarGoster(id, q, true)} ${adKucuk(id)}`).join(' · ')}${ym.yapilis ? ` <span class="soluk">— ${kacir(ym.yapilis)}</span>` : ''}</div></div>`;
-    return `<details class="yemek"><summary class="y-bas"><b>${kacir(ym.ad)}</b><span class="y-sag">${ym.sure_dk ? `<span class="y-sure">⏱ ${sureYaz(ym.sure_dk)}</span>` : ''}<span class="y-tl">${tl(y.tl)}</span></span></summary>
-      <div class="y-ic"><h4>Malzemeler</h4>${malzemeListesi(y.mik)}<h4>Yapılışı</h4><ol class="adim">${ym.adimlar.map(a => `<li>${kacir(a)}</li>`).join('')}</ol></div></details>`;
+    const ym = y.did ? yemek[y.did] : { ad: y.ad, servis: { tip: 'ortaya' } };
+    const sv = servisBilgi(ym);
+    if (!ym.adimlar?.length) return `<div class="yemek basit"><div class="y-bas"><b>${kacir(ym.ad)}</b><span class="y-sag">${sv.etiket}<span class="y-tl">${tl(y.tl)}</span></span></div>
+      <div class="y-kisa">${Object.entries(y.mik).map(([id, q]) => `${miktarGoster(id, q, true)} ${adKucuk(id)}`).join(' · ')}${ym.yapilis ? ` <span class="soluk">— ${kacir(ym.yapilis)}</span>` : ''}</div>
+      ${sv.kisa ? `<div class="y-kisa">🍽️ ${sv.kisa}</div>` : ''}</div>`;
+    return `<details class="yemek"><summary class="y-bas"><b>${kacir(ym.ad)}</b><span class="y-sag">${sv.etiket}${ym.sure_dk ? `<span class="y-sure">⏱ ${sureYaz(ym.sure_dk)}</span>` : ''}<span class="y-tl">${tl(y.tl)}</span></span></summary>
+      <div class="y-ic">${sv.tabak}<h4>Malzemeler</h4>${malzemeListesi(y.mik)}<h4>Yapılışı</h4><ol class="adim">${ym.adimlar.map(a => `<li>${kacir(a)}</li>`).join('')}</ol></div></details>`;
   };
 
   // Bir günün tam görünümü
