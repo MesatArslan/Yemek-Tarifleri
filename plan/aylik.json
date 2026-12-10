@@ -124,7 +124,7 @@
    "aksam": [
     "tarhana_corbasi",
     "balik_tava",
-    "roka_salata",
+    "coban_salata",
     "ekmek"
    ],
    "gece": [
@@ -162,7 +162,7 @@
    "aksam": [
     "lahmacun",
     "ayran",
-    "roka_salata"
+    "coban_salata"
    ],
    "gece": [
     "cay_gece",
@@ -320,7 +320,7 @@
    "aksam": [
     "pancar_corbasi",
     "balik_tava",
-    "roka_salata",
+    "coban_salata",
     "ekmek"
    ],
    "gece": [
@@ -396,7 +396,7 @@
    "aksam": [
     "sebze_corbasi",
     "balik_tava",
-    "roka_salata",
+    "coban_salata",
     "ekmek"
    ],
    "gece": [
@@ -632,7 +632,7 @@
    "aksam": [
     "sebze_corbasi",
     "kremali_tavuklu_makarna",
-    "roka_salata",
+    "mevsim_salata",
     "ekmek"
    ],
    "gece": [

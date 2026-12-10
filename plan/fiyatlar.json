@@ -1,5 +1,5 @@
 {
- "_aciklama": "Fiyatlar: Aralık 2026 zincir market ortalaması tahmini (TL / birim). Sayfadaki fiyat tablosundan değiştirip \"Fiyat dosyasını indir\" ile bu dosyanın yerine koyabilirsin. Besin: 100 gr / 100 ml başına (USDA yaklaşık). olcu: mutfak ölçüsü (tane, dilim, su bardağı…), tam: bölünemez — tam sayıya yuvarlanır. paket: markette satılan en küçük ambalaj; alışverişte tam paket alınır, artan sonraki alışverişe kalır. saklama: taze (pişeceği gün alınır) / buzluk.",
+ "_aciklama": "Fiyatlar: Aralık 2026 zincir market ortalaması tahmini (TL / birim). Sayfadaki fiyat tablosundan değiştirip \"Fiyat dosyasını indir\" ile bu dosyanın yerine koyabilirsin. Besin: 100 gr / 100 ml başına (USDA yaklaşık). olcu: mutfak ölçüsü (tane, dilim, su bardağı…), tam: bölünemez — tam sayıya yuvarlanır. paket: markette satılan en küçük ambalaj; alışverişte tam paket alınır, artan sonraki alışverişe kalır. saklama: taze (pişeceği gün alınır) / buzluk. paketler: aynı ürünün farklı paket boyları (raf fiyatıyla); alışverişte en ucuza gelen birleşim seçilir. tercih: kullanıcının tercih ettiği market/marka.",
  "guncelleme": "2026-12-10",
  "malzemeler": {
   "kiyma": {
@@ -214,10 +214,6 @@
    "fiyat": 5.98,
    "kcal": 143,
    "protein": 12.6,
-   "paket": {
-    "miktar": 30,
-    "ad": "30'lu koli"
-   },
    "adet_gr": 50,
    "marketler": {
     "a101": {
@@ -246,19 +242,46 @@
      "raf": 179.0
     }
    },
-   "tam": true
+   "tam": true,
+   "paketler": [
+    {
+     "ad": "15'li",
+     "miktar": 15,
+     "fiyat": 105.0,
+     "market": "a101",
+     "urun": "A101 Yumurta L Boy 63-72 Gr 15 Adet",
+     "arama": "yumurta",
+     "kelimeler": [
+      "l boy",
+      "15 adet"
+     ]
+    },
+    {
+     "ad": "30'lu koli",
+     "miktar": 30,
+     "fiyat": 149.0,
+     "market": "a101",
+     "urun": "A101 Yumurta M Boy 53-62 Gr 30 Adet",
+     "arama": "yumurta",
+     "kelimeler": [
+      "m boy",
+      "30 adet"
+     ]
+    }
+   ],
+   "tercih": {
+    "market": "a101",
+    "marka": "Şişman",
+    "not": "Şişman yumurta Market Fiyatı sitesinde yok; A101'in kendi yumurta fiyatları yazıldı. Rafta farklıysa 💲 Fiyatlar'dan paket fiyatını düzelt."
+   }
   },
   "sut": {
-   "ad": "Süt (tam yağlı)",
+   "ad": "Süt (yarım yağlı)",
    "kategori": "Süt ürünleri · Yumurta",
    "birim": "lt",
    "fiyat": 45.25,
-   "kcal": 61,
+   "kcal": 46,
    "protein": 3.2,
-   "paket": {
-    "miktar": 1,
-    "ad": "1 lt"
-   },
    "marketler": {
     "a101": {
      "fiyat": 52.5,
@@ -291,7 +314,42 @@
      "ad": "su bardağı",
      "miktar": 200
     }
-   ]
+   ],
+   "paketler": [
+    {
+     "ad": "1 lt",
+     "miktar": 1,
+     "fiyat": 72.95,
+     "market": "a101",
+     "urun": "Torku Yarım Yağlı Süt 1 Lt",
+     "arama": "torku süt",
+     "kelimeler": [
+      "torku",
+      "yarım yağlı",
+      "1 lt"
+     ],
+     "haric": [
+      "4x1"
+     ]
+    },
+    {
+     "ad": "4×1 lt",
+     "miktar": 4,
+     "fiyat": 199.0,
+     "market": "a101",
+     "urun": "Torku Yarım Yağlı Süt 4x1 Lt",
+     "arama": "torku süt",
+     "kelimeler": [
+      "torku",
+      "yarım yağlı",
+      "4x1"
+     ]
+    }
+   ],
+   "tercih": {
+    "market": "a101",
+    "marka": "Torku (ya da Sek)"
+   }
   },
   "yogurt": {
    "ad": "Yoğurt",

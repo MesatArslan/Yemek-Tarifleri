@@ -251,3 +251,8 @@ table.alisveris td.al { white-space: normal; font-weight: 600; min-width: 6.5rem
 
 table.alisveris .tik .ek { display: block; font-weight: 400; color: var(--soluk); font-size: .82rem; margin-top: .1rem; }
 table.alisveris .tik > span { font-weight: 600; }
+
+table.fiyat-tablo tr.paket-satir td { background: var(--zemin); font-size: .85rem; color: var(--soluk); white-space: normal; }
+table.fiyat-tablo tr.paket-satir label { display: inline-flex; align-items: center; gap: .3rem; margin: .2rem .6rem .2rem 0; color: var(--yazi); }
+table.fiyat-tablo tr.paket-satir input { width: 80px; }
+table.fiyat-tablo tr.paket-satir .ek { display: block; font-weight: 400; margin-top: .2rem; }

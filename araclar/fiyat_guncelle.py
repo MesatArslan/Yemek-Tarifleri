@@ -127,6 +127,25 @@ def main():
         print(f'{mid:13s} {M[mid]["fiyat"]:>8} → {yeni:>8}   ' + ' | '.join(f'{m}:{v["fiyat"]:.0f}' for m, v in sorted(pazar.items())))
         M[mid]['fiyat'] = yeni
         M[mid]['marketler'] = dict(sorted(pazar.items()))
+    # Tercih edilen paketler (ör. A101 Torku süt 1 lt / 4×1 lt): raf fiyatı
+    for mid, m in M.items():
+        for pk in m.get('paketler', []):
+            if not pk.get('arama'): continue
+            try: r = ara(pk['arama'])
+            except Exception as h: print('  ! arama hatası', mid, h); continue
+            bulunan = None
+            for urun in r.get('content', []):
+                t = kucuk(urun['title'])
+                if not all(k in t for k in pk.get('kelimeler', [])) or any(h in t for h in pk.get('haric', [])): continue
+                for d in urun['productDepotInfoList']:
+                    if d['marketAdi'] == pk.get('market') and (bulunan is None or d['price'] < bulunan[0]):
+                        bulunan = (d['price'], urun['title'])
+            if bulunan:
+                print(f'{mid:13s} paket {pk["ad"]:12s} {pk.get("fiyat")} → {bulunan[0]}  ({bulunan[1]})')
+                pk['fiyat'], pk['urun'] = bulunan
+            else:
+                print(f'{mid:13s} paket {pk["ad"]:12s} bulunamadı, eski fiyat kaldı: {pk.get("fiyat")}')
+            time.sleep(0.4)
     veri['guncelleme'] = date.today().isoformat()
     veri['kaynak'] = {'ad': 'Market Fiyatı (TÜBİTAK)', 'url': 'https://marketfiyati.org.tr', 'konum': [LAT, LON],
                       'not': 'Her markette en ucuz uygun ürünün birim fiyatı. Varsayılan = A101, BİM, ŞOK ortancası.'}

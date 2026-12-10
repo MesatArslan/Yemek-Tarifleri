@@ -330,13 +330,14 @@ async function planSayfasi(sekme, params) {
     baslangic: kayit.baslangic || sonrakiPazartesi(),
     fire: kayit.fire ?? 5,
     elle: kayit.elle || {},
+    paketElle: kayit.paketElle || {},   // { yumurta: { 0: 110 } } — paket raf fiyatı elle
     kaynak: kayit.kaynak || 'orta',
     sabit: kayit.sabit || varsayilanSabit(),
     fiyatTarih: kayit.fiyatTarih || fiyatVeri.guncelleme || '',
     odenen: kayit.odenen || {},
   };
   const kaydet = () => localStorage.setItem(PLAN_KAYIT, JSON.stringify({
-    kisi: ayar.kisi, baslangic: ayar.baslangic, fire: ayar.fire, elle: ayar.elle, kaynak: ayar.kaynak,
+    kisi: ayar.kisi, baslangic: ayar.baslangic, fire: ayar.fire, elle: ayar.elle, paketElle: ayar.paketElle, kaynak: ayar.kaynak,
     sabit: ayar.sabit, fiyatTarih: ayar.fiyatTarih, odenen: ayar.odenen }));
 
   // ---- Fiyat ve miktar yardımcıları
@@ -345,7 +346,39 @@ async function planSayfasi(sekme, params) {
     if (k === 'enucuz') { const v = Object.values(mk).map(x => x.fiyat); return v.length ? Math.min(...v) : m.fiyat; }
     return k === 'orta' ? m.fiyat : (mk[k]?.fiyat ?? m.fiyat);
   };
-  const fiyat = id => ayar.elle[id] ?? kaynakFiyat(id);
+  // Paket seçenekleri: 'paketler' (farklı boylar, raf fiyatlı) ya da tek 'paket'. miktar: kg / lt / adet
+  const paketler = id => M[id].paketler || (M[id].paket ? [M[id].paket] : []);
+  const carpan = id => M[id].birim === 'adet' ? 1 : 1000;                     // kg→gr, lt→ml
+  const paketFiyat = (id, j) => {
+    const p = paketler(id)[j];
+    if (ayar.elle[id] != null) return p.miktar * ayar.elle[id];
+    return ayar.paketElle[id]?.[j] ?? p.fiyat ?? p.miktar * kaynakFiyat(id);
+  };
+  // Birim fiyat: elle yazılan > (raf fiyatlı paket varsa) en ucuz paketin birim fiyatı > seçili market
+  const fiyat = id => {
+    if (ayar.elle[id] != null) return ayar.elle[id];
+    if (M[id].paketler) return Math.min(...M[id].paketler.map((p, j) => paketFiyat(id, j) / p.miktar));
+    return kaynakFiyat(id);
+  };
+  // Eksik miktar için en ucuz paket birleşimi (eşitlikte az artan, sonra az paket)
+  const enIyiAlim = (id, eksik) => {
+    const ps = paketler(id).map((p, j) => ({ j, boy: p.miktar * carpan(id), tl: paketFiyat(id, j) }));
+    let en = null;
+    const dene = (k, adet, kalan, tl) => {
+      if (k === ps.length) {
+        if (kalan > 1e-9) return;
+        const alinan = adet.reduce((s, n, i) => s + n * ps[i].boy, 0), sayi_ = adet.reduce((s, n) => s + n, 0);
+        const aday = { adet: [...adet], alinan, tl, artan: alinan - eksik, sayi: sayi_ };
+        if (!en || tl < en.tl - 0.01 || Math.abs(tl - en.tl) <= 0.01 && (aday.artan < en.artan - 1e-6 || Math.abs(aday.artan - en.artan) <= 1e-6 && sayi_ < en.sayi)) en = aday;
+        return;
+      }
+      const son = k === ps.length - 1, ust = Math.ceil(Math.max(0, kalan) / ps[k].boy - 1e-9);
+      for (let n = son ? ust : 0; n <= ust; n++) { adet[k] = n; dene(k + 1, adet, kalan - n * ps[k].boy, tl + n * ps[k].tl); }
+    };
+    dene(0, [], eksik, 0);
+    return en;
+  };
+  const alimYaz = (id, adet) => paketler(id).map((p, j) => adet[j] ? `${sayi(adet[j])} × ${kacir(p.ad)}` : '').filter(Boolean).join(' + ');
   const malzemeTL = (id, q) => (M[id].birim === 'adet' ? q : q / 1000) * (fiyat(id) || 0);
   const malzemeGr = (id, q) => M[id].birim === 'adet' ? q * (M[id].adet_gr || 0) : q;
   const kesir = c => {   // 2.25 → "2¼"
@@ -393,7 +426,7 @@ async function planSayfasi(sekme, params) {
     s.tl += malzemeTL(id, q); s.kcal += M[id].kcal * malzemeGr(id, q) / 100; s.protein += M[id].protein * malzemeGr(id, q) / 100; return s;
   }, { tl: 0, kcal: 0, protein: 0 });
   const meyve = plan.hane_meyve ? Object.fromEntries(Object.entries(plan.hane_meyve.tane).map(([id, n]) => [id, n * (M[id].tane_gr || 0)])) : {};
-  const paketBirim = m => m.paket ? m.paket.miktar * (m.birim === 'adet' ? 1 : 1000) : null;   // gr / ml / adet
+  const paketBirim = m => { const p = m.paketler?.[0] || m.paket; return p ? Math.min(...(m.paketler || [p]).map(x => x.miktar)) * (m.birim === 'adet' ? 1 : 1000) : null; };   // en küçük paket (gr / ml / adet)
 
   // ---- Bütün hesap (her değişiklikte yeniden)
   const hesapla = () => {
@@ -436,14 +469,14 @@ async function planSayfasi(sekme, params) {
       }
       const satir = Object.entries(lazim).map(([id, q]) => {
         const pk = paketBirim(M[id]), once = stok[id] || 0;
-        let n = null, alinan = q;
+        let adet = null, alinan = q, tutar = malzemeTL(id, q);
         if (pk) {
           const eksik = q - once;
-          n = eksik <= pk * 0.03 ? 0 : Math.ceil(eksik / pk - 1e-9);
-          alinan = n * pk;
+          const al = eksik <= pk * 0.03 ? { adet: paketler(id).map(() => 0), alinan: 0, tl: 0 } : enIyiAlim(id, eksik);
+          adet = al.adet; alinan = al.alinan; tutar = al.tl;
           stok[id] = Math.max(0, once + alinan - q);
         }
-        return { id, lazim: q, once, n, alinan, sonra: pk ? stok[id] : 0, tl: malzemeTL(id, alinan) };
+        return { id, lazim: q, once, adet, alinan, sonra: pk ? stok[id] : 0, tl: tutar };
       });
       const k = donemler.length;
       const tazeTL = taze.reduce((s, t) => s + malzemeTL(t.id, t.q), 0);
@@ -454,8 +487,8 @@ async function planSayfasi(sekme, params) {
     // Tüm ay: dönemlerin toplamı
     const birlesik = {};
     for (const d of donemler) for (const x of d.satir) {
-      const b = birlesik[x.id] ||= { id: x.id, lazim: 0, once: 0, n: paketBirim(M[x.id]) ? 0 : null, alinan: 0, sonra: 0, tl: 0 };
-      b.lazim += x.lazim; b.alinan += x.alinan; b.tl += x.tl; if (b.n != null) b.n += x.n; b.sonra = x.sonra;
+      const b = birlesik[x.id] ||= { id: x.id, lazim: 0, once: 0, adet: x.adet ? x.adet.map(() => 0) : null, alinan: 0, sonra: 0, tl: 0 };
+      b.lazim += x.lazim; b.alinan += x.alinan; b.tl += x.tl; if (b.adet) x.adet.forEach((n, j) => { b.adet[j] += n; }); b.sonra = x.sonra;
     }
     const ayTaze = donemler.flatMap(d => d.taze), ayTazeTL = donemler.reduce((s, d) => s + d.tazeTL, 0);
     const aySatir = Object.values(birlesik);
@@ -511,9 +544,10 @@ async function planSayfasi(sekme, params) {
       const katTL = gruplar[kat].reduce((s, x) => s + x.tl, 0);
       const satirlar = gruplar[kat].sort((a, b) => b.tl - a.tl).map(x => {
         const m = M[x.id];
-        const al = x.n != null ? `${sayi(x.n)} × ${kacir(m.paket.ad)}` : miktarGoster(x.id, x.alinan);
+        const al = x.adet ? alimYaz(x.id, x.adet) : miktarGoster(x.id, x.alinan);
         const notlar = [];
-        if (x.n != null) {
+        if (m.tercih) notlar.push(`🏷️ <b>${kacir(m.tercih.market.toLocaleUpperCase('tr-TR'))} · ${kacir(m.tercih.marka)}</b>`);
+        if (x.adet) {
           const pk = paketBirim(m);
           if (x.once > pk * 0.05) notlar.push(`evde ${agirlikYaz(x.id, x.once)} vardı`);
           notlar.push(`${tumAy ? 'ayda' : 'bu dönem'} lazım ${agirlikYaz(x.id, x.lazim)}`);
@@ -683,6 +717,9 @@ async function planSayfasi(sekme, params) {
         if (m.kategori !== kat) { kat = m.kategori; satir += `<tr class="kat-satir"><td colspan="${SUTUN.length + 2}">${kacir(kat)}</td></tr>`; }
         satir += `<tr data-id="${id}"><td>${kacir(m.ad)} <span class="soluk">/${m.birim}</span></td>${SUTUN.map(([k]) => hucre(id, k)).join('')}
           <td class="kullanilan"><input type="number" inputmode="decimal" min="0" step="0.5" data-f="${id}"><button class="sil" data-sil="${id}" title="Market fiyatına dön">✕</button></td></tr>`;
+        if (m.paketler) satir += `<tr class="paket-satir"><td colspan="${SUTUN.length + 2}">🏷️ ${m.tercih ? `<b>${kacir(m.tercih.market.toLocaleUpperCase('tr-TR'))} · ${kacir(m.tercih.marka)}</b> — ` : ''}paket raf fiyatları:
+          ${m.paketler.map((p, j) => `<label title="${kacir(p.urun || '')}">${kacir(p.ad)} <input type="number" inputmode="decimal" min="0" step="0.5" data-p="${id}" data-j="${j}"> TL</label>`).join(' ')}
+          ${m.tercih?.not ? `<span class="ek">${kacir(m.tercih.not)}</span>` : ''}</td></tr>`;
       }
       satir += `<tr class="kat-satir"><td colspan="${SUTUN.length + 2}">Aylık sabit</td></tr>` + fiyatVeri.sabit.map((s, i) =>
         `<tr><td>${kacir(s.ad)}</td>${SUTUN.map(() => '<td></td>').join('')}<td class="kullanilan"><input type="number" min="0" step="10" data-s="${i}"> /ay</td></tr>`).join('');
@@ -695,32 +732,35 @@ async function planSayfasi(sekme, params) {
         ft.querySelectorAll('td.mf').forEach(td => td.classList.toggle('secili-sutun', td.dataset.k === ayar.kaynak));
         ft.querySelectorAll('tr[data-id]').forEach(tr => {
           const id = tr.dataset.id, inp = tr.querySelector('input');
-          tr.classList.toggle('elle', ayar.elle[id] != null);
+          tr.classList.toggle('elle', ayar.elle[id] != null || !!ayar.paketElle[id] && Object.keys(ayar.paketElle[id]).length > 0);
           if (yaz || document.activeElement !== inp) inp.value = +fiyat(id).toFixed(2);
         });
         ft.querySelectorAll('input[data-s]').forEach(i => { if (yaz || document.activeElement !== i) i.value = ayar.sabit[i.dataset.s]; });
+        ft.querySelectorAll('input[data-p]').forEach(i => { if (yaz || document.activeElement !== i) i.value = +paketFiyat(i.dataset.p, +i.dataset.j).toFixed(2); });
       };
       ic.addEventListener('input', e => {
         const v = parseFloat(e.target.value); if (!(v >= 0)) return;
         if (e.target.dataset.f) ayar.elle[e.target.dataset.f] = v;
+        else if (e.target.dataset.p) { const id = e.target.dataset.p; delete ayar.elle[id]; (ayar.paketElle[id] ||= {})[e.target.dataset.j] = v; }
         else if (e.target.dataset.s) ayar.sabit[+e.target.dataset.s] = v;
         else return;
         ayar.fiyatTarih = isoGun(new Date()); kaydet(); guncelle(false);
       });
       ic.addEventListener('click', e => {
         const sil = e.target.dataset.sil;
-        if (sil) { delete ayar.elle[sil]; kaydet(); guncelle(); return; }
+        if (sil) { delete ayar.elle[sil]; delete ayar.paketElle[sil]; kaydet(); guncelle(); return; }
         const k = e.target.closest('[data-kaynak]')?.dataset.kaynak;
         if (k) { ayar.kaynak = k; kaydet(); guncelle(); }
       });
       document.getElementById('fiyatSifirla').addEventListener('click', () => {
         if (!confirm('Elle yazdığın bütün fiyatlar silinip market fiyatlarına dönülsün mü?')) return;
-        ayar.elle = {}; ayar.kaynak = 'orta'; ayar.sabit = varsayilanSabit(); ayar.fiyatTarih = fiyatVeri.guncelleme || '';
+        ayar.elle = {}; ayar.paketElle = {}; ayar.kaynak = 'orta'; ayar.sabit = varsayilanSabit(); ayar.fiyatTarih = fiyatVeri.guncelleme || '';
         kaydet(); guncelle();
       });
       document.getElementById('fiyatIndir').addEventListener('click', () => {
         const veri = { ...fiyatVeri, guncelleme: ayar.fiyatTarih || isoGun(new Date()),
-          malzemeler: Object.fromEntries(Object.entries(M).map(([id, m]) => [id, { ...m, fiyat: +fiyat(id).toFixed(2) }])),
+          malzemeler: Object.fromEntries(Object.entries(M).map(([id, m]) => [id, { ...m, fiyat: +fiyat(id).toFixed(2),
+            ...(m.paketler ? { paketler: m.paketler.map((p, j) => ({ ...p, fiyat: +paketFiyat(id, j).toFixed(2) })) } : {}) }])),
           sabit: fiyatVeri.sabit.map((s, i) => ({ ...s, tutar: +ayar.sabit[i] || 0 })) };
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([JSON.stringify(veri, null, 1)], { type: 'application/json' }));
@@ -732,7 +772,10 @@ async function planSayfasi(sekme, params) {
           const veri = JSON.parse(await f.text());
           let n = 0;
           for (const [id, m] of Object.entries(veri.malzemeler || {})) if (M[id] && +m.fiyat >= 0) {
-            if (Math.abs(+m.fiyat - kaynakFiyat(id)) > 0.005) ayar.elle[id] = +m.fiyat; else delete ayar.elle[id];
+            if (M[id].paketler && m.paketler) {   // paketli: paket raf fiyatları
+              delete ayar.elle[id]; ayar.paketElle[id] = {};
+              m.paketler.forEach((p, j) => { if (M[id].paketler[j] && +p.fiyat >= 0 && Math.abs(+p.fiyat - (M[id].paketler[j].fiyat ?? -1)) > 0.005) ayar.paketElle[id][j] = +p.fiyat; });
+            } else if (Math.abs(+m.fiyat - kaynakFiyat(id)) > 0.005) ayar.elle[id] = +m.fiyat; else delete ayar.elle[id];
             n++;
           }
           (veri.sabit || []).forEach((s, i) => { if (i < ayar.sabit.length && +s.tutar >= 0) ayar.sabit[i] = +s.tutar; });
